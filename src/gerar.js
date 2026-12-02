@@ -14,7 +14,7 @@ const R = require('./regras');
 const D = require('./datas');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
-const { lerCache } = require('./robos');
+const { lerCache, PASTA_PREVIAS } = require('./robos');
 const crypto = require('node:crypto');
 
 const PASTA_SITE = path.join(__dirname, '..', 'site');
@@ -40,7 +40,36 @@ function carregarDados(pasta = PASTA_PADRAO) {
     aprendizados: p('aprendizados.yml') || [],
     qualidade: p('qualidade.yml') || [],
     perfis,
+    logos: lerLogos(pasta),
   };
+}
+
+// Logotipos em dados/logos/<id do perfil>.png (ou .jpg/.webp). Devolve { perfil: 'logos/arquivo' }.
+// Perfil sem logo aparece com as iniciais na cor da ficha.
+function lerLogos(pasta = PASTA_PADRAO) {
+  const logos = {};
+  let arquivos = [];
+  try { arquivos = fs.readdirSync(path.join(pasta, 'logos')); } catch { return logos; }
+  for (const a of arquivos) {
+    const m = /^([a-z0-9-]+)\.(png|jpe?g|webp)$/i.exec(a);
+    if (m && R.PERFIS.includes(m[1])) logos[m[1]] = 'logos/' + a;
+  }
+  return logos;
+}
+
+// Copia todos os arquivos de uma pasta para outra (logos e prévias). Devolve os bytes copiados (para a versão).
+function copiarPasta(origem, destino) {
+  const copiados = [];
+  let arquivos = [];
+  try { arquivos = fs.readdirSync(origem).sort(); } catch { return copiados; }
+  fs.rmSync(destino, { recursive: true, force: true });
+  fs.mkdirSync(destino, { recursive: true });
+  for (const a of arquivos) {
+    const bytes = fs.readFileSync(path.join(origem, a));
+    fs.writeFileSync(path.join(destino, a), bytes);
+    copiados.push(a, bytes);
+  }
+  return copiados;
 }
 
 // Confere, lê e monta. Devolve { ok, erros, html }.
@@ -54,8 +83,11 @@ function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTe
 
 // "Impressão digital" do conteúdo, sem o rodapé (que muda a cada execução).
 // O workflow compara com a página no ar: igual = não publica de novo (economiza minutos do Actions).
-function versaoDaPagina(html) {
-  return crypto.createHash('sha256').update(html.replace(/<footer>[\s\S]*?<\/footer>/, '')).digest('hex').slice(0, 16);
+// extras = nomes e bytes dos arquivos que vão junto (logos, prévias): trocou um logo = publica de novo.
+function versaoDaPagina(html, extras = []) {
+  const h = crypto.createHash('sha256').update(html.replace(/<footer>[\s\S]*?<\/footer>/, ''));
+  for (const x of extras) h.update(x);
+  return h.digest('hex').slice(0, 16);
 }
 
 // Rodando direto (npm run gerar)
@@ -75,7 +107,9 @@ if (require.main === module) {
   fs.mkdirSync(PASTA_SITE, { recursive: true });
   const destino = path.join(PASTA_SITE, 'index.html');
   fs.writeFileSync(destino, r.html);
-  fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), r.versao + '\n');
+  const extras = copiarPasta(path.join(PASTA_PADRAO, 'logos'), path.join(PASTA_SITE, 'logos'))
+    .concat(copiarPasta(PASTA_PREVIAS, path.join(PASTA_SITE, 'previas')));
+  fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), versaoDaPagina(r.html, extras) + '\n');
   console.log('✅ Página gerada para ' + D.nomeDia(data) + ', ' + D.dataBR(data, true) + ': site/index.html (' + Math.round(r.html.length / 1024) + ' KB)');
 }
 

@@ -100,6 +100,19 @@
     });
   });
 
+  // Aberto/fechado de "Esperando" e "Calendário" fica lembrado neste navegador
+  var CHAVE_DOBRAS = 'central-dobras';
+  var dobras = {};
+  try { dobras = JSON.parse(localStorage.getItem(CHAVE_DOBRAS) || '{}') || {}; } catch (e) { dobras = {}; }
+  document.querySelectorAll('details[data-dobra]').forEach(function (d) {
+    var nome = d.getAttribute('data-dobra');
+    if (dobras[nome] === 0) d.open = false;
+    d.addEventListener('toggle', function () {
+      dobras[nome] = d.open ? 1 : 0;
+      try { localStorage.setItem(CHAVE_DOBRAS, JSON.stringify(dobras)); } catch (e) { /* sem guardar: tudo bem */ }
+    });
+  });
+
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));
   botoes.forEach(function (b) {

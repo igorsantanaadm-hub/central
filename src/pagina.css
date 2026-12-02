@@ -229,3 +229,25 @@ table.grade-semana td .post { margin-bottom: 4px; }
   .so-largo { display: block; }
   .so-celular, .filtro-perfil { display: none; }
 }
+/* logotipo do perfil (ou iniciais na cor da ficha) */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 1.15rem; height: 1.15rem; border-radius: 50%; margin-right: .3rem; flex: none;
+  font-size: .55rem; font-weight: 700; background: var(--linha); color: var(--texto); object-fit: cover;
+}
+table.grade-semana th.perfil .avatar { width: 1.4rem; height: 1.4rem; font-size: .65rem; }
+.post-perfil { display: inline-flex; align-items: center; }
+/* prévia do vídeo/arte */
+a.previa { justify-self: start; font-size: .75rem; font-weight: 700; color: var(--cor-est); text-decoration: none; margin-top: .15rem; }
+a.previa:hover { text-decoration: underline; }
+/* partes que abrem e fecham (clique no título) */
+details.dobra > summary { list-style: none; cursor: pointer; }
+details.dobra > summary::-webkit-details-marker { display: none; }
+details.dobra > summary h2, details.dobra > summary h3 { display: flex; align-items: center; gap: .4rem; }
+details.dobra > summary h2::before, details.dobra > summary h3::before {
+  content: "▸"; color: var(--suave); font-size: .8em; transition: transform .15s; display: inline-block;
+}
+details.dobra[open] > summary h2::before, details.dobra[open] > summary h3::before { transform: rotate(90deg); }
+details.dobra > summary h2 > span:first-child { flex: 1; }
+.titulo-dobra { margin: .8rem 0 .5rem; justify-content: flex-start !important; }
+details.dia > summary h3 .min { margin-left: auto; }

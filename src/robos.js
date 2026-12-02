@@ -15,6 +15,7 @@ const D = require('./datas');
 
 const PASTA_CACHE = path.join(__dirname, '..', 'cache');
 const ARQUIVO_CACHE = path.join(PASTA_CACHE, 'robos.json');
+const PASTA_PREVIAS = path.join(PASTA_CACHE, 'previas'); // vídeos e artes dos posts que ainda vão sair
 
 // Qual "tradutor" serve para cada perfil (os robôs nasceram de bases diferentes)
 const TIPO_ROBO = { 'sabia-nao': 'motor', 'giro-60': 'motor', jararaca: 'jararaca', fafito: 'fafito' };
@@ -113,6 +114,10 @@ function interpretarMotor(perfil, textoVideos, pautas = [], agora = new Date().t
       post.estado = post.redes.some(r => r.estado === 'agendado') ? 'agendado' : 'no_ar';
       post.quando = post.redes.map(r => new Date(r.quando).toISOString()).sort()[0];
     }
+
+    // Prévia: o vídeo pronto fica no Telegram (file_id); a leitura baixa depois, só dos que ainda não saíram
+    const post = porId.get(p.id);
+    if (post && p.video && p.video.file_id) post.fonte_previa = { tipo: 'telegram', file_id: p.video.file_id, mb: p.video.tamanho_mb || 0 };
   }
   return posts;
 }
@@ -125,6 +130,10 @@ function interpretarJararaca(pautas, agora = new Date().toISOString()) {
     if (!p || !p.id || p.status === 'descartado') continue;
     const titulo = limparTitulo((p.pauta && (p.pauta.titulo_curto || (p.pauta.noticia && p.pauta.noticia.titulo))) || p.id);
     const base = { perfil: 'jararaca', id: p.id, titulo, tipo: p.formato || 'post' };
+    // Prévia: vídeo com link público (repositório de mídia) ou a arte guardada no próprio robô
+    const arte = p.arte || {};
+    if (arte.video_url) base.fonte_previa = { tipo: 'url', url: arte.video_url };
+    else if (Array.isArray(arte.arquivos) && arte.arquivos.length) base.fonte_previa = { tipo: 'github', caminho: arte.arquivos[0] };
     if (p.status === 'publicado') {
       const pub = p.publicacao || {};
       posts.push({ ...base, quando: pub.quando || p.criado, estado: 'no_ar', redes: [{ rede: 'instagram', estado: 'no_ar', url: pub.permalink || '' }] });
@@ -165,6 +174,59 @@ async function lerArquivo(repo, caminho, token) {
   return r.text();
 }
 
+// Mesmo que lerArquivo, mas devolve os bytes (imagem). null = não existe.
+async function lerBinario(repo, caminho, token) {
+  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + caminho, {
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json', 'User-Agent': 'central-painel', 'X-GitHub-Api-Version': '2022-11-28' },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) return null;
+  return Buffer.from(await r.arrayBuffer());
+}
+
+// Baixa um vídeo do Telegram pelo file_id (o mesmo bot dos robôs). O endereço tem o token: nunca vai para log nem para a página.
+async function baixarDoTelegram(fileId) {
+  const token = process.env.TELEGRAM_TOKEN;
+  if (!token) return null;
+  const r = await fetch('https://api.telegram.org/bot' + token + '/getFile?file_id=' + encodeURIComponent(fileId), { signal: AbortSignal.timeout(20000) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok || !j.result || !j.result.file_path) return null;
+  const v = await fetch('https://api.telegram.org/file/bot' + token + '/' + j.result.file_path, { signal: AbortSignal.timeout(60000) });
+  if (!v.ok) return null;
+  return Buffer.from(await v.arrayBuffer());
+}
+
+// Só os posts que ainda vão sair (na fila ou agendados, de ontem em diante) ganham prévia: os que já saíram têm o link do post.
+// Grava em cache/previas/ e põe no post o endereço relativo (ex.: "previas/S261202-2.mp4").
+// Se não der para baixar, o post fica sem prévia (nunca derruba a leitura).
+async function buscarPrevias(perfil, repo, posts, token, hoje = D.hojeSP(), pasta = PASTA_PREVIAS) {
+  const desde = D.somarDias(hoje, -1);
+  for (const p of posts) {
+    const f = p.fonte_previa;
+    delete p.fonte_previa;
+    if (!f || !['fila', 'agendado'].includes(p.estado) || D.diaDoInstante(p.quando) < desde) continue;
+    try {
+      if (f.tipo === 'url') { p.previa = f.url; continue; }
+      let bytes = null, ext = '';
+      if (f.tipo === 'github') {
+        // a arte em .jpg (quando existe) é bem mais leve que a .png
+        const jpg = f.caminho.replace(/\.png$/i, '.jpg');
+        if (jpg !== f.caminho) { bytes = await lerBinario(repo, jpg, token); ext = '.jpg'; }
+        if (!bytes) { bytes = await lerBinario(repo, f.caminho, token); ext = path.extname(f.caminho).toLowerCase(); }
+      } else if (f.tipo === 'telegram' && f.mb <= 19) { // o Telegram só entrega arquivos de até 20 MB para bot
+        bytes = await baixarDoTelegram(f.file_id); ext = '.mp4';
+      }
+      if (!bytes) continue;
+      const nome = (perfil + '-' + p.id).replace(/[^\w.-]/g, '_') + ext;
+      fs.mkdirSync(pasta, { recursive: true });
+      fs.writeFileSync(path.join(pasta, nome), bytes);
+      p.previa = 'previas/' + nome;
+    } catch (e) {
+      console.log('⚠️ ' + perfil + ' ' + p.id + ': sem prévia (' + e.message + ')');
+    }
+  }
+}
+
 // Pautas dos últimos dias (pelo nome do arquivo, ex.: S261202-3.json)
 async function lerPautasRecentes(repo, token, desde) {
   const lista = JSON.parse((await lerArquivo(repo, 'pautas', token)) || '[]');
@@ -195,10 +257,11 @@ async function lerTodos(config, token, hoje = D.hojeSP()) {
   const resultado = { lido_em: new Date().toISOString(), robos: {} };
   await Promise.all((config.robos || []).map(async ({ perfil, repo }) => {
     try {
-      const posts = await lerRobo(perfil, repo, token, hoje);
       // guarda só o que interessa ao calendário (últimos dias e futuro)
       const desde = D.somarDias(hoje, -DIAS_ATRAS);
-      resultado.robos[perfil] = { ok: true, erro: '', posts: posts.filter(p => p.quando && D.diaDoInstante(p.quando) >= desde) };
+      const posts = (await lerRobo(perfil, repo, token, hoje)).filter(p => p.quando && D.diaDoInstante(p.quando) >= desde);
+      await buscarPrevias(perfil, repo, posts, token, hoje);
+      resultado.robos[perfil] = { ok: true, erro: '', posts };
     } catch (e) {
       resultado.robos[perfil] = { ok: false, erro: e.message, posts: [] };
     }
@@ -215,6 +278,7 @@ if (require.main === module) {
   (async () => {
     const token = process.env.GH_LEITURA;
     fs.mkdirSync(PASTA_CACHE, { recursive: true });
+    fs.rmSync(PASTA_PREVIAS, { recursive: true, force: true }); // prévias velhas saem
     if (!token) {
       console.log('❌ Falta o segredo GH_LEITURA (token do GitHub só de leitura). A página sai sem os agendados.');
       process.exit(1);
@@ -231,4 +295,4 @@ if (require.main === module) {
   })().catch(e => { console.log('❌ ' + e.message); process.exit(1); });
 }
 
-module.exports = { interpretarMotor, interpretarJararaca, interpretarFafito, semEntidades, lerTodos, lerCache, ARQUIVO_CACHE };
+module.exports = { buscarPrevias, PASTA_PREVIAS, interpretarMotor, interpretarJararaca, interpretarFafito, semEntidades, lerTodos, lerCache, ARQUIVO_CACHE };
