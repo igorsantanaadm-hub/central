@@ -47,7 +47,7 @@ Detalhes da regra (código em `src/hoje.js`, valores em `src/regras.js`):
 
 Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `mensal`), `minutos` (por perfil quando for por perfil), e conforme o caso `perfis` (`[todos]` ou lista), `so_com_rede` (só perfis com essa rede ativa), `quantidade`, `dia` (`seg`…`dom`), `dia_do_mes`, `registrar_em` (arquivo onde o resultado é anotado).
 
-**Catálogo inicial:**
+**Catálogo inicial** (em 02/12/2026 o Igor tirou T02 "Responder comentários" e T03 "Fixar comentário": os posts ainda não têm comentários; voltam quando tiverem):
 ```yaml
 # --- Rotina rápida (todo dia, todos os perfis) ---
 - { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos], minutos: 2 }

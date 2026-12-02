@@ -64,11 +64,11 @@ test('config.yml: perfil inexistente no rodízio', () => {
 });
 
 test('tarefas.yml: id repetido, semanal sem dia e frequência errada', () => {
-  let pasta = copiaEstragada('tarefas.yml', '{ id: T02,', '{ id: T01,');
+  let pasta = copiaEstragada('tarefas.yml', '{ id: T04,', '{ id: T01,');
   esperaErro(validarTudo(pasta), 'tarefas.yml', 'id "T01" aparece mais de uma vez');
 
   pasta = copiaEstragada('tarefas.yml', 'frequencia: semanal, dia: sab, minutos: 40', 'frequencia: semanal, minutos: 40');
-  esperaErro(validarTudo(pasta), 'tarefas.yml → item 10 (T20)', 'falta o campo "dia"');
+  esperaErro(validarTudo(pasta), '(T20)', 'falta o campo "dia"');
 
   pasta = copiaEstragada('tarefas.yml', 'id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia',
     'id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: diario');

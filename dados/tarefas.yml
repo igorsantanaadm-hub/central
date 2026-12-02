@@ -5,8 +5,6 @@
 
 # --- Rotina rápida (todo dia, todos os perfis) ---
 - { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos], minutos: 2 }
-- { id: T02, titulo: "Responder comentários (prioridade: 1ª hora após o post)", frequencia: diaria, perfis: [todos], minutos: 5 }
-- { id: T03, titulo: "Fixar comentário com uma pergunta", frequencia: diaria, perfis: [todos], minutos: 1 }
 - { id: T04, titulo: "Repostar o vídeo nos Stories do Instagram", frequencia: diaria, perfis: [todos], minutos: 1 }
 - { id: T05, titulo: "Ver avisos de erro dos robôs no Telegram", frequencia: diaria, perfis: [geral], minutos: 2 }
 
