@@ -71,6 +71,8 @@ jobs:
         continue-on-error: true   # sem isso a página sai do mesmo jeito, só sem os agendados
         env:
           GH_LEITURA: ${{ secrets.GH_LEITURA }}
+          # o mesmo bot dos robôs: só para baixar o vídeo pronto (prévia) dos agendados do Sabia e do Giro
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         run: node src/robos.js
 
       - name: Gerar a página

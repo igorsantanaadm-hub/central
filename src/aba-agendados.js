@@ -30,6 +30,18 @@ function juntarPosts(robos) {
   return lista.sort((a, b) => new Date(a.quando) - new Date(b.quando));
 }
 
+// Logotipo do perfil (dados/logos/) ou, sem logo, as iniciais na cor da ficha
+const corValida = (c) => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '';
+function avatar(dados, perfil) {
+  const nome = nomePerfil(dados, perfil);
+  const logo = dados.logos && dados.logos[perfil];
+  if (logo) return '<img class="avatar" src="' + esc(logo) + '" alt="" title="' + esc(nome) + '" loading="lazy">';
+  const cores = (dados.perfis[perfil] && dados.perfis[perfil].cores) || {};
+  const fundo = corValida(cores.primaria), letra = corValida(cores.texto);
+  const iniciais = nome.split(/\s+/).map(p => p.replace(/[^\p{L}\p{N}]/gu, '')[0] || '').join('').slice(0, 2).toUpperCase();
+  return '<span class="avatar" title="' + esc(nome) + '"' + (fundo ? ' style="background:' + fundo + (letra ? ';color:' + letra : '') + '"' : '') + '>' + esc(iniciais) + '</span>';
+}
+
 // Um cartão de post. comPerfil = mostra o nome do perfil (na lista do celular)
 function cartao(dados, p, comPerfil, comDia = false) {
   const redes = (p.redes || []).map(r => '<span class="rede-' + esc(r.estado) + '" title="' + esc(R.REDE_NOME[r.rede] || r.rede) + ': ' + esc(NOME_ESTADO[r.estado] || r.estado) + '">' +
@@ -37,10 +49,13 @@ function cartao(dados, p, comPerfil, comDia = false) {
   const link = (p.redes || []).find(r => r.url);
   const dia = comDia ? DIA_CURTO[D.diaSemana(p.dia)] + ' ' + D.dataBR(p.dia) + ' ' : '';
   const corpo = '<span class="post-topo"><b class="hora">' + esc(dia + p.hora) + '</b>' +
-    (comPerfil ? '<span class="post-perfil">' + esc(nomePerfil(dados, p.perfil)) + '</span>' : '') + '</span>' +
+    (comPerfil ? '<span class="post-perfil">' + avatar(dados, p.perfil) + esc(nomePerfil(dados, p.perfil)) + '</span>' : '') + '</span>' +
     '<span class="post-titulo">' + esc(p.titulo) + '</span>' +
     '<span class="post-meta"><span class="estado">' + esc(NOME_ESTADO[p.estado] || p.estado) + '</span>' +
-    (p.tipo ? ' · ' + esc(p.tipo) : '') + (redes ? ' <span class="redes">' + redes + '</span>' : '') + '</span>';
+    (p.tipo ? ' · ' + esc(p.tipo) : '') + (redes ? ' <span class="redes">' + redes + '</span>' : '') + '</span>' +
+    // prévia do que vai sair (vídeo ou arte): abre numa aba nova
+    (p.previa && !link ? '<a class="previa" href="' + esc(p.previa) + '" target="_blank" rel="noopener">' +
+      (/\.(png|jpe?g|webp)$/i.test(p.previa) ? '🖼️ ver arte' : '▶️ ver vídeo') + '</a>' : '');
   const attrs = ' class="post est-' + esc(p.estado) + '" data-perfil="' + esc(p.perfil) + '"';
   return link ? '<a' + attrs + ' href="' + esc(link.url) + '" target="_blank" rel="noopener">' + corpo + '</a>' : '<div' + attrs + '>' + corpo + '</div>';
 }
@@ -67,8 +82,8 @@ function abaAgendados(dados, robos, data) {
   // Lista de "esperando seu ok": é o que pede ação
   const esperando = posts.filter(p => p.estado === 'esperando' && p.dia >= limiteEsperando).reverse(); // mais novos primeiro
   const blocoEsperando = esperando.length
-    ? '<div class="cartao"><h2><span>Esperando seu ok no Telegram</span><span class="min">' + esperando.length + '</span></h2><div class="posts">' +
-      esperando.map(p => cartao(dados, p, true, true)).join('') + '</div></div>'
+    ? '<details class="cartao dobra" data-dobra="esperando" open><summary><h2><span>Esperando seu ok no Telegram</span><span class="min">' + esperando.length + '</span></h2></summary><div class="posts">' +
+      esperando.map(p => cartao(dados, p, true, true)).join('') + '</div></details>'
     : '';
 
   // Filtro por perfil (celular)
@@ -86,7 +101,7 @@ function abaAgendados(dados, robos, data) {
     const cabDias = dias.map(d => '<th' + (d === data ? ' class="hoje"' : '') + '>' + DIA_CURTO[D.diaSemana(d)] + ' <b>' + d.slice(8) + '</b>' + (d === data ? ' · hoje' : '') + '</th>').join('');
     const linhas = R.PERFIS.map(p => {
       const temRobo = comRobo.includes(p);
-      return '<tr><th class="perfil">' + esc(nomePerfil(dados, p)) + (temRobo ? '' : '<div class="miudo">sem robô</div>') + '</th>' +
+      return '<tr><th class="perfil">' + avatar(dados, p) + esc(nomePerfil(dados, p)) + (temRobo ? '' : '<div class="miudo">sem robô</div>') + '</th>' +
         dias.map(d => '<td' + (d === data ? ' class="hoje"' : '') + '>' +
           posts.filter(x => x.perfil === p && x.dia === d).map(x => cartao(dados, x, false)).join('') + '</td>').join('') + '</tr>';
     }).join('');
@@ -95,9 +110,10 @@ function abaAgendados(dados, robos, data) {
     // Lista dia a dia (celular)
     const lista = '<div class="so-celular">' + dias.map(d => {
       const doDia = posts.filter(x => x.dia === d);
-      return '<div class="dia' + (d === data ? ' hoje' : '') + '"><h3>' + D.nomeDia(d) + ', ' + D.dataBR(d) + (d === data ? ' · hoje' : '') +
-        '<span class="min">' + (doDia.length || '') + '</span></h3>' +
-        (doDia.length ? '<div class="posts">' + doDia.map(x => cartao(dados, x, true)).join('') + '</div>' : '<p class="miudo nada">nada</p>') + '</div>';
+      // dia sem nada começa fechado
+      return '<details class="dia dobra' + (d === data ? ' hoje' : '') + '"' + (doDia.length ? ' open' : '') + '><summary><h3>' + D.nomeDia(d) + ', ' + D.dataBR(d) + (d === data ? ' · hoje' : '') +
+        '<span class="min">' + (doDia.length || 'nada') + '</span></h3></summary>' +
+        (doDia.length ? '<div class="posts">' + doDia.map(x => cartao(dados, x, true)).join('') + '</div>' : '<p class="miudo nada">nada</p>') + '</details>';
     }).join('') + '</div>';
 
     return '<div class="semana" data-semana="' + k + '"' + (k ? ' hidden' : '') + '><h2 class="titulo-semana">' + titulo + '</h2>' + grade + lista + '</div>';
@@ -108,7 +124,9 @@ function abaAgendados(dados, robos, data) {
 
   return '<section class="aba" id="agendados">' + cab +
     (erros ? '<div class="aviso vermelho">Não deu para ler alguns robôs (o resto está certo):<ul style="margin:.3rem 0 0;padding-left:1.1rem">' + erros + '</ul></div>' : '') +
-    resumo + blocoEsperando + botoesSemana + filtros + semanas +
+    resumo + blocoEsperando +
+    '<details class="dobra" data-dobra="calendario" open><summary><h2 class="titulo-dobra">Calendário</h2></summary>' +
+    botoesSemana + filtros + semanas + '</details>' +
     '<p class="miudo">O Fafito posta na hora, sem agenda. A hora da última leitura dos robôs está no rodapé.' + (semRobo.length ? ' Sem robô: ' + esc(semRobo.join(', ')) + '.' : '') + '</p>' +
     '</section>';
 }

@@ -99,3 +99,47 @@ test('versão da página ignora o rodapé (hora de atualização)', () => {
   assert.strictEqual(versaoDaPagina(a), versaoDaPagina(b));
   assert.notStrictEqual(versaoDaPagina(a), versaoDaPagina('<main>y</main><footer></footer>'));
 });
+
+test('aba Agendados: logotipo (ou iniciais), partes que abrem/fecham e link da prévia', () => {
+  const dados = carregarDados();
+  dados.logos = { 'sabia-nao': 'logos/sabia-nao.png' };
+  const robos = { lido_em: AGORA, robos: {
+    'sabia-nao': { ok: true, posts: [{ id: 'S261203-1', titulo: 'Sal', quando: '2026-12-03T15:00:00Z', estado: 'agendado', tipo: 'vídeo', redes: [], previa: 'previas/sabia-nao-S261203-1.mp4' }] },
+    jararaca: { ok: true, posts: [{ id: 'J261203-1', titulo: 'Arte', quando: '2026-12-03T15:00:00Z', estado: 'agendado', tipo: 'imagem', redes: [], previa: 'previas/jararaca-J261203-1.jpg' }] },
+  } };
+  const html = abaAgendados(dados, robos, '2026-12-02');
+  assert.ok(html.includes('<img class="avatar" src="logos/sabia-nao.png"'));
+  assert.ok(html.includes('>G6</span>'), 'Giro 60 sem logo aparece com as iniciais');
+  assert.ok(html.includes('data-dobra="calendario"'));
+  assert.ok(html.includes('href="previas/sabia-nao-S261203-1.mp4"') && html.includes('▶️ ver vídeo'));
+  assert.ok(html.includes('🖼️ ver arte'));
+});
+
+test('prévias: só de quem ainda vai sair; arte do GitHub em .jpg; link público direto', async () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const { buscarPrevias } = require('../src/robos');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'previas-'));
+  const fetchAntes = global.fetch;
+  const pedidos = [];
+  global.fetch = async (url) => { pedidos.push(url); return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer }; };
+  try {
+    const posts = [
+      { id: 'J1', quando: '2026-12-03T15:00:00Z', estado: 'agendado', fonte_previa: { tipo: 'github', caminho: 'pautas/J1-arte/arte.png' } },
+      { id: 'J2', quando: '2026-12-03T15:00:00Z', estado: 'fila', fonte_previa: { tipo: 'url', url: 'https://exemplo.com/v.mp4' } },
+      { id: 'J3', quando: '2026-12-01T15:00:00Z', estado: 'no_ar', fonte_previa: { tipo: 'github', caminho: 'x.png' } },
+      { id: 'J4', quando: '2026-11-20T15:00:00Z', estado: 'fila', fonte_previa: { tipo: 'github', caminho: 'y.png' } },
+    ];
+    await buscarPrevias('jararaca', 'dono/Jararaca', posts, 'token-falso', '2026-12-02', pasta);
+    assert.strictEqual(posts[0].previa, 'previas/jararaca-J1.jpg');
+    assert.ok(fs.existsSync(path.join(pasta, 'jararaca-J1.jpg')));
+    assert.ok(pedidos[0].endsWith('pautas/J1-arte/arte.jpg'), 'tenta a .jpg (mais leve) primeiro');
+    assert.strictEqual(posts[1].previa, 'https://exemplo.com/v.mp4');
+    assert.strictEqual(posts[2].previa, undefined, 'já no ar: tem o link do post, sem prévia');
+    assert.strictEqual(posts[3].previa, undefined, 'fila velha: não baixa');
+    assert.ok(posts.every(p => !('fonte_previa' in p)), 'a fonte (file_id etc.) não vai para a página');
+    assert.strictEqual(pedidos.length, 1);
+  } finally {
+    global.fetch = fetchAntes;
+    fs.rmSync(pasta, { recursive: true, force: true });
+  }
+});
