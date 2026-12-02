@@ -1,0 +1,22 @@
+# ⚙️ CONFIGURAÇÃO DA CENTRAL
+# Pode editar pelo site do GitHub: lápis ✏️ → mudar → "Commit changes".
+# Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
+
+# Perfil do dia (rodízio). Valores: sabia-nao, giro-60, varzeiro, e-voce, jararaca,
+# geral (dia de métricas e qualidade) ou folga.
+rodizio:
+  seg: sabia-nao
+  ter: giro-60
+  qua: varzeiro
+  qui: e-voce
+  sex: jararaca
+  sab: geral
+  dom: folga
+
+orcamento_min_dia: 120    # minutos por dia; a aba Hoje fica amarela se passar
+parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
+
+# Robôs cuja saúde a central acompanha (só leitura). repo = "dono/nome" no GitHub.
+robos:
+  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
+  - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }

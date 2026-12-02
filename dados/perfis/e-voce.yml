@@ -1,0 +1,17 @@
+# FICHA DO PERFIL — E Você?
+# Campo vazio ("") = ainda não definido. Preencha na Etapa 6.
+
+id: e-voce
+nome: "E Você?"
+nicho: ""
+tom: ""
+voz: { motor: kokoro, id: pf_dora, pitch: -10 }   # pitch em %: -10 = 10% mais grave
+cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
+fontes: { titulo: "", legenda: "" }
+bio_padrao: ""
+hashtags_fixas: []
+duracao_s: { min: 45, max: 60 }
+horarios: []
+regras_conteudo: []
+proibido: []
+repo_robo: ""
