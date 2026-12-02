@@ -1,0 +1,47 @@
+# CLAUDE.md — Central de Planejamento (Indústria Digital + Jararaca)
+
+## O que é este repositório
+Painel único para o Igor não se perder entre 5 perfis e ~30 contas de redes sociais.
+Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?** e **Jararaca** (@jararacacorp, perfil libertário).
+A central **não produz vídeo e não publica nada**. Ela mostra o que fazer hoje, o estado das contas e dos robôs, e avisa o que está para vencer ou quebrar.
+
+- Etapas de construção: `docs/roteiro.md`
+- Formato de cada arquivo de `dados/`: `docs/formatos.md` → **leia só quando a tarefa mexer em `dados/` ou no gerador**.
+
+## Quem é o dono
+Igor: pouca experiência com programação, constrói com IA. Portanto:
+- Explique em português simples o que você vai fazer **antes** de fazer, e o que ele precisa clicar, passo a passo.
+- Código legível e comentado em português. Pode usar bibliotecas conhecidas e dividir em arquivos quando isso deixar mais claro. Evite só a complexidade que ele não conseguiria entender ou consertar com a sua ajuda.
+- Antes de adicionar **qualquer serviço, conta ou dependência nova**, pergunte e diga se tem custo ou limite grátis.
+
+## Regras que não se quebram
+1. **Custo zero.** Nada que exija cartão de crédito.
+2. **A página é pública (endereço difícil de adivinhar), então nunca mostra:** senha, token, chave, e-mail de login, código 2FA. Senhas ficam num gerenciador de senhas, nunca no repo.
+3. **Segredos só no GitHub Secrets.** Nunca escreva uma chave em arquivo, log ou commit. Nunca imprima variáveis de ambiente.
+4. **Testes rodam sem chaves nem internet** (`npm test`). Eles validam todos os arquivos de `dados/`. Arquivo errado = página não publicada + erro no Telegram.
+5. **A central só lê os repos dos robôs.** Nunca escreve neles nem dispara workflow deles.
+6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade.
+
+## Como funciona
+- **Dados em YAML** na pasta `dados/`. O Igor edita pelo site do GitHub (lápis), no celular ou no notebook.
+- **`src/gerar.js`** lê os YAML, consulta a API do GitHub (saúde dos robôs) e gera uma página estática em `site/`. Sem IA: a operação não gasta token.
+- **`painel.yml`**: a cada push em `dados/` e de 6 em 6 horas → `npm test` → gerar → publicar no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
+- **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
+- Bot do Telegram: o mesmo dos robôs (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`).
+
+## A página
+- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
+- HTML + CSS + um pouco de JS, sem framework. Rodapé: "atualizado em <data e hora>".
+- Cada aba tem um link "editar" que abre o YAML correspondente no site do GitHub.
+- Os ✅ da aba Hoje ficam guardados **no navegador** (por data, zeram no dia seguinte; sempre com try/catch). Não sincronizam entre celular e notebook. Tarefas de uma vez só (ex.: criar conta) são concluídas mudando o YAML, não pelo ✅.
+
+## Convenções
+- Fuso: `America/Sao_Paulo`. Cron em UTC e fora da hora cheia.
+- IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`.
+- Erros: avisar no Telegram com o nome do passo que falhou. Nunca falhar em silêncio.
+- Gasto estimado de GitHub Actions: ~3 a 5 min por dia. Anotar o real em `docs/custos.md`.
+
+## Diário de bordo (obrigatório)
+Ao terminar cada tarefa: acrescente em `docs/diario.md` uma entrada com data, o que foi feito,
+decisões e problemas (máximo 5 linhas). Mensagens de commit em português, explicando o porquê.
+Novo serviço → anote em `docs/custos.md`.

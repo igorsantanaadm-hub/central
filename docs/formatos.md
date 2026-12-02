@@ -1,0 +1,181 @@
+# Formatos dos arquivos de `dados/`
+
+Todos em YAML, editáveis pelo site do GitHub. O `npm test` valida cada um.
+
+---
+
+## `config.yml`
+```yaml
+rodizio:            # perfil do dia
+  seg: sabia-nao
+  ter: giro-60
+  qua: varzeiro
+  qui: e-voce
+  sex: jararaca
+  sab: geral        # dia de métricas e qualidade
+  dom: folga
+orcamento_min_dia: 120
+parado_apos_horas: 26
+robos:
+  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
+  - { perfil: sabia-nao, repo: "" }   # confirmar dono/nome do repo
+```
+
+---
+
+## `tarefas.yml` — tarefas do dia
+Catálogo de tarefas recorrentes. A aba **Hoje** monta a lista do dia assim:
+1. Tarefas `diaria` (bloco **Rotina rápida**), repetidas para cada perfil quando `perfis: [todos]`.
+2. Tarefas `perfil_do_dia` (bloco **Perfil do dia**), só para o perfil do rodízio.
+3. Tarefas `semanal` cujo `dia` é hoje, e `mensal` cujo `dia_do_mes` é hoje.
+4. **Automáticas** (bloco **Pendências**), geradas de outros arquivos:
+   - cada conta `falta_criar` em `contas.yml` → "Criar <rede> — <perfil>" (no máximo 3 por dia, as de rede principal primeiro);
+   - cada item de `pendencias` em `contas.yml`;
+   - vencimentos em até 7 dias; datas do calendário em até 3 dias.
+
+No topo: soma dos minutos estimados × `orcamento_min_dia` (amarelo se passar).
+
+Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `mensal`), `minutos` (por perfil quando for por perfil), e conforme o caso `perfis` (`[todos]` ou lista), `so_com_rede` (só perfis com essa rede ativa), `quantidade`, `dia` (`seg`…`dom`), `dia_do_mes`, `registrar_em` (arquivo onde o resultado é anotado).
+
+**Catálogo inicial:**
+```yaml
+# --- Rotina rápida (todo dia, todos os perfis) ---
+- { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos], minutos: 2 }
+- { id: T02, titulo: "Responder comentários (prioridade: 1ª hora após o post)", frequencia: diaria, perfis: [todos], minutos: 5 }
+- { id: T03, titulo: "Fixar comentário com uma pergunta", frequencia: diaria, perfis: [todos], minutos: 1 }
+- { id: T04, titulo: "Repostar o vídeo nos Stories do Instagram", frequencia: diaria, perfis: [todos], minutos: 1 }
+- { id: T05, titulo: "Ver avisos de erro dos robôs no Telegram", frequencia: diaria, perfis: [geral], minutos: 2 }
+
+# --- Perfil do dia (rodízio) ---
+- { id: T10, titulo: "Seguir e interagir com contas-alvo (comentário útil, não só 'top')", frequencia: perfil_do_dia, quantidade: 15, minutos: 20, registrar_em: contas-alvo.yml }
+- { id: T11, titulo: "X: 2 a 3 posts ou respostas sobre assunto do momento", frequencia: perfil_do_dia, so_com_rede: x, minutos: 15 }
+- { id: T12, titulo: "Ver o que está bombando no nicho e anotar ideias de tema", frequencia: perfil_do_dia, minutos: 15 }
+- { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia, minutos: 10 }
+
+# --- Semanal ---
+- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, minutos: 40, registrar_em: qualidade.yml }
+- { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab, minutos: 20 }
+- { id: T22, titulo: "Escolher 1 teste por perfil para a próxima semana", frequencia: semanal, dia: sab, minutos: 15, registrar_em: aprendizados.yml }
+- { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab, minutos: 15 }
+- { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, minutos: 10, registrar_em: calendario.yml }
+
+# --- Mensal ---
+- { id: T30, titulo: "Saúde das contas: avisos, restrições, strikes", frequencia: mensal, dia_do_mes: 1, minutos: 20 }
+- { id: T31, titulo: "Progresso até as metas de monetização", frequencia: mensal, dia_do_mes: 1, minutos: 15 }
+- { id: T32, titulo: "Decidir se alguma rede deve ser pausada", frequencia: mensal, dia_do_mes: 1, minutos: 10, registrar_em: contas.yml }
+- { id: T33, titulo: "Revisar bios e links na bio", frequencia: mensal, dia_do_mes: 1, minutos: 15 }
+```
+
+---
+
+## `contas.yml` — mapa de contas
+Uma entrada por perfil × rede. Redes: `youtube`, `instagram`, `tiktok`, `facebook`, `kwai`, `x`, `threads`, `pinterest`.
+Status: `falta_criar` · `criada` · `configurada` · `verificada` · `monetizada` · `so_reservar` · `pausada`.
+`configurada` = implantação completa (foto, bio padrão, link na bio, conta profissional/criador, 2FA, rótulo de IA).
+
+```yaml
+sabia-nao:
+  youtube:   { status: criada, usuario: "", principal: true, pendencias: [verificar canal] }
+  instagram: { status: criada, usuario: "@canal.sabia.nao", principal: true, pendencias: [] }
+  kwai:      { status: falta_criar, usuario: "", principal: false, pendencias: [] }
+  x:         { status: so_reservar, usuario: "", principal: false, pendencias: [] }
+```
+
+Regra de redes (02/12/2026):
+- **Todos:** YouTube, Instagram, TikTok, Facebook, Kwai. Nenhum tem Kwai ainda → `falta_criar`.
+- **X ativo:** Giro 60, VARzeiro, E Você? e Jararaca. No Sabia Não?, `so_reservar`.
+- **Threads e Pinterest:** `so_reservar` em todos.
+
+Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60. O resto: `falta_criar` até o Igor confirmar.
+
+A aba mostra uma **grade perfil × rede** colorida por status e o contador de pendências no topo.
+
+---
+
+## `perfis/<id>.yml` — ficha de cada perfil
+Formato pensado para servir também de arquivo de variáveis do futuro motor comum de produção (não integrar agora).
+
+```yaml
+id: sabia-nao
+nome: "Sabia Não?"
+nicho: curiosidades
+tom: ""
+voz: { motor: kokoro, id: pf_dora, pitch: 0 }
+cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
+fontes: { titulo: "", legenda: "" }
+bio_padrao: ""
+hashtags_fixas: []
+duracao_s: { min: 20, max: 60 }
+horarios: ["12:00", "19:00"]
+regras_conteudo: []
+proibido: []
+repo_robo: ""
+```
+Já conhecidos: vozes Sabia Não? `pf_dora`, Giro 60 `pm_alex`, VARzeiro `pm_santa`, E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
+
+---
+
+## `vencimentos.yml`
+```yaml
+- item: "Token da Meta — Sabia Não?"
+  vence: 2027-01-30
+  avisar_dias_antes: 7
+  como_renovar: ""
+```
+Cores: vermelho (vencido), amarelo (≤ 7 dias), verde.
+
+---
+
+## `calendario.yml`
+```yaml
+- data: 2026-12-25
+  titulo: "Natal"
+  perfis: [todos]
+  ideia: ""
+```
+A página mostra os próximos 30 dias. **Não inventar datas** de jogos ou eventos sem fonte.
+
+---
+
+## `contas-alvo.yml` — quem seguir à mão
+```yaml
+jararaca:
+  - { usuario: "@exemplo", rede: x, por_que: "", seguindo: false }
+```
+Filtro por rede; "ainda não sigo" primeiro.
+
+---
+
+## `aprendizados.yml` — banco de aprendizados
+```yaml
+- id: A001
+  data: 2026-12-02
+  perfil: sabia-nao
+  variavel: gancho        # gancho | duracao | horario | tema | visual | voz | outro
+  hipotese: ""
+  resultado: ""
+  status: em_teste        # em_teste | confirmado | descartado
+  aplicar_em: []
+```
+Destaca os `confirmado`. Em cada perfil, mostra os aprendizados de outros perfis que o citam em `aplicar_em`.
+
+---
+
+## `qualidade.yml` — histórico de qualidade
+```yaml
+- data: 2026-12-06
+  perfil: sabia-nao
+  video: S261205-1
+  notas: { gancho: 4, legenda: 5, audio: 5, imagem: 4, fonte: 5, variacao: 3 }   # 1 a 5
+  erro_factual: false
+  observacao: ""
+```
+`variacao` = quanto o vídeo difere dos anteriores (defesa contra a regra de conteúdo inautêntico do YouTube).
+Mostra a média semanal por perfil e por critério; `erro_factual: true` em vermelho.
+
+---
+
+## Saúde dos robôs (não é arquivo, é consulta)
+- API do GitHub: últimas execuções de cada workflow dos repos em `config.yml`.
+- Token fine-grained só leitura (`Actions: read`, `Metadata: read`) → segredo `GH_LEITURA`.
+- Por robô: último sucesso, última falha (nome do workflow) e "parado" se não roda há mais de `parado_apos_horas`.
