@@ -9,7 +9,7 @@ sabia-nao:
   youtube:   { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@canal.sabia.nao",          principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@canal.sabia.nao",          principal: true,  pendencias: [] }
-  facebook:  { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
+  facebook:  { status: criada,      usuario: "61596658888306",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
   threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
@@ -19,7 +19,7 @@ giro-60:
   youtube:   { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@giro.60",                  principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@canalgiro60",              principal: true,  pendencias: [] }
-  facebook:  { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
+  facebook:  { status: criada,      usuario: "61596061631585",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
@@ -60,7 +60,7 @@ fafito:
   youtube:   { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
   instagram: { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
-  facebook:  { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
+  facebook:  { status: criada,      usuario: "61596869530558",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: criada,      usuario: "@fafitoofertas",            principal: false, pendencias: [] }
   threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }

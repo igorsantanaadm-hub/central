@@ -10,7 +10,7 @@ voz: { motor: gemini, id: Kore, pitch: 0 }
 voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }   # usada quando a cota do Gemini acaba
 cores: { primaria: "#19B5A9", secundaria: "#FF5A6E", fundo: "#2ED3C6", texto: "#1B1446" }
 fontes: { titulo: Fredoka, legenda: Fredoka }
-bio_padrao: ""
+bio_padrao: "Curiosidades com fonte, todo dia. Vídeos feitos com IA e checados por gente."   # do rascunho da página de links do robô
 hashtags_fixas: ["#sabianao"]
 duracao_s: { min: 25, max: 45 }
 horarios: ["12:00", "19:00"]   # alternando dia a dia (seg 12h, ter 19h…)
