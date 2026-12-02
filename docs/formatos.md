@@ -194,6 +194,10 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
 - API do GitHub: últimas execuções de cada workflow dos repos em `config.yml`.
 - Token fine-grained só leitura (`Actions: read`, `Metadata: read`) → segredo `GH_LEITURA`.
 - Por robô: último sucesso, última falha (nome do workflow) e "parado" se não roda há mais de `parado_apos_horas`.
+- Feito em `src/robos.js → interpretarSaude` (últimas 100 execuções, `actions/runs`). Regras:
+  **vermelho** = a última execução terminada de alguma tarefa falhou (failure, timed_out, startup_failure) há no máximo 48 h;
+  **amarelo** = nenhuma execução há mais de `parado_apos_horas`; cancelada não conta como falha.
+- Aparece na aba Robôs e na mensagem da manhã (🔴 falhou / 🟠 parado / ⚠️ não deu para ler).
 
 ## Agendados (não é arquivo, é consulta)
 - `src/robos.js` lê pela API do GitHub (token `GH_LEITURA`, `Contents: read`), sem escrever nada, e grava `cache/robos.json` (fora do repo).

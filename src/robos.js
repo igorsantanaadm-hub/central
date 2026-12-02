@@ -158,6 +158,49 @@ function interpretarFafito(lista) {
   }));
 }
 
+// ------------------------------------------------------------------ saúde (execuções do GitHub Actions)
+const FALHAS = ['failure', 'timed_out', 'startup_failure']; // "cancelled" não é falha (fila trocada, você cancelou…)
+const HORAS_FALHA_RECENTE = 48; // falha mais velha que isso aparece na aba, mas não acende o vermelho
+
+// runs = lista "workflow_runs" da API (mais novas primeiro). agora = instante de referência (ISO).
+// Devolve { estado: ok|falha|parado|sem_execucao, ultima, horas_parado, workflows: [...] }
+function interpretarSaude(runs, agora = new Date().toISOString(), paradoHoras = 26) {
+  const lista = (Array.isArray(runs) ? runs : []).filter(r => r && r.name && r.created_at)
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const horasDesde = (iso) => (new Date(agora) - new Date(iso)) / 3600000;
+  const resumo = (r) => r ? { conclusao: r.status === 'completed' ? r.conclusion : r.status, quando: r.updated_at || r.created_at, url: r.html_url || '', evento: r.event || '' } : null;
+
+  const porNome = new Map();
+  for (const r of lista) {
+    if (!porNome.has(r.name)) porNome.set(r.name, []);
+    porNome.get(r.name).push(r);
+  }
+  const workflows = [];
+  for (const [nome, rs] of porNome) {
+    const terminadas = rs.filter(r => r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped');
+    const ultimaTerminada = terminadas[0];
+    const falhando = !!ultimaTerminada && FALHAS.includes(ultimaTerminada.conclusion) &&
+      horasDesde(ultimaTerminada.updated_at || ultimaTerminada.created_at) <= HORAS_FALHA_RECENTE;
+    workflows.push({
+      nome,
+      ultimo: resumo(rs[0]),
+      ultimo_sucesso: resumo(terminadas.find(r => r.conclusion === 'success')),
+      ultima_falha: resumo(terminadas.find(r => FALHAS.includes(r.conclusion))),
+      falhando,
+    });
+  }
+  // com falha primeiro, depois o que rodou por último
+  workflows.sort((a, b) => (b.falhando - a.falhando) || (new Date(b.ultimo.quando) - new Date(a.ultimo.quando)));
+
+  const ultima = lista.length ? lista[0].created_at : '';
+  const horasParado = ultima ? Math.floor(horasDesde(ultima)) : null;
+  let estado = 'ok';
+  if (!ultima) estado = 'sem_execucao';
+  else if (workflows.some(w => w.falhando)) estado = 'falha';
+  else if (horasParado > paradoHoras) estado = 'parado';
+  return { estado, ultima, horas_parado: horasParado, workflows };
+}
+
 // ------------------------------------------------------------------ leitura pela API do GitHub
 async function lerArquivo(repo, caminho, token) {
   const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + caminho, {
@@ -227,6 +270,22 @@ async function buscarPrevias(perfil, repo, posts, token, hoje = D.hojeSP(), past
   }
 }
 
+// Últimas 100 execuções de workflow do robô (só leitura: precisa de "Actions: read" no token)
+async function lerExecucoes(repo, token) {
+  const texto = await lerArquivoApi('/repos/' + repo + '/actions/runs?per_page=100', token);
+  return JSON.parse(texto).workflow_runs || [];
+}
+
+// Chamada genérica à API do GitHub que devolve texto (JSON)
+async function lerArquivoApi(caminho, token) {
+  const r = await fetch('https://api.github.com' + caminho, {
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'central-painel', 'X-GitHub-Api-Version': '2022-11-28' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error('execuções: o GitHub respondeu ' + r.status + (r.status === 401 || r.status === 403 || r.status === 404 ? ' (token sem "Actions: read" neste repositório?)' : ''));
+  return r.text();
+}
+
 // Pautas dos últimos dias (pelo nome do arquivo, ex.: S261202-3.json)
 async function lerPautasRecentes(repo, token, desde) {
   const lista = JSON.parse((await lerArquivo(repo, 'pautas', token)) || '[]');
@@ -253,17 +312,25 @@ async function lerRobo(perfil, repo, token, hoje) {
 }
 
 // Lê todos os robôs do config.yml. Devolve { lido_em, robos: { perfil: { ok, erro, posts } } }
-async function lerTodos(config, token, hoje = D.hojeSP()) {
+async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {}) {
   const resultado = { lido_em: new Date().toISOString(), robos: {} };
   await Promise.all((config.robos || []).map(async ({ perfil, repo }) => {
+    // Saúde: lida à parte (se os posts falharem, a saúde aparece do mesmo jeito, e vice-versa)
+    let saude;
+    try {
+      saude = { ok: true, erro: '', repo, ...interpretarSaude(await lerExecucoes(repo, token), resultado.lido_em, config.parado_apos_horas || 26) };
+    } catch (e) {
+      saude = { ok: false, erro: e.message, repo, estado: 'erro', workflows: [] };
+    }
     try {
       // guarda só o que interessa ao calendário (últimos dias e futuro)
       const desde = D.somarDias(hoje, -DIAS_ATRAS);
       const posts = (await lerRobo(perfil, repo, token, hoje)).filter(p => p.quando && D.diaDoInstante(p.quando) >= desde);
-      await buscarPrevias(perfil, repo, posts, token, hoje);
-      resultado.robos[perfil] = { ok: true, erro: '', posts };
+      if (previas) await buscarPrevias(perfil, repo, posts, token, hoje);
+      else posts.forEach(p => delete p.fonte_previa);
+      resultado.robos[perfil] = { ok: true, erro: '', posts, saude };
     } catch (e) {
-      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [] };
+      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude };
     }
   }));
   return resultado;
@@ -284,15 +351,18 @@ if (require.main === module) {
       process.exit(1);
     }
     const config = yaml.load(fs.readFileSync(path.join(__dirname, '..', 'dados', 'config.yml'), 'utf8'), { schema: yaml.CORE_SCHEMA });
-    const r = await lerTodos(config, token);
+    // --sem-previas: só para a mensagem da manhã (não precisa baixar vídeos)
+    const r = await lerTodos(config, token, D.hojeSP(), { previas: !process.argv.includes('--sem-previas') });
     fs.writeFileSync(ARQUIVO_CACHE, JSON.stringify(r));
     let falhou = false;
     for (const [perfil, x] of Object.entries(r.robos)) {
       if (x.ok) console.log('✅ ' + perfil + ': ' + x.posts.length + ' posts');
       else { falhou = true; console.log('❌ ' + perfil + ': ' + x.erro); }
+      if (x.saude.ok) console.log('   saúde: ' + x.saude.estado + ' (' + x.saude.workflows.length + ' workflows)');
+      else { falhou = true; console.log('❌ ' + perfil + ' (saúde): ' + x.saude.erro); }
     }
     if (falhou) process.exit(1);
   })().catch(e => { console.log('❌ ' + e.message); process.exit(1); });
 }
 
-module.exports = { buscarPrevias, PASTA_PREVIAS, interpretarMotor, interpretarJararaca, interpretarFafito, semEntidades, lerTodos, lerCache, ARQUIVO_CACHE };
+module.exports = { interpretarSaude, buscarPrevias, PASTA_PREVIAS, interpretarMotor, interpretarJararaca, interpretarFafito, semEntidades, lerTodos, lerCache, ARQUIVO_CACHE };

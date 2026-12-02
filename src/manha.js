@@ -14,6 +14,8 @@ const { montarHoje, nomePerfil } = require('./hoje');
 const { validarTudo } = require('./validar');
 const { carregarDados } = require('./gerar');
 const { enviar } = require('./avisar');
+const { lerCache } = require('./robos');
+const { quando } = require('./aba-robos');
 
 // Endereço da página (o mesmo projeto do painel.yml). O workflow pode trocar pela variável PAGINA.
 const PAGINA_PADRAO = 'https://central-p7k3x9.pages.dev';
@@ -32,8 +34,31 @@ function textoTempo(min) {
   return h + 'h' + String(m).padStart(2, '0');
 }
 
+// Linhas de alerta da saúde dos robôs (robos = cache/robos.json; null = não foi lido)
+function alertasRobos(dados, robos, data) {
+  if (!robos) return ['⚠️ Não deu para ler a saúde dos robôs hoje'];
+  const linhas = [];
+  for (const perfil of R.PERFIS) {
+    const s = robos.robos && robos.robos[perfil] && robos.robos[perfil].saude;
+    if (!s) continue;
+    const nome = nomePerfil(dados, perfil);
+    if (s.estado === 'falha') {
+      const ws = s.workflows.filter(w => w.falhando);
+      linhas.push('🔴 Robô ' + nome + ': falhou ' + ws.map(w => '"' + w.nome + '" (' + quando(w.ultima_falha && w.ultima_falha.quando, data) + ')').join(', '));
+    } else if (s.estado === 'parado') {
+      linhas.push('🟠 Robô ' + nome + ': parado há ' + s.horas_parado + ' h');
+    } else if (s.estado === 'sem_execucao') {
+      linhas.push('🟠 Robô ' + nome + ': nenhuma execução recente');
+    } else if (s.estado === 'erro') {
+      linhas.push('⚠️ Robô ' + nome + ': não deu para ler a saúde');
+    }
+  }
+  return linhas;
+}
+
 // Monta o texto da mensagem. Não manda nada: dá para testar com qualquer data.
-function montarMensagem(dados, data, pagina = PAGINA_PADRAO) {
+// robos: undefined = não fala dos robôs; null = leitura falhou; objeto = cache/robos.json
+function montarMensagem(dados, data, pagina = PAGINA_PADRAO, robos = undefined) {
   const hoje = montarHoje(dados, data);
   const linhas = [];
 
@@ -50,7 +75,7 @@ function montarMensagem(dados, data, pagina = PAGINA_PADRAO) {
 
   // Alertas: os mesmos itens da aba Hoje → Pendências, só vencimentos e calendário
   const pend = hoje.blocos.find(b => b.id === 'pendencias').itens;
-  const alertas = [];
+  const alertas = robos === undefined ? [] : alertasRobos(dados, robos, data);
   for (const it of pend) {
     if (it.chave.startsWith('venc:')) {
       alertas.push((it.alerta === 'vermelho' ? '🔴 ' : '🟡 ') + it.titulo + ': ' + it.detalhe.split(' · como:')[0]);
@@ -78,7 +103,8 @@ if (require.main === module) {
     console.log('❌ Mensagem NÃO montada: ' + erros.length + ' problema(s) em dados/:\n' + erros.map(e => '  • ' + e).join('\n'));
     process.exit(1);
   }
-  const texto = montarMensagem(carregarDados(), data, process.env.PAGINA || PAGINA_PADRAO);
+  // robôs lidos pelo passo anterior do workflow (node src/robos.js --sem-previas)
+  const texto = montarMensagem(carregarDados(), data, process.env.PAGINA || PAGINA_PADRAO, lerCache());
   if (soMostrar) console.log(texto);
   else enviar(texto).catch(e => {
     console.log('⚠️ Não deu para mandar no Telegram: ' + e.message);
@@ -86,4 +112,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { montarMensagem, contarTarefas, textoTempo };
+module.exports = { alertasRobos, montarMensagem, contarTarefas, textoTempo };

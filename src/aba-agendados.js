@@ -131,4 +131,4 @@ function abaAgendados(dados, robos, data) {
     '</section>';
 }
 
-module.exports = { abaAgendados, juntarPosts };
+module.exports = { abaAgendados, juntarPosts, avatar };

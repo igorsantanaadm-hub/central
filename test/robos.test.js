@@ -143,3 +143,56 @@ test('prévias: só de quem ainda vai sair; arte do GitHub em .jpg; link públic
     fs.rmSync(pasta, { recursive: true, force: true });
   }
 });
+
+// ------------------------------------------------------------------ saúde dos robôs (Etapa 5)
+const { interpretarSaude } = require('../src/robos');
+const { abaRobos } = require('../src/aba-robos');
+const { alertasRobos } = require('../src/manha');
+// Execução de exemplo, no formato da API do GitHub
+const exec = (name, conclusion, quando, status = 'completed') => ({ name, status, conclusion, created_at: quando, updated_at: quando, html_url: 'https://github.com/x/y/actions/runs/1', event: 'schedule' });
+
+test('saúde: tudo certo, falha recente, falha antiga, cancelado e parado', () => {
+  const ok = interpretarSaude([exec('Pautas', 'success', '2026-12-02T14:00:00Z'), exec('Pautas', 'failure', '2026-12-01T14:00:00Z')], AGORA, 26);
+  assert.strictEqual(ok.estado, 'ok', 'falha seguida de sucesso já foi resolvida');
+  assert.strictEqual(ok.workflows[0].ultima_falha.quando, '2026-12-01T14:00:00Z');
+
+  const falha = interpretarSaude([exec('Cliques', 'success', '2026-12-02T14:30:00Z'), exec('Produzir', 'failure', '2026-12-02T13:00:00Z')], AGORA, 26);
+  assert.strictEqual(falha.estado, 'falha');
+  assert.strictEqual(falha.workflows[0].nome, 'Produzir', 'com falha aparece primeiro');
+
+  const antiga = interpretarSaude([exec('Cliques', 'success', '2026-12-02T14:30:00Z'), exec('Teste', 'failure', '2026-11-29T10:00:00Z')], AGORA, 26);
+  assert.strictEqual(antiga.estado, 'ok', 'falha de mais de 48 h não acende o vermelho');
+
+  const cancelado = interpretarSaude([exec('Cliques', 'cancelled', '2026-12-02T14:30:00Z'), exec('Cliques', 'success', '2026-12-02T12:00:00Z')], AGORA, 26);
+  assert.strictEqual(cancelado.estado, 'ok', 'cancelado não é falha');
+
+  const parado = interpretarSaude([exec('Cliques', 'success', '2026-11-30T10:00:00Z')], AGORA, 26);
+  assert.strictEqual(parado.estado, 'parado');
+  assert.strictEqual(parado.horas_parado, 53);
+
+  assert.strictEqual(interpretarSaude([], AGORA).estado, 'sem_execucao');
+  assert.strictEqual(interpretarSaude([exec('Produzir', null, '2026-12-02T14:50:00Z', 'in_progress')], AGORA).workflows[0].ultimo.conclusao, 'in_progress');
+});
+
+test('aba Robôs: robô com falha em vermelho, erro de leitura em amarelo; e o alerta da manhã', () => {
+  const dados = carregarDados();
+  const robos = { lido_em: AGORA, robos: {
+    'sabia-nao': { ok: true, posts: [], saude: { ok: true, repo: 'dono/sabia-nao', ...interpretarSaude([exec('Pautas', 'success', '2026-12-02T14:00:00Z')], AGORA) } },
+    'giro-60': { ok: true, posts: [], saude: { ok: true, repo: 'dono/giro60', ...interpretarSaude([exec('Produzir vídeo', 'failure', '2026-12-02T13:00:00Z')], AGORA) } },
+    jararaca: { ok: true, posts: [], saude: { ok: true, repo: 'dono/Jararaca', ...interpretarSaude([exec('Diário', 'success', '2026-11-30T09:00:00Z')], AGORA, 26) } },
+    fafito: { ok: false, posts: [], saude: { ok: false, erro: 'o GitHub respondeu 404', repo: 'dono/fafito', estado: 'erro', workflows: [] } },
+  } };
+  const html = abaRobos(dados, robos, '2026-12-02');
+  assert.ok(html.includes('robo-verde') && html.includes('robo-vermelho') && html.includes('robo-amarelo'));
+  assert.ok(html.includes('class="falhando"><td>Produzir vídeo'));
+  assert.ok(html.includes('https://github.com/dono/giro60/actions'));
+  assert.ok(html.includes('o GitHub respondeu 404'));
+
+  const linhas = alertasRobos(dados, robos, '2026-12-02');
+  assert.ok(linhas.some(l => l.startsWith('🔴 Robô Giro 60: falhou "Produzir vídeo" (hoje 10:00)')), linhas.join('\n'));
+  assert.ok(linhas.some(l => l.startsWith('🟠 Robô Jararaca: parado há')));
+  assert.ok(linhas.some(l => l.includes('Fafito') && l.includes('não deu para ler')));
+  assert.ok(!linhas.some(l => l.includes('Sabia')), 'robô em dia não aparece');
+  assert.deepStrictEqual(alertasRobos(dados, null, '2026-12-02'), ['⚠️ Não deu para ler a saúde dos robôs hoje']);
+  assert.ok(gerar({ data: '2026-12-02', agoraTexto: 'x', robos: null }).html.includes('id="robos"'));
+});

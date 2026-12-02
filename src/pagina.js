@@ -8,6 +8,7 @@ const R = require('./regras');
 const D = require('./datas');
 const { montarHoje, contasParaCriar, nomePerfil } = require('./hoje');
 const { abaAgendados } = require('./aba-agendados');
+const { abaRobos } = require('./aba-robos');
 
 // Endereço para editar um arquivo de dados/ no site do GitHub (abre direto no lápis)
 const REPO_CENTRAL = 'igorsantanaadm-hub/central';
@@ -15,7 +16,7 @@ const linkEditar = (arquivo) => 'https://github.com/' + REPO_CENTRAL + '/edit/ma
 
 // Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026.
 const ABAS = [
-  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['agenda', 'Agenda'],
+  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['agenda', 'Agenda'],
   ['seguir', 'Seguir'], ['aprendizados', 'Aprendizados'], ['qualidade', 'Qualidade'],
 ];
 
@@ -310,6 +311,7 @@ function montarPagina(dados, data, agoraTexto, robos = null) {
     abaAgendados(dados, robos, data) + '\n' +
     abaContas(dados) + '\n' +
     abaPerfis(dados, perfilDoDia) + '\n' +
+    abaRobos(dados, robos, data) + '\n' +
     abaAgenda(dados, data) + '\n' +
     abaSeguir(dados, perfilDoDia) + '\n' +
     abaAprendizados(dados) + '\n' +
