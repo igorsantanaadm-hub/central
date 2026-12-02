@@ -2,7 +2,7 @@
 
 ## O que é este repositório
 Painel único para o Igor não se perder entre 6 perfis e ~40 contas de redes sociais.
-Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?** e **Jararaca** (@jararacacorp, perfil libertário) e **Fafito Ofertas** (ofertas com link de afiliado, entrou em 02/12/2026).
+Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?**, **Jararaca** (@jararacacorp, perfil libertário) e **Fafito Ofertas** (ofertas com link de afiliado, entrou em 02/12/2026).
 A central **não produz vídeo e não publica nada**. Ela mostra o que fazer hoje, o estado das contas e dos robôs, e avisa o que está para vencer ou quebrar.
 
 - Etapas de construção: `docs/roteiro.md`

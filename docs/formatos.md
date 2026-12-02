@@ -93,7 +93,7 @@ sabia-nao:
 
 Regra de redes (02/12/2026):
 - **Todos:** YouTube, Instagram, TikTok, Facebook, Kwai. Nenhum tem Kwai ainda → `falta_criar`.
-- **X ativo:** Giro 60, VARzeiro, E Você? e Jararaca. No Sabia Não?, `so_reservar`.
+- **X ativo:** Giro 60, VARzeiro, E Você?, Jararaca e Fafito. No Sabia Não?, `so_reservar`.
 - **Threads e Pinterest:** `so_reservar` em todos.
 
 Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60; TikTok (@canal.sabia.nao) e Facebook do Sabia Não? criados (o robô já publica neles). O resto: `falta_criar` até o Igor confirmar.
