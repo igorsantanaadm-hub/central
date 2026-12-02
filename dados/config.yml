@@ -20,3 +20,4 @@ parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 robos:
   - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
   - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
+  - { perfil: giro-60,   repo: igorsantanaadm-hub/giro60 }

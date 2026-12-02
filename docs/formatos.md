@@ -126,7 +126,7 @@ repo_robo: igorsantanaadm-hub/sabia-nao
 - Cores em `"#RRGGBB"`; horários em `"HH:MM"`; `duracao_s` com `min` ≤ `max`, ou `""` nos dois enquanto não definido.
 - Campo de texto vazio (`""`) = ainda não definido.
 
-Já conhecidos (02/12/2026): Sabia Não? voz Gemini `Kore` com reserva Kokoro `pf_dora`, 25–45 s (como no robô); Giro 60 `pm_alex`; VARzeiro `pm_santa`; E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
+Já conhecidos (02/12/2026): Sabia Não? voz Gemini `Kore` com reserva Kokoro `pf_dora`, 25–45 s (como no robô); Giro 60 Gemini `Charon` com reserva Kokoro `pm_alex` (corrigido em 02/12/2026, lido do robô giro60); VARzeiro `pm_santa`; E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
 
 ---
 

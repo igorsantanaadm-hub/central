@@ -1,17 +1,27 @@
-# FICHA DO PERFIL — Jararaca (@jararacacorp)
-# Campo vazio ("") = ainda não definido. Preencha na Etapa 6 (Jararaca primeiro).
+# 🐍 FICHA DO PERFIL — Jararaca (@jararacacorp)
+# Preenchida com o que o robô (igorsantanaadm-hub/Jararaca) usava em 02/12/2026.
+# Campo vazio ("") = ainda não definido.
 
 id: jararaca
 nome: "Jararaca"
-nicho: "perfil libertário"
-tom: ""
-voz: { motor: "", id: "", pitch: 0 }
-cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
-fontes: { titulo: "", legenda: "" }
+nicho: "perfil libertário: notícias de política e economia comentadas"
+tom: "fatos checados com uma pitada de ironia, na linha do Manual Jararaca (do liberal clássico ao ancap)"
+voz: { motor: gemini, id: Kore, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }   # usada quando o Gemini falha (velocidade 1,05 no robô)
+cores: { primaria: "#FEC901", secundaria: "#D8D8D8", fundo: "#0C0C0C", texto: "#FFFFFF" }
+fontes: { titulo: Anton, legenda: Archivo }
 bio_padrao: ""
-hashtags_fixas: []
-duracao_s: { min: "", max: "" }
-horarios: []
-regras_conteudo: []
-proibido: []
+hashtags_fixas: ["#jararaca"]
+duracao_s: { min: 20, max: 60 }   # Reels; o perfil também posta carrossel e imagem
+horarios: ["12:00", "19:00"]
+regras_conteudo:
+  - "Fatos checados nas notícias e no site oficial do ato"
+  - "Abrir o Reel com algo que prenda no 1º segundo (número, conflito, pergunta)"
+  - "Números por extenso na fala e em algarismos na tela e na legenda"
+  - "Citação só do Manual, copiada exatamente; na dúvida, nenhuma"
+  - "Nada é publicado sem aprovação no Telegram"
+proibido:
+  - "Imputar crime (mentiu, roubou, corrupto… viram alerta nas travas)"
+  - "Rosto de político, marca ou bandeira estrangeira nos vídeos de fundo"
+  - "CTA escrito pela IA (o robô põe o cartão final)"
 repo_robo: igorsantanaadm-hub/Jararaca
