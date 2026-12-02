@@ -1,0 +1,99 @@
+# 🖥️ PAINEL — gera a página da Central e publica no Cloudflare Pages.
+# Roda sozinho:
+#   • quando você muda algo em dados/ (ou no código da página);
+#   • de 6 em 6 horas, logo depois da meia-noite de Brasília, para a lista de "Hoje" virar o dia;
+#   • quando você clica em "Run workflow" (aba Actions → Painel).
+# Ordem: testes → gerar → publicar. Se algum passo falhar, a página antiga continua no ar
+# e chega um aviso no Telegram dizendo qual passo falhou.
+#
+# Segredos usados (Settings → Secrets and variables → Actions):
+#   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+
+name: Painel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dados/**'
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/painel.yml'
+  schedule:
+    # UTC → Brasília: 3h17 = 0h17 · 9h17 = 6h17 · 15h17 = 12h17 · 21h17 = 18h17
+    - cron: '17 3,9,15,21 * * *'
+  workflow_dispatch:
+
+# Nunca dois ao mesmo tempo (o último pedido vence)
+concurrency:
+  group: painel
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Nome do projeto no Cloudflare Pages = começo do endereço (xxx.pages.dev).
+  # Difícil de adivinhar de propósito: a página é pública, só o endereço é "secreto".
+  PROJETO: central-p7k3x9
+  # Versão fixa do Wrangler (ferramenta oficial da Cloudflare para publicar)
+  WRANGLER: wrangler@3.90.0
+
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o repositório
+        id: baixar
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node 22
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        id: instalar
+        run: npm ci
+
+      - name: Testes (confere todos os arquivos de dados/)
+        id: testes
+        run: npm test
+
+      - name: Gerar a página
+        id: gerar
+        run: npm run gerar
+
+      - name: Publicar no Cloudflare Pages
+        id: publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "❌ Faltam os segredos CF_PAGES_TOKEN e/ou CF_ACCOUNT_ID (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          # Na primeira vez cria o projeto; nas outras ele já existe e o erro é ignorado.
+          npx --yes "$WRANGLER" pages project create "$PROJETO" --production-branch=main || echo "Projeto já existe, seguindo."
+          npx --yes "$WRANGLER" pages deploy site --project-name="$PROJETO" --branch=main --commit-dirty=true
+          echo "✅ Página no ar: https://$PROJETO.pages.dev"
+
+      - name: Avisar no Telegram (algo falhou)
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PASSO: >-
+            ${{ steps.baixar.outcome == 'failure' && 'baixar o repositório'
+            || steps.node.outcome == 'failure' && 'preparar o Node'
+            || steps.instalar.outcome == 'failure' && 'instalar dependências'
+            || steps.testes.outcome == 'failure' && 'testes (algum arquivo de dados/ está errado)'
+            || steps.gerar.outcome == 'failure' && 'gerar a página'
+            || steps.publicar.outcome == 'failure' && 'publicar no Cloudflare Pages'
+            || 'desconhecido' }}
+        run: node src/avisar.js "$PASSO"

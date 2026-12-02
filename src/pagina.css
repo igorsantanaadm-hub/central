@@ -1,0 +1,178 @@
+/* 🎨 Estilo da página da Central. Celular primeiro; no notebook a página só fica centralizada.
+   As cores ficam nas variáveis abaixo (--fundo, --texto…). O modo escuro troca só as variáveis. */
+
+:root {
+  --fundo: #f5f6f8;
+  --cartao: #ffffff;
+  --texto: #1c2030;
+  --suave: #626a7c;
+  --linha: #dde1e8;
+  --destaque: #1f6feb;
+  --destaque-texto: #ffffff;
+  --verde: #1a7f37;      --verde-fundo: #dcf5e3;
+  --amarelo: #8a6100;    --amarelo-fundo: #fff2c6;
+  --vermelho: #b42318;   --vermelho-fundo: #fde3e1;
+  /* status das contas */
+  --st-falta: #fde3e1;       --st-falta-t: #b42318;
+  --st-criada: #e1ecfd;      --st-criada-t: #1d4f9c;
+  --st-config: #cfe0ff;      --st-config-t: #163f80;
+  --st-verif: #dcf5e3;       --st-verif-t: #1a7f37;
+  --st-monet: #ffe9a8;       --st-monet-t: #7a5600;
+  --st-reserva: #eef0f3;     --st-reserva-t: #6b7385;
+  --st-pausa: #d9dce2;       --st-pausa-t: #4a5060;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #12151c;
+    --cartao: #1b1f29;
+    --texto: #e6e8ee;
+    --suave: #9aa3b5;
+    --linha: #2c3241;
+    --destaque: #4c8dff;
+    --destaque-texto: #0b0e14;
+    --verde: #5fd17f;      --verde-fundo: #173323;
+    --amarelo: #f2c64b;    --amarelo-fundo: #3a2f0e;
+    --vermelho: #ff8a80;   --vermelho-fundo: #3d1a17;
+    --st-falta: #4a1f1b;   --st-falta-t: #ffb3ab;
+    --st-criada: #1d2c47;  --st-criada-t: #a9c7ff;
+    --st-config: #213a66;  --st-config-t: #c4d8ff;
+    --st-verif: #173323;   --st-verif-t: #7ee09a;
+    --st-monet: #4a3c10;   --st-monet-t: #ffd966;
+    --st-reserva: #232733; --st-reserva-t: #8d95a8;
+    --st-pausa: #2e3340;   --st-pausa-t: #b3b9c7;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--destaque); }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 .5rem; display: flex; justify-content: space-between; gap: .5rem; }
+h3 { font-size: .95rem; margin: 1rem 0 .4rem; }
+.miudo { font-size: .85rem; color: var(--suave); }
+
+/* ---------- topo e abas ---------- */
+header.topo {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--cartao);
+  border-bottom: 1px solid var(--linha);
+}
+.topo .titulo { padding: .6rem 16px .2rem; max-width: 760px; margin: 0 auto; }
+nav.abas {
+  display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none;
+  padding: .3rem 16px .5rem; max-width: 760px; margin: 0 auto;
+}
+nav.abas::-webkit-scrollbar { display: none; }
+nav.abas a {
+  flex: none; text-decoration: none; color: var(--texto);
+  padding: .35rem .75rem; border-radius: 999px; font-size: .9rem;
+  border: 1px solid var(--linha);
+}
+nav.abas a.ativa { background: var(--destaque); color: var(--destaque-texto); border-color: var(--destaque); }
+
+main { max-width: 760px; margin: 0 auto; padding: 12px 16px 24px; }
+/* Com JavaScript, só a aba escolhida aparece. Sem JavaScript, aparecem todas, uma embaixo da outra. */
+.js section.aba { display: none; }
+.js section.aba.ativa { display: block; }
+section.aba > .cab-aba { display: flex; justify-content: space-between; align-items: baseline; margin: .2rem 0 .8rem; gap: .5rem; }
+a.editar { font-size: .85rem; white-space: nowrap; }
+
+.cartao {
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px;
+  padding: .8rem; margin-bottom: .8rem;
+}
+.aviso { border-radius: 10px; padding: .6rem .8rem; margin-bottom: .8rem; font-size: .92rem; }
+.aviso.amarelo { background: var(--amarelo-fundo); color: var(--amarelo); }
+.aviso.vermelho { background: var(--vermelho-fundo); color: var(--vermelho); }
+.aviso.verde { background: var(--verde-fundo); color: var(--verde); }
+[hidden] { display: none !important; }
+
+/* ---------- aba Hoje ---------- */
+.resumo-dia .numeros { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.resumo-dia .grande { font-size: 1.5rem; font-weight: 700; }
+.resumo-dia.passou { border-color: var(--amarelo); background: var(--amarelo-fundo); }
+.resumo-dia.passou .grande { color: var(--amarelo); }
+.barra { height: 8px; border-radius: 99px; background: var(--linha); overflow: hidden; margin-top: .5rem; }
+.barra > div { height: 100%; width: 0; background: var(--verde); transition: width .2s; }
+
+ul.tarefas { list-style: none; margin: 0; padding: 0; }
+ul.tarefas > li { padding: .55rem 0; border-top: 1px solid var(--linha); }
+ul.tarefas > li:first-child { border-top: 0; }
+ul.tarefas > li.alerta-amarelo { border-left: 4px solid var(--amarelo); padding-left: .5rem; }
+ul.tarefas > li.alerta-vermelho { border-left: 4px solid var(--vermelho); padding-left: .5rem; }
+label.marcar { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+label.marcar input { width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; flex: none; accent-color: var(--verde); }
+.tarefa-titulo { font-weight: 500; }
+.min { color: var(--suave); font-size: .85rem; white-space: nowrap; }
+.feito .tarefa-titulo, label.chip.feito { text-decoration: line-through; opacity: .6; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+label.chip {
+  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+  border: 1px solid var(--linha); border-radius: 999px; padding: .25rem .6rem; font-size: .88rem;
+}
+label.chip input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--verde); }
+
+/* ---------- aba Contas ---------- */
+.grade-wrap { overflow-x: auto; }
+table.grade { border-collapse: separate; border-spacing: 3px; width: 100%; table-layout: fixed; font-size: .74rem; }
+table.grade th { font-weight: 600; padding: .2rem 0; text-align: center; font-size: .68rem; line-height: 1.15; vertical-align: bottom; }
+table.grade th.rede { text-align: left; width: 24%; font-size: .74rem; vertical-align: middle; }
+table.grade td { text-align: center; padding: .45rem 0; border-radius: 6px; line-height: 1.15; white-space: nowrap; overflow: hidden; }
+.st-falta_criar { background: var(--st-falta); color: var(--st-falta-t); font-weight: 700; }
+.st-criada { background: var(--st-criada); color: var(--st-criada-t); }
+.st-configurada { background: var(--st-config); color: var(--st-config-t); }
+.st-verificada { background: var(--st-verif); color: var(--st-verif-t); }
+.st-monetizada { background: var(--st-monet); color: var(--st-monet-t); font-weight: 700; }
+.st-so_reservar { background: var(--st-reserva); color: var(--st-reserva-t); }
+.st-pausada { background: var(--st-pausa); color: var(--st-pausa-t); }
+.legenda { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+.legenda span { font-size: .78rem; padding: .15rem .45rem; border-radius: 6px; }
+.falta-lista li { margin: .25rem 0; }
+
+/* ---------- aba Perfis ---------- */
+details.perfil { padding: 0; }
+details.perfil > summary {
+  list-style: none; cursor: pointer; padding: .8rem; display: flex; align-items: center; gap: .6rem;
+}
+details.perfil > summary::-webkit-details-marker { display: none; }
+details.perfil > summary::after { content: "▾"; margin-left: auto; color: var(--suave); }
+details.perfil[open] > summary::after { content: "▴"; }
+details.perfil > .corpo { padding: 0 .8rem .8rem; }
+.bolinha { width: 1.1rem; height: 1.1rem; border-radius: 50%; flex: none; border: 1px solid var(--linha); background: var(--linha); }
+.cores { display: flex; gap: .4rem; flex-wrap: wrap; }
+.cores span { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; }
+dl.ficha { display: grid; grid-template-columns: 7.5rem 1fr; gap: .3rem .6rem; margin: 0; font-size: .92rem; }
+dl.ficha dt { color: var(--suave); }
+dl.ficha dd { margin: 0; word-break: break-word; }
+.vazio { color: var(--suave); font-style: italic; }
+.selo { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 6px; background: var(--linha); }
+.selo.hoje { background: var(--destaque); color: var(--destaque-texto); }
+
+/* ---------- listas simples (Agenda, Seguir, Aprendizados, Qualidade) ---------- */
+ul.lista { list-style: none; margin: 0; padding: 0; }
+ul.lista > li { padding: .55rem 0; border-top: 1px solid var(--linha); }
+ul.lista > li:first-child { border-top: 0; }
+.linha-topo { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.cor-verde { color: var(--verde); }
+.cor-amarelo { color: var(--amarelo); }
+.cor-vermelho { color: var(--vermelho); font-weight: 700; }
+.filtros { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+.filtros button {
+  font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+}
+.filtros button.ativo { background: var(--destaque); color: var(--destaque-texto); border-color: var(--destaque); }
+.confirmado { border-left: 4px solid var(--verde); }
+table.notas { border-collapse: collapse; width: 100%; font-size: .82rem; }
+table.notas th, table.notas td { padding: .3rem .1rem; text-align: center; border-bottom: 1px solid var(--linha); }
+table.notas th:first-child, table.notas td:first-child { text-align: left; }
+.nota-baixa { color: var(--vermelho); font-weight: 700; }
+
+footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; color: var(--suave); font-size: .8rem; }
+.selo-conta { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 6px; margin: 0 .15rem .2rem 0; }

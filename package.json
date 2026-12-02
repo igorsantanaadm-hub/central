@@ -11,6 +11,7 @@
   },
   "scripts": {
     "test": "node --test --test-reporter=spec",
-    "validar": "node src/validar.js"
+    "validar": "node src/validar.js",
+    "gerar": "node src/gerar.js"
   }
 }
