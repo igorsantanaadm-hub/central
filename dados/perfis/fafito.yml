@@ -1,0 +1,21 @@
+# 🛒 FICHA DO PERFIL — Fafito Ofertas
+# Preenchida com o que o robô (igorsantanaadm-hub/fafito-ofertas) usava em 02/12/2026.
+# Campo vazio ("") = ainda não definido.
+
+id: fafito
+nome: "Fafito Ofertas"
+nicho: "ofertas com link de afiliado (Shopee, AliExpress, Amazon, Mercado Livre): canais no Telegram por nicho + vídeos curtos"
+tom: ""
+voz: { motor: edge, id: pt-BR-AntonioNeural, pitch: 0 }
+cores: { primaria: "#C2410C", secundaria: "#1D4ED8", fundo: "", texto: "#FFFFFF" }   # cada nicho tem a sua cor; laranja = casa/padrão
+fontes: { titulo: "DejaVu Sans", legenda: "DejaVu Sans" }
+bio_padrao: ""
+hashtags_fixas: []
+duracao_s: { min: "", max: "" }   # vídeo de oferta: ~9 s ou o tempo da narração + 1 s
+horarios: ["12:15", "18:00", "21:00"]   # vídeos; domingo também às 19:00
+regras_conteudo:
+  - "Preço sempre com o aviso 'sujeito a alteração'"
+  - "Canal de livros posta só livros (físicos, e-books, mangás, HQs)"
+proibido:
+  - "Piada com grupos de pessoas"
+repo_robo: igorsantanaadm-hub/fafito-ofertas

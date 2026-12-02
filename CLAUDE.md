@@ -1,8 +1,8 @@
 # CLAUDE.md — Central de Planejamento (Indústria Digital + Jararaca)
 
 ## O que é este repositório
-Painel único para o Igor não se perder entre 5 perfis e ~30 contas de redes sociais.
-Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?** e **Jararaca** (@jararacacorp, perfil libertário).
+Painel único para o Igor não se perder entre 6 perfis e ~40 contas de redes sociais.
+Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?** e **Jararaca** (@jararacacorp, perfil libertário) e **Fafito Ofertas** (ofertas com link de afiliado, entrou em 02/12/2026).
 A central **não produz vídeo e não publica nada**. Ela mostra o que fazer hoje, o estado das contas e dos robôs, e avisa o que está para vencer ou quebrar.
 
 - Etapas de construção: `docs/roteiro.md`
@@ -37,7 +37,7 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 
 ## Convenções
 - Fuso: `America/Sao_Paulo`. Cron em UTC e fora da hora cheia.
-- IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`.
+- IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`, `fafito`.
 - Erros: avisar no Telegram com o nome do passo que falhou. Nunca falhar em silêncio.
 - Gasto estimado de GitHub Actions: ~3 a 5 min por dia. Anotar o real em `docs/custos.md`.
 

@@ -14,7 +14,7 @@ rodizio:            # perfil do dia
   qua: varzeiro
   qui: e-voce
   sex: jararaca
-  sab: geral        # dia de métricas e qualidade
+  sab: fafito       # também dia das tarefas semanais (métricas e qualidade); "geral" continua valendo
   dom: folga
 orcamento_min_dia: 120
 parado_apos_horas: 26
@@ -122,7 +122,7 @@ regras_conteudo: []
 proibido: []
 repo_robo: igorsantanaadm-hub/sabia-nao
 ```
-- `voz.motor`: `kokoro`, `gemini` ou `""`. `pitch` em % (−10 = 10% mais grave). `voz_reserva` é opcional.
+- `voz.motor`: `kokoro`, `gemini`, `edge` (voz da Microsoft, usada pelo Fafito) ou `""`. `pitch` em % (−10 = 10% mais grave). `voz_reserva` é opcional.
 - Cores em `"#RRGGBB"`; horários em `"HH:MM"`; `duracao_s` com `min` ≤ `max`, ou `""` nos dois enquanto não definido.
 - Campo de texto vazio (`""`) = ainda não definido.
 
