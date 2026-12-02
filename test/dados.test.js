@@ -8,11 +8,14 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { validarTudo, PASTA_PADRAO } = require('../src/validar');
+const MODELOS = path.join(__dirname, 'modelos');
 
 // Copia dados/ para uma pasta temporária e aplica uma troca de texto num arquivo.
 function copiaEstragada(arquivo, de, para) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'central-teste-'));
   fs.cpSync(PASTA_PADRAO, pasta, { recursive: true });
+  // As listas reais podem estar vazias: os testes usam os exemplos guardados em test/modelos/
+  for (const n of fs.readdirSync(MODELOS)) fs.copyFileSync(path.join(MODELOS, n), path.join(pasta, n));
   if (arquivo) {
     const alvo = path.join(pasta, arquivo);
     const texto = fs.readFileSync(alvo, 'utf8');
@@ -35,21 +38,21 @@ test('os arquivos de dados/ de verdade estão todos certos', () => {
 
 test('contas.yml: status errado aponta perfil, rede e campo', () => {
   const pasta = copiaEstragada('contas.yml',
-    'tiktok:    { status: falta_criar, usuario: "",          principal: true',
-    'tiktok:    { status: criadaa, usuario: "",          principal: true');
+    '{ status: criada,      usuario: "@canalgiro60"',
+    '{ status: criadaa, usuario: "@canalgiro60"');
   esperaErro(validarTudo(pasta), 'contas.yml → giro-60 → tiktok → status', '"criadaa" não é permitido', 'falta_criar');
 });
 
 test('contas.yml: rede faltando e rede com nome errado', () => {
-  const pasta = copiaEstragada('contas.yml', '  kwai:      { status: falta_criar, usuario: "",                 principal: false',
-    '  kwaii:     { status: falta_criar, usuario: "",                 principal: false');
+  const pasta = copiaEstragada('contas.yml', '  kwai:      { status: falta_criar, usuario: "",',
+    '  kwaii:     { status: falta_criar, usuario: "",');
   const erros = validarTudo(pasta);
   esperaErro(erros, 'contas.yml → sabia-nao', 'falta o campo "kwai"');
   esperaErro(erros, 'contas.yml → sabia-nao → kwaii', 'rede desconhecida');
 });
 
 test('contas.yml: principal precisa ser true ou false', () => {
-  const pasta = copiaEstragada('contas.yml', 'usuario: "@giro.60",  principal: true', 'usuario: "@giro.60",  principal: sim');
+  const pasta = copiaEstragada('contas.yml', '"@giro.60",                  principal: true', '"@giro.60",                  principal: sim');
   esperaErro(validarTudo(pasta), 'giro-60 → instagram → principal', 'true ou false');
 });
 

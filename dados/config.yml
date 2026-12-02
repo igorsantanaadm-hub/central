@@ -2,7 +2,7 @@
 # Pode editar pelo site do GitHub: lápis ✏️ → mudar → "Commit changes".
 # Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
 
-# Perfil do dia (rodízio). Valores: sabia-nao, giro-60, varzeiro, e-voce, jararaca,
+# Perfil do dia (rodízio). Valores: sabia-nao, giro-60, varzeiro, e-voce, jararaca, fafito,
 # geral (dia de métricas e qualidade) ou folga.
 rodizio:
   seg: sabia-nao
@@ -10,7 +10,7 @@ rodizio:
   qua: varzeiro
   qui: e-voce
   sex: jararaca
-  sab: geral
+  sab: fafito     # também é o dia das tarefas semanais (qualidade, métricas, lote)
   dom: folga
 
 orcamento_min_dia: 120    # minutos por dia; a aba Hoje fica amarela se passar
@@ -20,3 +20,5 @@ parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 robos:
   - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
   - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
+  - { perfil: giro-60,   repo: igorsantanaadm-hub/giro60 }
+  - { perfil: fafito,    repo: igorsantanaadm-hub/fafito-ofertas }

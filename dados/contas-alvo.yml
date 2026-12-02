@@ -2,6 +2,6 @@
 # Uma lista por perfil. rede: youtube, instagram, tiktok, facebook, kwai, x, threads, pinterest
 # seguindo: true quando você já segue.
 
-# EXEMPLO — troque por contas reais na Etapa 6 (10 a 15 por perfil).
-jararaca:
-  - { usuario: "@exemplo", rede: x, por_que: "EXEMPLO — apagar", seguindo: false }
+# Modelo (tire o "#" do começo das 2 linhas e troque pelos dados reais):
+# jararaca:
+#   - { usuario: "@conta", rede: x, por_que: "motivo de seguir", seguindo: false }

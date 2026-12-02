@@ -75,7 +75,16 @@ function segundaDaSemana(data) {
   return somarDias(data, dow === 0 ? -6 : 1 - dow);
 }
 
+// Dia (em Brasília) de um instante escrito em texto ISO, ex.: "2026-12-02T22:00:00Z" → "2026-12-02"
+function diaDoInstante(iso) { return hojeSP(new Date(iso)); }
+// Hora (em Brasília) de um instante ISO: "19:00"
+function horaDoInstante(iso) {
+  const p = partesSP(new Date(iso));
+  return p.hour + ':' + p.minute;
+}
+
 module.exports = {
+  diaDoInstante, horaDoInstante,
   FUSO, hojeSP, agoraTextoSP, diaSemana, nomeDia, somarDias, diasEntre,
   ultimoDiaDoMes, dataBR, segundaDaSemana,
 };

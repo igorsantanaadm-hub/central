@@ -7,23 +7,19 @@ const path = require('node:path');
 const R = require('./regras');
 const D = require('./datas');
 const { montarHoje, contasParaCriar, nomePerfil } = require('./hoje');
+const { abaAgendados } = require('./aba-agendados');
 
 // Endereço para editar um arquivo de dados/ no site do GitHub (abre direto no lápis)
 const REPO_CENTRAL = 'igorsantanaadm-hub/central';
 const linkEditar = (arquivo) => 'https://github.com/' + REPO_CENTRAL + '/edit/main/dados/' + arquivo;
 
-// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.)
+// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026.
 const ABAS = [
-  ['hoje', 'Hoje'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['agenda', 'Agenda'],
+  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['agenda', 'Agenda'],
   ['seguir', 'Seguir'], ['aprendizados', 'Aprendizados'], ['qualidade', 'Qualidade'],
 ];
 
-// Troca os caracteres especiais do HTML
-function esc(v) {
-  return String(v === undefined || v === null ? '' : v)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
+const { esc } = require('./html');
 
 // Cabeçalho de uma aba: título + link "editar" (um ou mais arquivos)
 function cabecalho(titulo, arquivos) {
@@ -293,7 +289,8 @@ function abaQualidade(dados) {
 
 // ================================================================== página inteira
 // dados = tudo de dados/ já lido; data = "2026-12-02"; agoraTexto = "02/12/2026 às 14h05"
-function montarPagina(dados, data, agoraTexto) {
+// robos = cache/robos.json lido (null = sem leitura dos robôs)
+function montarPagina(dados, data, agoraTexto, robos = null) {
   const h = montarHoje(dados, data);
   const perfilDoDia = h.perfilDoDia;
   const css = fs.readFileSync(path.join(__dirname, 'pagina.css'), 'utf8');
@@ -310,13 +307,15 @@ function montarPagina(dados, data, agoraTexto) {
     '<nav class="abas">' + ABAS.map(([id, nome]) => '<a href="#' + id + '">' + nome + '</a>').join('') + '</nav></header>\n' +
     '<main>\n' +
     abaHoje(h) + '\n' +
+    abaAgendados(dados, robos, data) + '\n' +
     abaContas(dados) + '\n' +
     abaPerfis(dados, perfilDoDia) + '\n' +
     abaAgenda(dados, data) + '\n' +
     abaSeguir(dados, perfilDoDia) + '\n' +
     abaAprendizados(dados) + '\n' +
     abaQualidade(dados) + '\n' +
-    '</main>\n<footer>atualizado em ' + esc(agoraTexto) + ' (horário de Brasília)</footer>\n' +
+    '</main>\n<footer>atualizado em ' + esc(agoraTexto) + ' (horário de Brasília)' +
+    (robos && robos.lido_em ? ' · robôs lidos às ' + esc(D.horaDoInstante(robos.lido_em)) : '') + '</footer>\n' +
     '<script>\n' + js + '</script>\n</body>\n</html>\n';
 }
 

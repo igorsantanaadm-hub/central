@@ -14,7 +14,7 @@ rodizio:            # perfil do dia
   qua: varzeiro
   qui: e-voce
   sex: jararaca
-  sab: geral        # dia de métricas e qualidade
+  sab: fafito       # também dia das tarefas semanais (métricas e qualidade); "geral" continua valendo
   dom: folga
 orcamento_min_dia: 120
 parado_apos_horas: 26
@@ -93,7 +93,7 @@ sabia-nao:
 
 Regra de redes (02/12/2026):
 - **Todos:** YouTube, Instagram, TikTok, Facebook, Kwai. Nenhum tem Kwai ainda → `falta_criar`.
-- **X ativo:** Giro 60, VARzeiro, E Você? e Jararaca. No Sabia Não?, `so_reservar`.
+- **X ativo:** Giro 60, VARzeiro, E Você?, Jararaca e Fafito. No Sabia Não?, `so_reservar`.
 - **Threads e Pinterest:** `so_reservar` em todos.
 
 Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60; TikTok (@canal.sabia.nao) e Facebook do Sabia Não? criados (o robô já publica neles). O resto: `falta_criar` até o Igor confirmar.
@@ -122,11 +122,11 @@ regras_conteudo: []
 proibido: []
 repo_robo: igorsantanaadm-hub/sabia-nao
 ```
-- `voz.motor`: `kokoro`, `gemini` ou `""`. `pitch` em % (−10 = 10% mais grave). `voz_reserva` é opcional.
+- `voz.motor`: `kokoro`, `gemini`, `edge` (voz da Microsoft, usada pelo Fafito) ou `""`. `pitch` em % (−10 = 10% mais grave). `voz_reserva` é opcional.
 - Cores em `"#RRGGBB"`; horários em `"HH:MM"`; `duracao_s` com `min` ≤ `max`, ou `""` nos dois enquanto não definido.
 - Campo de texto vazio (`""`) = ainda não definido.
 
-Já conhecidos (02/12/2026): Sabia Não? voz Gemini `Kore` com reserva Kokoro `pf_dora`, 25–45 s (como no robô); Giro 60 `pm_alex`; VARzeiro `pm_santa`; E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
+Já conhecidos (02/12/2026): Sabia Não? voz Gemini `Kore` com reserva Kokoro `pf_dora`, 25–45 s (como no robô); Giro 60 Gemini `Charon` com reserva Kokoro `pm_alex` (corrigido em 02/12/2026, lido do robô giro60); VARzeiro `pm_santa`; E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
 
 ---
 
@@ -194,3 +194,10 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
 - API do GitHub: últimas execuções de cada workflow dos repos em `config.yml`.
 - Token fine-grained só leitura (`Actions: read`, `Metadata: read`) → segredo `GH_LEITURA`.
 - Por robô: último sucesso, última falha (nome do workflow) e "parado" se não roda há mais de `parado_apos_horas`.
+
+## Agendados (não é arquivo, é consulta)
+- `src/robos.js` lê pela API do GitHub (token `GH_LEITURA`, `Contents: read`), sem escrever nada, e grava `cache/robos.json` (fora do repo).
+- Sabia Não? e Giro 60: `dados/videos.jsonl` + `pautas/<id>.json` dos últimos 8 dias. Jararaca: `pautas/J*.json`. Fafito: `channels/videos_log.json`.
+- Estados: **esperando seu ok** (pauta ou vídeo sem aprovação, só dos últimos 3 dias), **na fila** (aprovado, sem horário),
+  **agendado** (horário no futuro), **no ar** (publicado, ou horário já passou: o Buffer não volta para avisar).
+- Se um robô mudar o formato desses arquivos, ajustar `interpretarMotor`/`interpretarJararaca`/`interpretarFafito` e os testes em `test/robos.test.js`.

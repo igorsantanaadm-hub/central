@@ -1,0 +1,8 @@
+# 🧪 EXEMPLO usado só pelos testes (test/dados.test.js). Não é dado real.
+# 🎯 CONTAS-ALVO — quem seguir e com quem interagir à mão (tarefa T10)
+# Uma lista por perfil. rede: youtube, instagram, tiktok, facebook, kwai, x, threads, pinterest
+# seguindo: true quando você já segue.
+
+# EXEMPLO — troque por contas reais na Etapa 6 (10 a 15 por perfil).
+jararaca:
+  - { usuario: "@exemplo", rede: x, por_que: "EXEMPLO — apagar", seguindo: false }

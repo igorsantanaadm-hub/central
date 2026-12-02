@@ -2,8 +2,8 @@
 // Se um dia entrar um perfil, rede ou status novo, é AQUI que se acrescenta
 // (e em docs/formatos.md, para a documentação ficar igual).
 
-// Os 5 perfis (o id é o nome do arquivo em dados/perfis/)
-const PERFIS = ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca'];
+// Os 6 perfis (o id é o nome do arquivo em dados/perfis/). Fafito entrou em 02/12/2026.
+const PERFIS = ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca', 'fafito'];
 
 // As 8 redes do mapa de contas
 const REDES = ['youtube', 'instagram', 'tiktok', 'facebook', 'kwai', 'x', 'threads', 'pinterest'];
@@ -30,7 +30,8 @@ const STATUS_APRENDIZADO = ['em_teste', 'confirmado', 'descartado'];
 const CRITERIOS = ['gancho', 'legenda', 'audio', 'imagem', 'fonte', 'variacao'];
 
 // Fichas de perfil: motores de voz conhecidos ("" = ainda não definido)
-const MOTORES_VOZ = ['kokoro', 'gemini', ''];
+// edge = voz da Microsoft (edge-tts), usada pelo Fafito
+const MOTORES_VOZ = ['kokoro', 'gemini', 'edge', ''];
 
 // Arquivos de dados/ (fora a pasta perfis/). Também são os valores válidos de "registrar_em".
 const ARQUIVOS = [

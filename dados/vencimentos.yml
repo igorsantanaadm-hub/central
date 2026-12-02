@@ -3,9 +3,8 @@
 # Data no formato ano-mês-dia: 2027-01-30
 # ⚠️ Nunca escreva o token aqui, só o nome dele e quando vence.
 
-# EXEMPLO — troque pela data real (ou apague) na Etapa 6.
-# O 1º item real será o token do GitHub GH_LEITURA (Etapa 0).
-- item: "EXEMPLO — Token da Meta — Sabia Não?"
-  vence: 2027-01-30
-  avisar_dias_antes: 7
-  como_renovar: "docs/meta.md do robô Sabia Não?"
+# Modelo (tire o "#" do começo das 4 linhas):
+# - item: "Token da Meta — Sabia Não?"
+#   vence: 2027-01-30
+#   avisar_dias_antes: 7
+#   como_renovar: "docs/meta.md do robô Sabia Não?"

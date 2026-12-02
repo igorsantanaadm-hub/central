@@ -1,0 +1,66 @@
+# ☀️ AVISOS — a mensagem da manhã no Telegram (perfil do dia, tarefas, tempo, alertas e o link da página).
+# Roda sozinho todo dia às 7h17 de Brasília, ou quando você clica em "Run workflow" (aba Actions → Avisos).
+# Ordem: testes → montar e mandar a mensagem. Se algum passo falhar, chega um aviso no Telegram
+# dizendo qual passo falhou.
+#
+# Segredos usados (os mesmos do painel): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+
+name: Avisos
+
+on:
+  schedule:
+    # UTC → Brasília: 10h17 = 7h17
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o repositório
+        id: baixar
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node 22
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        id: instalar
+        run: npm ci
+
+      - name: Testes (confere todos os arquivos de dados/)
+        id: testes
+        run: npm test
+
+      - name: Mandar a mensagem da manhã
+        id: mandar
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node src/manha.js
+
+      - name: Avisar no Telegram (algo falhou)
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PASSO: >-
+            ${{ steps.baixar.outcome == 'failure' && 'baixar o repositório'
+            || steps.node.outcome == 'failure' && 'preparar o Node'
+            || steps.instalar.outcome == 'failure' && 'instalar dependências'
+            || steps.testes.outcome == 'failure' && 'testes (algum arquivo de dados/ está errado)'
+            || steps.mandar.outcome == 'failure' && 'mandar a mensagem da manhã'
+            || 'desconhecido' }}
+        run: node src/avisar.js "$PASSO" "a mensagem da manhã não foi enviada."

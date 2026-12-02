@@ -3,10 +3,10 @@
 # (defesa contra a regra de conteúdo inautêntico do YouTube).
 # erro_factual: true aparece em vermelho na página.
 
-# EXEMPLO — apague quando registrar a primeira checagem real.
-- data: 2026-11-29
-  perfil: sabia-nao
-  video: EXEMPLO
-  notas: { gancho: 4, legenda: 5, audio: 5, imagem: 4, fonte: 5, variacao: 3 }
-  erro_factual: false
-  observacao: "EXEMPLO — apagar"
+# Modelo (tire o "#" do começo das 6 linhas):
+# - data: 2026-12-05
+#   perfil: sabia-nao
+#   video: S261205-1
+#   notas: { gancho: 4, legenda: 5, audio: 5, imagem: 4, fonte: 5, variacao: 3 }
+#   erro_factual: false
+#   observacao: ""

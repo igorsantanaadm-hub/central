@@ -1,8 +1,8 @@
 # CLAUDE.md — Central de Planejamento (Indústria Digital + Jararaca)
 
 ## O que é este repositório
-Painel único para o Igor não se perder entre 5 perfis e ~30 contas de redes sociais.
-Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?** e **Jararaca** (@jararacacorp, perfil libertário).
+Painel único para o Igor não se perder entre 6 perfis e ~40 contas de redes sociais.
+Perfis: **Sabia Não?**, **Giro 60**, **VARzeiro**, **E Você?**, **Jararaca** (@jararacacorp, perfil libertário) e **Fafito Ofertas** (ofertas com link de afiliado, entrou em 02/12/2026).
 A central **não produz vídeo e não publica nada**. Ela mostra o que fazer hoje, o estado das contas e dos robôs, e avisa o que está para vencer ou quebrar.
 
 - Etapas de construção: `docs/roteiro.md`
@@ -20,24 +20,24 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 3. **Segredos só no GitHub Secrets.** Nunca escreva uma chave em arquivo, log ou commit. Nunca imprima variáveis de ambiente.
 4. **Testes rodam sem chaves nem internet** (`npm test`). Eles validam todos os arquivos de `dados/`. Arquivo errado = página não publicada + erro no Telegram.
 5. **A central só lê os repos dos robôs.** Nunca escreve neles nem dispara workflow deles.
-6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade.
+6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade, calendário de agendados (só leitura dos robôs, aprovado em 02/12/2026).
 
 ## Como funciona
 - **Dados em YAML** na pasta `dados/`. O Igor edita pelo site do GitHub (lápis), no celular ou no notebook.
 - **`src/gerar.js`** lê os YAML, consulta a API do GitHub (saúde dos robôs) e gera uma página estática em `site/`. Sem IA: a operação não gasta token.
-- **`painel.yml`**: a cada push em `dados/` e de 6 em 6 horas → `npm test` → gerar → publicar no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
+- **`painel.yml`**: a cada push em `dados/` e de hora em hora das 6h17 às 21h17 (pausa à noite) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
 - **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
 - Bot do Telegram: o mesmo dos robôs (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`).
 
 ## A página
-- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
+- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
 - HTML + CSS + um pouco de JS, sem framework. Rodapé: "atualizado em <data e hora>".
 - Cada aba tem um link "editar" que abre o YAML correspondente no site do GitHub.
 - Os ✅ da aba Hoje ficam guardados **no navegador** (por data, zeram no dia seguinte; sempre com try/catch). Não sincronizam entre celular e notebook. Tarefas de uma vez só (ex.: criar conta) são concluídas mudando o YAML, não pelo ✅.
 
 ## Convenções
 - Fuso: `America/Sao_Paulo`. Cron em UTC e fora da hora cheia.
-- IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`.
+- IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`, `fafito`.
 - Erros: avisar no Telegram com o nome do passo que falhou. Nunca falhar em silêncio.
 - Gasto estimado de GitHub Actions: ~3 a 5 min por dia. Anotar o real em `docs/custos.md`.
 

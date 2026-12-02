@@ -14,6 +14,8 @@ const R = require('./regras');
 const D = require('./datas');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
+const { lerCache } = require('./robos');
+const crypto = require('node:crypto');
 
 const PASTA_SITE = path.join(__dirname, '..', 'site');
 
@@ -42,11 +44,18 @@ function carregarDados(pasta = PASTA_PADRAO) {
 }
 
 // Confere, lê e monta. Devolve { ok, erros, html }.
-function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP() } = {}) {
+// robos: undefined = lê cache/robos.json (se existir); null = sem agendados.
+function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos } = {}) {
   const erros = validarTudo(pasta);
   if (erros.length) return { ok: false, erros, html: '' };
-  const html = montarPagina(carregarDados(pasta), data, agoraTexto);
-  return { ok: true, erros: [], html };
+  const html = montarPagina(carregarDados(pasta), data, agoraTexto, robos === undefined ? lerCache() : robos);
+  return { ok: true, erros: [], html, versao: versaoDaPagina(html) };
+}
+
+// "Impressão digital" do conteúdo, sem o rodapé (que muda a cada execução).
+// O workflow compara com a página no ar: igual = não publica de novo (economiza minutos do Actions).
+function versaoDaPagina(html) {
+  return crypto.createHash('sha256').update(html.replace(/<footer>[\s\S]*?<\/footer>/, '')).digest('hex').slice(0, 16);
 }
 
 // Rodando direto (npm run gerar)
@@ -66,7 +75,8 @@ if (require.main === module) {
   fs.mkdirSync(PASTA_SITE, { recursive: true });
   const destino = path.join(PASTA_SITE, 'index.html');
   fs.writeFileSync(destino, r.html);
+  fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), r.versao + '\n');
   console.log('✅ Página gerada para ' + D.nomeDia(data) + ', ' + D.dataBR(data, true) + ': site/index.html (' + Math.round(r.html.length / 1024) + ' KB)');
 }
 
-module.exports = { gerar, carregarDados };
+module.exports = { gerar, carregarDados, versaoDaPagina };

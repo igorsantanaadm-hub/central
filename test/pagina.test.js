@@ -48,20 +48,28 @@ test('rotina rápida: [todos] vira um ✅ por perfil; [geral] é uma tarefa só'
   const h = montarHoje(dadosReais(), '2026-12-02');
   const rot = bloco(h, 'rotina');
   const t01 = rot.itens.find(i => i.chave === 'T01');
-  assert.deepStrictEqual(t01.perfis.map(p => p.id), ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca']);
-  assert.strictEqual(t01.minutos, 2 * 5);
+  assert.deepStrictEqual(t01.perfis.map(p => p.id), ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca', 'fafito']);
+  assert.strictEqual(t01.minutos, 2 * 6);
   const t05 = rot.itens.find(i => i.chave === 'T05');
   assert.strictEqual(t05.perfis.length, 0);
   assert.strictEqual(t05.minutos, 2);
 });
 
-test('sábado é "geral": sem tarefas de perfil, com as semanais de sábado', () => {
+test('sábado é do Fafito e tem as semanais de sábado', () => {
   const h = montarHoje(dadosReais(), '2026-12-05');
-  assert.strictEqual(h.perfilDoDia, 'geral');
-  assert.strictEqual(bloco(h, 'perfil').itens.length, 0);
+  assert.strictEqual(h.perfilDoDia, 'fafito');
+  assert.strictEqual(bloco(h, 'perfil').titulo, 'Perfil do dia: Fafito Ofertas');
   const per = bloco(h, 'periodicas');
   for (const id of ['T20', 'T21', 'T22', 'T23']) assert.ok(per.itens.some(i => i.chave === id), 'faltou ' + id);
   assert.ok(!per.itens.some(i => i.chave === 'T24'), 'T24 é de domingo');
+});
+
+test('dia "geral" no rodízio: sem tarefas de perfil', () => {
+  const dados = dadosReais();
+  dados.config.rodizio.sab = 'geral';
+  const h = montarHoje(dados, '2026-12-05');
+  assert.strictEqual(h.perfilDoDia, 'geral');
+  assert.strictEqual(bloco(h, 'perfil').itens.length, 0);
 });
 
 test('domingo é folga e tem a T24; dia 1º do mês tem as mensais', () => {
@@ -92,6 +100,7 @@ test('pendências: no máximo 3 contas a criar, principais primeiro, perfil do d
 
 test('pendências: itens do contas.yml, vencimentos perto e calendário em até 3 dias', () => {
   const dados = dadosReais();
+  dados.contas['sabia-nao'].youtube.pendencias = ['verificar canal'];
   dados.vencimentos = [
     { item: 'Token A', vence: '2026-12-08', avisar_dias_antes: 7, como_renovar: '' },  // 6 dias → amarelo
     { item: 'Token B', vence: '2026-11-30', avisar_dias_antes: 7, como_renovar: '' },  // vencido → vermelho
@@ -121,7 +130,7 @@ test('soma de minutos e aviso de orçamento estourado', () => {
   assert.strictEqual(montarHoje(dados, '2026-12-02').passou, true);
 });
 
-test('página: gera com as 7 abas, links de editar, rodapé e a data no corpo', () => {
+test('página: gera com as abas, links de editar, rodapé e a data no corpo', () => {
   const r = gerar({ data: '2026-12-02', agoraTexto: '02/12/2026 às 07h00' });
   assert.ok(r.ok, r.erros.join('\n'));
   for (const id of ['hoje', 'contas', 'perfis', 'agenda', 'seguir', 'aprendizados', 'qualidade']) {
