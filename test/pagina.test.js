@@ -1,0 +1,161 @@
+// 🧪 Testes da aba Hoje e da página gerada (rodam com "npm test", sem chaves e sem internet).
+// Usam datas fixas, para o resultado não depender do dia em que o teste roda.
+//   02/12/2026 = quarta · 05/12/2026 = sábado · 06/12/2026 = domingo · 07/12/2026 = segunda
+
+const test = require('node:test');
+const assert = require('node:assert');
+const { carregarDados, gerar } = require('../src/gerar');
+const { montarHoje } = require('../src/hoje');
+const D = require('../src/datas');
+
+// Cópia nova dos dados de verdade, para cada teste poder mexer sem atrapalhar o outro
+const dadosReais = () => structuredClone(carregarDados());
+const bloco = (h, id) => h.blocos.find(b => b.id === id);
+const titulos = (b) => b.itens.map(i => i.titulo);
+const temTitulo = (b, pedaco) => titulos(b).some(t => t.includes(pedaco));
+
+test('datas: dia da semana, virada de ano, último dia do mês', () => {
+  assert.strictEqual(D.diaSemana('2026-12-02'), 'qua');
+  assert.strictEqual(D.diaSemana('2026-12-06'), 'dom');
+  assert.strictEqual(D.somarDias('2026-12-31', 1), '2027-01-01');
+  assert.strictEqual(D.diasEntre('2026-12-02', '2026-12-25'), 23);
+  assert.strictEqual(D.diasEntre('2026-12-02', '2026-11-30'), -2);
+  assert.strictEqual(D.ultimoDiaDoMes('2027-02-10'), 28);
+  assert.strictEqual(D.segundaDaSemana('2026-12-06'), '2026-11-30'); // domingo pertence à semana da segunda anterior
+  // 02h UTC de 03/12 ainda é 02/12 em Brasília (23h)
+  assert.strictEqual(D.hojeSP(new Date('2026-12-03T02:00:00Z')), '2026-12-02');
+});
+
+test('quarta: perfil do dia é o VARzeiro e a tarefa do X aparece quando ele tem X ativo', () => {
+  const dados = dadosReais();
+  dados.contas.varzeiro.x.status = 'criada';
+  const h = montarHoje(dados, '2026-12-02');
+  assert.strictEqual(h.perfilDoDia, 'varzeiro');
+  const b = bloco(h, 'perfil');
+  assert.strictEqual(b.titulo, 'Perfil do dia: VARzeiro');
+  assert.ok(temTitulo(b, 'X: 2 a 3 posts'), 'esperava a tarefa do X. Veio: ' + titulos(b).join(' | '));
+});
+
+test('tarefa do X some quando o perfil do dia não tem X ativo (falta criar ou só reservar)', () => {
+  const dados = dadosReais();
+  dados.contas.varzeiro.x.status = 'falta_criar';
+  assert.ok(!temTitulo(bloco(montarHoje(dados, '2026-12-02'), 'perfil'), 'X: 2 a 3 posts'));
+  // segunda = Sabia Não?, que tem X só para reservar
+  assert.ok(!temTitulo(bloco(montarHoje(dados, '2026-12-07'), 'perfil'), 'X: 2 a 3 posts'));
+});
+
+test('rotina rápida: [todos] vira um ✅ por perfil; [geral] é uma tarefa só', () => {
+  const h = montarHoje(dadosReais(), '2026-12-02');
+  const rot = bloco(h, 'rotina');
+  const t01 = rot.itens.find(i => i.chave === 'T01');
+  assert.deepStrictEqual(t01.perfis.map(p => p.id), ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca']);
+  assert.strictEqual(t01.minutos, 2 * 5);
+  const t05 = rot.itens.find(i => i.chave === 'T05');
+  assert.strictEqual(t05.perfis.length, 0);
+  assert.strictEqual(t05.minutos, 2);
+});
+
+test('sábado é "geral": sem tarefas de perfil, com as semanais de sábado', () => {
+  const h = montarHoje(dadosReais(), '2026-12-05');
+  assert.strictEqual(h.perfilDoDia, 'geral');
+  assert.strictEqual(bloco(h, 'perfil').itens.length, 0);
+  const per = bloco(h, 'periodicas');
+  for (const id of ['T20', 'T21', 'T22', 'T23']) assert.ok(per.itens.some(i => i.chave === id), 'faltou ' + id);
+  assert.ok(!per.itens.some(i => i.chave === 'T24'), 'T24 é de domingo');
+});
+
+test('domingo é folga e tem a T24; dia 1º do mês tem as mensais', () => {
+  const dom = montarHoje(dadosReais(), '2026-12-06');
+  assert.strictEqual(dom.perfilDoDia, 'folga');
+  assert.deepStrictEqual(bloco(dom, 'periodicas').itens.map(i => i.chave), ['T24']);
+  const dia1 = montarHoje(dadosReais(), '2027-01-01');
+  assert.deepStrictEqual(bloco(dia1, 'periodicas').itens.map(i => i.chave), ['T30', 'T31', 'T32', 'T33']);
+});
+
+test('mensal com dia 31 cai no último dia de um mês mais curto', () => {
+  const dados = dadosReais();
+  dados.tarefas.push({ id: 'T99', titulo: 'Fechar o mês', frequencia: 'mensal', dia_do_mes: 31, minutos: 5 });
+  assert.ok(bloco(montarHoje(dados, '2026-11-30'), 'periodicas').itens.some(i => i.chave === 'T99'));
+  assert.ok(!bloco(montarHoje(dados, '2026-11-29'), 'periodicas').itens.some(i => i.chave === 'T99'));
+});
+
+test('pendências: no máximo 3 contas a criar, principais primeiro, perfil do dia na frente', () => {
+  const h = montarHoje(dadosReais(), '2026-12-02'); // quarta = VARzeiro
+  const criar = bloco(h, 'pendencias').itens.filter(i => i.chave.startsWith('criar:'));
+  assert.strictEqual(criar.length, 3);
+  assert.deepStrictEqual(criar.map(i => i.titulo), [
+    'Criar YouTube — VARzeiro', 'Criar TikTok — VARzeiro', 'Criar Facebook — VARzeiro',
+  ]);
+  // Kwai do Sabia Não? (não principal) não passa na frente das principais
+  assert.ok(!criar.some(i => i.titulo.includes('Kwai')));
+});
+
+test('pendências: itens do contas.yml, vencimentos perto e calendário em até 3 dias', () => {
+  const dados = dadosReais();
+  dados.vencimentos = [
+    { item: 'Token A', vence: '2026-12-08', avisar_dias_antes: 7, como_renovar: '' },  // 6 dias → amarelo
+    { item: 'Token B', vence: '2026-11-30', avisar_dias_antes: 7, como_renovar: '' },  // vencido → vermelho
+    { item: 'Token C', vence: '2027-03-01', avisar_dias_antes: 7, como_renovar: '' },  // longe → fora
+  ];
+  dados.calendario = [
+    { data: '2026-12-05', titulo: 'Dia X', perfis: ['giro-60'], ideia: '' },   // 3 dias → entra
+    { data: '2026-12-06', titulo: 'Dia Y', perfis: ['todos'], ideia: '' },     // 4 dias → fora
+  ];
+  const p = bloco(montarHoje(dados, '2026-12-02'), 'pendencias');
+  assert.ok(temTitulo(p, 'YouTube: verificar canal'));
+  assert.strictEqual(p.itens.find(i => i.titulo === 'Renovar: Token A').alerta, 'amarelo');
+  assert.strictEqual(p.itens.find(i => i.titulo === 'Renovar: Token B').alerta, 'vermelho');
+  assert.ok(!temTitulo(p, 'Token C'));
+  assert.ok(temTitulo(p, 'Dia X'));
+  assert.ok(!temTitulo(p, 'Dia Y'));
+});
+
+test('soma de minutos e aviso de orçamento estourado', () => {
+  const dados = dadosReais();
+  const h = montarHoje(dados, '2026-12-02');
+  const soma = h.blocos.reduce((s, b) => s + b.itens.reduce((x, i) => x + i.minutos, 0), 0);
+  assert.strictEqual(h.totalMin, soma);
+  dados.config.orcamento_min_dia = h.totalMin;
+  assert.strictEqual(montarHoje(dados, '2026-12-02').passou, false);
+  dados.config.orcamento_min_dia = h.totalMin - 1;
+  assert.strictEqual(montarHoje(dados, '2026-12-02').passou, true);
+});
+
+test('página: gera com as 7 abas, links de editar, rodapé e a data no corpo', () => {
+  const r = gerar({ data: '2026-12-02', agoraTexto: '02/12/2026 às 07h00' });
+  assert.ok(r.ok, r.erros.join('\n'));
+  for (const id of ['hoje', 'contas', 'perfis', 'agenda', 'seguir', 'aprendizados', 'qualidade']) {
+    assert.ok(r.html.includes('<section class="aba" id="' + id + '">'), 'faltou a aba ' + id);
+  }
+  assert.ok(r.html.includes('https://github.com/igorsantanaadm-hub/central/edit/main/dados/contas.yml'));
+  assert.ok(r.html.includes('atualizado em 02/12/2026 às 07h00'));
+  assert.ok(r.html.includes('data-hoje="2026-12-02"'));
+});
+
+test('página: texto com < e > vindo do YAML aparece como texto (não vira código)', () => {
+  const { montarPagina } = require('../src/pagina');
+  const dados = dadosReais();
+  dados.contas['sabia-nao'].youtube.pendencias = ['<script>alert(1)</script>'];
+  const html = montarPagina(dados, '2026-12-02', 'agora');
+  assert.ok(!html.includes('<script>alert(1)'));
+  assert.ok(html.includes('&lt;script&gt;alert(1)'));
+});
+
+test('página: com arquivo errado em dados/, não gera e diz onde está o erro', () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const { PASTA_PADRAO } = require('../src/validar');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'central-pagina-'));
+  fs.cpSync(PASTA_PADRAO, pasta, { recursive: true });
+  const arq = path.join(pasta, 'config.yml');
+  fs.writeFileSync(arq, fs.readFileSync(arq, 'utf8').replace('qua: varzeiro', 'qua: varzeirro'));
+  const r = gerar({ pasta, data: '2026-12-02', agoraTexto: 'agora' });
+  assert.strictEqual(r.ok, false);
+  assert.strictEqual(r.html, '');
+  assert.ok(r.erros.some(e => e.includes('config.yml → rodizio → qua')));
+});
+
+test('página pública: nenhum e-mail nem token no HTML gerado', () => {
+  const { html } = gerar({ data: '2026-12-02', agoraTexto: 'agora' });
+  assert.ok(!/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/.test(html), 'achei algo com cara de e-mail');
+  assert.ok(!/ghp_|github_pat_|gho_|EAA[A-Za-z0-9]{20,}/.test(html), 'achei algo com cara de token');
+});

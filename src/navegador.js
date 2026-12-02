@@ -1,0 +1,93 @@
+// 🖱️ O JavaScript que roda NO NAVEGADOR (vai dentro da página gerada).
+// Faz 3 coisas: troca de aba, guarda os ✅ da aba Hoje e filtra a aba Seguir por rede.
+// Os ✅ ficam guardados só neste navegador (celular e notebook não se enxergam) e zeram no dia seguinte.
+// Tudo com try/catch: se o navegador não deixar guardar (aba anônima etc.), a página funciona igual.
+
+(function () {
+  document.documentElement.classList.add('js');
+  var pagina = document.body;
+  var DATA = pagina.getAttribute('data-hoje');   // data da lista, ex.: "2026-12-02"
+  var CHAVE = 'central-feitos-' + DATA;           // um registro de ✅ por dia
+
+  // ---------------------------------------------------------- abas
+  var abas = Array.prototype.slice.call(document.querySelectorAll('nav.abas a'));
+  function mostrarAba(id) {
+    // endereço com aba desconhecida (#xyz) abre a aba Hoje
+    var existe = abas.some(function (a) { return a.getAttribute('href') === '#' + id; });
+    if (!existe) id = 'hoje';
+    document.querySelectorAll('section.aba').forEach(function (s) {
+      s.classList.toggle('ativa', s.id === id);
+    });
+    abas.forEach(function (a) { a.classList.toggle('ativa', a.getAttribute('href') === '#' + id); });
+  }
+  abas.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      mostrarAba(id);
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* sem histórico: tudo bem */ }
+      window.scrollTo(0, 0);
+    });
+  });
+  mostrarAba((location.hash || '#hoje').slice(1));
+
+  // ---------------------------------------------------------- ✅ da aba Hoje
+  function lerFeitos() {
+    try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function gravarFeitos(f) {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(f));
+      // apaga os registros de dias anteriores (zerar no dia seguinte)
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('central-feitos-') === 0 && k !== CHAVE) localStorage.removeItem(k);
+      }
+    } catch (e) { /* não deu para guardar: os ✅ valem só enquanto a página estiver aberta */ }
+  }
+
+  var caixas = Array.prototype.slice.call(document.querySelectorAll('input[data-chave]'));
+  var feitos = lerFeitos();
+  var total = Number(document.getElementById('total-min').getAttribute('data-min')) || 0;
+
+  function atualizar() {
+    var feitosMin = 0;
+    caixas.forEach(function (c) {
+      var marcado = c.checked;
+      if (marcado) feitosMin += Number(c.getAttribute('data-min')) || 0;
+      var rotulo = c.closest('label');
+      if (rotulo) rotulo.classList.toggle('feito', marcado);
+    });
+    document.getElementById('feitos-min').textContent = feitosMin;
+    var barra = document.getElementById('barra-feitos');
+    if (barra) barra.style.width = (total ? Math.min(100, Math.round(feitosMin * 100 / total)) : 0) + '%';
+  }
+  caixas.forEach(function (c) {
+    c.checked = !!feitos[c.getAttribute('data-chave')];
+    c.addEventListener('change', function () {
+      if (c.checked) feitos[c.getAttribute('data-chave')] = 1;
+      else delete feitos[c.getAttribute('data-chave')];
+      gravarFeitos(feitos);
+      atualizar();
+    });
+  });
+  atualizar();
+
+  // Aviso quando a lista é de outro dia (a página ainda não foi refeita depois da meia-noite)
+  try {
+    var hojeAqui = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    if (hojeAqui !== DATA) document.getElementById('aviso-outro-dia').hidden = false;
+  } catch (e) { /* navegador sem fuso: sem aviso */ }
+
+  // ---------------------------------------------------------- filtro por rede (aba Seguir)
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var rede = b.getAttribute('data-rede');
+      botoes.forEach(function (x) { x.classList.toggle('ativo', x === b); });
+      document.querySelectorAll('#seguir li[data-rede]').forEach(function (li) {
+        li.hidden = rede !== 'todas' && li.getAttribute('data-rede') !== rede;
+      });
+    });
+  });
+})();
