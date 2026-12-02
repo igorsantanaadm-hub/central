@@ -9,7 +9,8 @@
 #
 # Segredos usados (Settings → Secrets and variables → Actions):
 #   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,
-#   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para a aba Agendados)
+#   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para as abas Agendados e Robôs),
+#   TELEGRAM_TOKEN_SABIA e TELEGRAM_TOKEN_GIRO (opcionais: bots dos robôs, só para a prévia dos vídeos)
 
 name: Painel
 
@@ -71,8 +72,9 @@ jobs:
         continue-on-error: true   # sem isso a página sai do mesmo jeito, só sem os agendados
         env:
           GH_LEITURA: ${{ secrets.GH_LEITURA }}
-          # o mesmo bot dos robôs: só para baixar o vídeo pronto (prévia) dos agendados do Sabia e do Giro
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          # bots do Sabia e do Giro: só para baixar o vídeo pronto (prévia) dos agendados (getFile, só leitura)
+          TELEGRAM_TOKEN_SABIA: ${{ secrets.TELEGRAM_TOKEN_SABIA }}
+          TELEGRAM_TOKEN_GIRO: ${{ secrets.TELEGRAM_TOKEN_GIRO }}
         run: node src/robos.js
 
       - name: Gerar a página

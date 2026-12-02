@@ -206,7 +206,7 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
   **agendado** (horário no futuro), **no ar** (publicado, ou horário já passou: o Buffer não volta para avisar).
 - Se um robô mudar o formato desses arquivos, ajustar `interpretarMotor`/`interpretarJararaca`/`interpretarFafito` e os testes em `test/robos.test.js`.
 - **Prévia** (só posts na fila ou agendados, de ontem em diante): Sabia/Giro = o vídeo pronto, baixado do Telegram pelo `video.file_id` da pauta
-  (mesmo bot, até 20 MB); Jararaca = `arte.video_url` (link público) ou `arte.arquivos[0]` (prefere a .jpg). Vai para `site/previas/`.
+  (token do bot do robô: `TELEGRAM_TOKEN_SABIA`/`TELEGRAM_TOKEN_GIRO`, até 20 MB); Jararaca = `arte.video_url` (link público) ou `arte.arquivos[0]` (prefere a .jpg). Vai para `site/previas/`.
   O Instagram não tem link de prévia: o robô só manda o post na hora.
 
 ## `logos/` — logotipo de cada perfil

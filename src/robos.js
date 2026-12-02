@@ -227,9 +227,13 @@ async function lerBinario(repo, caminho, token) {
   return Buffer.from(await r.arrayBuffer());
 }
 
-// Baixa um vídeo do Telegram pelo file_id (o mesmo bot dos robôs). O endereço tem o token: nunca vai para log nem para a página.
-async function baixarDoTelegram(fileId) {
-  const token = process.env.TELEGRAM_TOKEN;
+// Cada robô tem o seu bot, e o file_id de um vídeo só vale no bot que o mandou.
+// Por isso a prévia usa o token do bot do robô (segredo próprio, opcional: sem ele, fica sem prévia de vídeo).
+const TOKEN_DO_BOT = { 'sabia-nao': 'TELEGRAM_TOKEN_SABIA', 'giro-60': 'TELEGRAM_TOKEN_GIRO' };
+
+// Baixa um vídeo do Telegram pelo file_id. O endereço tem o token: nunca vai para log nem para a página.
+async function baixarDoTelegram(fileId, perfil) {
+  const token = process.env[TOKEN_DO_BOT[perfil]];
   if (!token) return null;
   const r = await fetch('https://api.telegram.org/bot' + token + '/getFile?file_id=' + encodeURIComponent(fileId), { signal: AbortSignal.timeout(20000) });
   const j = await r.json().catch(() => ({}));
@@ -257,7 +261,7 @@ async function buscarPrevias(perfil, repo, posts, token, hoje = D.hojeSP(), past
         if (jpg !== f.caminho) { bytes = await lerBinario(repo, jpg, token); ext = '.jpg'; }
         if (!bytes) { bytes = await lerBinario(repo, f.caminho, token); ext = path.extname(f.caminho).toLowerCase(); }
       } else if (f.tipo === 'telegram' && f.mb <= 19) { // o Telegram só entrega arquivos de até 20 MB para bot
-        bytes = await baixarDoTelegram(f.file_id); ext = '.mp4';
+        bytes = await baixarDoTelegram(f.file_id, perfil); ext = '.mp4';
       }
       if (!bytes) continue;
       const nome = (perfil + '-' + p.id).replace(/[^\w.-]/g, '_') + ext;
