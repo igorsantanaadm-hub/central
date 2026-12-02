@@ -100,6 +100,7 @@ test('pendências: no máximo 3 contas a criar, principais primeiro, perfil do d
 
 test('pendências: itens do contas.yml, vencimentos perto e calendário em até 3 dias', () => {
   const dados = dadosReais();
+  dados.contas['sabia-nao'].youtube.pendencias = ['verificar canal'];
   dados.vencimentos = [
     { item: 'Token A', vence: '2026-12-08', avisar_dias_antes: 7, como_renovar: '' },  // 6 dias → amarelo
     { item: 'Token B', vence: '2026-11-30', avisar_dias_antes: 7, como_renovar: '' },  // vencido → vermelho
@@ -110,7 +111,7 @@ test('pendências: itens do contas.yml, vencimentos perto e calendário em até 
     { data: '2026-12-06', titulo: 'Dia Y', perfis: ['todos'], ideia: '' },     // 4 dias → fora
   ];
   const p = bloco(montarHoje(dados, '2026-12-02'), 'pendencias');
-  assert.ok(temTitulo(p, 'YouTube: confirmar se o canal já está verificado'));
+  assert.ok(temTitulo(p, 'YouTube: verificar canal'));
   assert.strictEqual(p.itens.find(i => i.titulo === 'Renovar: Token A').alerta, 'amarelo');
   assert.strictEqual(p.itens.find(i => i.titulo === 'Renovar: Token B').alerta, 'vermelho');
   assert.ok(!temTitulo(p, 'Token C'));

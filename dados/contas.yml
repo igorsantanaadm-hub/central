@@ -6,7 +6,7 @@
 # ⚠️ Nunca escreva senha, e-mail de login ou código aqui: a página é pública.
 
 sabia-nao:
-  youtube:   { status: criada,      usuario: "",                          principal: true,  pendencias: [confirmar se o canal já está verificado] }
+  youtube:   { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@canal.sabia.nao",          principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@canal.sabia.nao",          principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "",                          principal: true,  pendencias: [] }

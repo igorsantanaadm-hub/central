@@ -8,11 +8,14 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { validarTudo, PASTA_PADRAO } = require('../src/validar');
+const MODELOS = path.join(__dirname, 'modelos');
 
 // Copia dados/ para uma pasta temporária e aplica uma troca de texto num arquivo.
 function copiaEstragada(arquivo, de, para) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'central-teste-'));
   fs.cpSync(PASTA_PADRAO, pasta, { recursive: true });
+  // As listas reais podem estar vazias: os testes usam os exemplos guardados em test/modelos/
+  for (const n of fs.readdirSync(MODELOS)) fs.copyFileSync(path.join(MODELOS, n), path.join(pasta, n));
   if (arquivo) {
     const alvo = path.join(pasta, arquivo);
     const texto = fs.readFileSync(alvo, 'utf8');
