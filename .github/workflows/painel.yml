@@ -1,13 +1,15 @@
 # 🖥️ PAINEL — gera a página da Central e publica no Cloudflare Pages.
 # Roda sozinho:
 #   • quando você muda algo em dados/ (ou no código da página);
-#   • de 6 em 6 horas, logo depois da meia-noite de Brasília, para a lista de "Hoje" virar o dia;
+#   • de hora em hora, das 6h17 às 21h17 de Brasília (pausa à noite para economizar minutos);
 #   • quando você clica em "Run workflow" (aba Actions → Painel).
-# Ordem: testes → gerar → publicar. Se algum passo falhar, a página antiga continua no ar
+# Ordem: testes → ler os robôs → gerar → publicar. Se nada mudou desde a última publicação,
+# não publica de novo (economiza minutos). Se algum passo falhar, a página antiga continua no ar
 # e chega um aviso no Telegram dizendo qual passo falhou.
 #
 # Segredos usados (Settings → Secrets and variables → Actions):
-#   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+#   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,
+#   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para a aba Agendados)
 
 name: Painel
 
@@ -21,8 +23,8 @@ on:
       - 'package-lock.json'
       - '.github/workflows/painel.yml'
   schedule:
-    # UTC → Brasília: 3h17 = 0h17 · 9h17 = 6h17 · 15h17 = 12h17 · 21h17 = 18h17
-    - cron: '17 3,9,15,21 * * *'
+    # UTC → Brasília: 9h17 = 6h17 … 23h17 = 20h17 · 0h17 = 21h17. Das 22h às 6h não roda.
+    - cron: '17 0,9-23 * * *'
   workflow_dispatch:
 
 # Nunca dois ao mesmo tempo (o último pedido vence)
@@ -64,12 +66,34 @@ jobs:
         id: testes
         run: npm test
 
+      - name: Ler os robôs (só leitura, para a aba Agendados)
+        id: robos
+        continue-on-error: true   # sem isso a página sai do mesmo jeito, só sem os agendados
+        env:
+          GH_LEITURA: ${{ secrets.GH_LEITURA }}
+        run: node src/robos.js
+
       - name: Gerar a página
         id: gerar
         run: npm run gerar
 
+      - name: Ver se a página mudou
+        id: mudou
+        run: |
+          # Compara a "impressão digital" da página nova com a que está no ar.
+          # Igual = não publica (economiza ~1 minuto). Rodando à mão, publica sempre.
+          NO_AR=$(curl -fsS --max-time 15 "https://$PROJETO.pages.dev/versao.txt" 2>/dev/null || echo "")
+          NOVA=$(cat site/versao.txt)
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$NO_AR" = "$NOVA" ]; then
+            echo "Nada mudou desde a última publicação. Não precisa publicar."
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publicar no Cloudflare Pages
         id: publicar
+        if: steps.mudou.outputs.publicar == 'sim'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -97,3 +121,14 @@ jobs:
             || steps.publicar.outcome == 'failure' && 'publicar no Cloudflare Pages'
             || 'desconhecido' }}
         run: node src/avisar.js "$PASSO"
+
+      - name: Avisar no Telegram (não deu para ler algum robô)
+        # Só no 1º horário do dia (6h17) ou rodando à mão, para não mandar o mesmo aviso de hora em hora
+        if: steps.robos.outcome == 'failure' && !failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$(TZ=America/Sao_Paulo date +%H)" = "06" ]; then
+            node src/avisar.js "ler os robôs" "a página foi publicada, mas sem os agendados de algum robô (veja o aviso vermelho na aba Agendados)."
+          fi

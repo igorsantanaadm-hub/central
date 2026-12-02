@@ -130,7 +130,7 @@ test('soma de minutos e aviso de orçamento estourado', () => {
   assert.strictEqual(montarHoje(dados, '2026-12-02').passou, true);
 });
 
-test('página: gera com as 7 abas, links de editar, rodapé e a data no corpo', () => {
+test('página: gera com as abas, links de editar, rodapé e a data no corpo', () => {
   const r = gerar({ data: '2026-12-02', agoraTexto: '02/12/2026 às 07h00' });
   assert.ok(r.ok, r.erros.join('\n'));
   for (const id of ['hoje', 'contas', 'perfis', 'agenda', 'seguir', 'aprendizados', 'qualidade']) {

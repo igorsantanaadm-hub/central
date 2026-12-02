@@ -3,3 +3,5 @@ node_modules/
 site/
 .env
 .wrangler/
+# leitura dos robôs (refeita a cada execução)
+cache/

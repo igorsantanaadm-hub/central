@@ -20,6 +20,11 @@
   --st-monet: #ffe9a8;       --st-monet-t: #7a5600;
   --st-reserva: #eef0f3;     --st-reserva-t: #6b7385;
   --st-pausa: #d9dce2;       --st-pausa-t: #4a5060;
+  /* situação dos posts (aba Agendados) */
+  --est-esperando: #e8590c;  --est-esperando-f: #fff0e6;
+  --est-fila: #0b7285;       --est-fila-f: #e3f6f9;
+  --est-agendado: #6741d9;   --est-agendado-f: #efeaff;
+  --est-no_ar: #2b8a3e;      --est-no_ar-f: #e5f6e8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -40,6 +45,10 @@
     --st-monet: #4a3c10;   --st-monet-t: #ffd966;
     --st-reserva: #232733; --st-reserva-t: #8d95a8;
     --st-pausa: #2e3340;   --st-pausa-t: #b3b9c7;
+    --est-esperando: #ffa94d;  --est-esperando-f: #3a2412;
+    --est-fila: #66d9e8;       --est-fila-f: #10303a;
+    --est-agendado: #b197fc;   --est-agendado-f: #2a2145;
+    --est-no_ar: #69db7c;      --est-no_ar-f: #15321c;
   }
 }
 
@@ -176,3 +185,47 @@ table.notas th:first-child, table.notas td:first-child { text-align: left; }
 
 footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; color: var(--suave); font-size: .8rem; }
 .selo-conta { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 6px; margin: 0 .15rem .2rem 0; }
+
+/* ---------- aba Agendados ---------- */
+.resumo-estados { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.chip-estado { font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; background: var(--cartao); border: 1px solid var(--linha); }
+.chip-estado::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .35rem; background: var(--cor-est); }
+.est-esperando { --cor-est: var(--est-esperando); --fundo-est: var(--est-esperando-f); }
+.est-fila { --cor-est: var(--est-fila); --fundo-est: var(--est-fila-f); }
+.est-agendado { --cor-est: var(--est-agendado); --fundo-est: var(--est-agendado-f); }
+.est-no_ar { --cor-est: var(--est-no_ar); --fundo-est: var(--est-no_ar-f); }
+.posts { display: grid; gap: .4rem; }
+.post {
+  display: grid; gap: .1rem; text-decoration: none; color: var(--texto);
+  background: var(--fundo-est); border-left: 4px solid var(--cor-est); border-radius: 8px; padding: .4rem .55rem;
+}
+a.post:hover { outline: 1px solid var(--cor-est); }
+.post-topo { display: flex; gap: .4rem; align-items: baseline; font-size: .8rem; }
+.post-topo .hora { font-variant-numeric: tabular-nums; }
+.post-perfil { color: var(--suave); }
+.post-titulo { font-size: .88rem; font-weight: 600; line-height: 1.25; }
+.post-meta { font-size: .72rem; color: var(--suave); }
+.post-meta .estado { color: var(--cor-est); font-weight: 700; }
+.redes span { display: inline-block; font-size: .65rem; font-weight: 700; padding: 0 .25rem; margin-left: .15rem; border-radius: 4px; border: 1px solid currentColor; }
+.redes .rede-no_ar { color: var(--est-no_ar); }
+.redes .rede-agendado { color: var(--est-agendado); }
+.titulo-semana { margin: .4rem 0 .6rem; }
+.dia { margin-bottom: .8rem; }
+.dia h3 { display: flex; justify-content: space-between; margin: .6rem 0 .35rem; text-transform: capitalize; }
+.dia.hoje h3 { color: var(--destaque); }
+.dia .nada { margin: 0; }
+.filtro-perfil { margin-top: -.3rem; }
+/* grade da semana: só em tela larga; ocupa mais que a coluna normal da página */
+.grade-semana-wrap { overflow-x: auto; position: relative; left: 50%; transform: translateX(-50%); width: min(1240px, calc(100vw - 32px)); }
+table.grade-semana { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; min-width: 900px; }
+table.grade-semana th { font-size: .8rem; font-weight: 500; color: var(--suave); text-align: left; padding: .2rem .3rem; }
+table.grade-semana th.hoje { color: var(--destaque); }
+table.grade-semana th.perfil { width: 110px; color: var(--texto); font-weight: 700; vertical-align: top; padding-top: .5rem; }
+table.grade-semana td { vertical-align: top; background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 4px; height: 3.2rem; }
+table.grade-semana td.hoje { border-color: var(--destaque); }
+table.grade-semana td .post { margin-bottom: 4px; }
+.so-largo { display: none; }
+@media (min-width: 900px) {
+  .so-largo { display: block; }
+  .so-celular, .filtro-perfil { display: none; }
+}

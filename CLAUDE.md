@@ -20,17 +20,17 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 3. **Segredos só no GitHub Secrets.** Nunca escreva uma chave em arquivo, log ou commit. Nunca imprima variáveis de ambiente.
 4. **Testes rodam sem chaves nem internet** (`npm test`). Eles validam todos os arquivos de `dados/`. Arquivo errado = página não publicada + erro no Telegram.
 5. **A central só lê os repos dos robôs.** Nunca escreve neles nem dispara workflow deles.
-6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade.
+6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade, calendário de agendados (só leitura dos robôs, aprovado em 02/12/2026).
 
 ## Como funciona
 - **Dados em YAML** na pasta `dados/`. O Igor edita pelo site do GitHub (lápis), no celular ou no notebook.
 - **`src/gerar.js`** lê os YAML, consulta a API do GitHub (saúde dos robôs) e gera uma página estática em `site/`. Sem IA: a operação não gasta token.
-- **`painel.yml`**: a cada push em `dados/` e de 6 em 6 horas → `npm test` → gerar → publicar no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
+- **`painel.yml`**: a cada push em `dados/` e de hora em hora das 6h17 às 21h17 (pausa à noite) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
 - **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
 - Bot do Telegram: o mesmo dos robôs (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`).
 
 ## A página
-- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
+- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
 - HTML + CSS + um pouco de JS, sem framework. Rodapé: "atualizado em <data e hora>".
 - Cada aba tem um link "editar" que abre o YAML correspondente no site do GitHub.
 - Os ✅ da aba Hoje ficam guardados **no navegador** (por data, zeram no dia seguinte; sempre com try/catch). Não sincronizam entre celular e notebook. Tarefas de uma vez só (ex.: criar conta) são concluídas mudando o YAML, não pelo ✅.

@@ -79,6 +79,27 @@
     if (hojeAqui !== DATA) document.getElementById('aviso-outro-dia').hidden = false;
   } catch (e) { /* navegador sem fuso: sem aviso */ }
 
+  // ---------------------------------------------------------- aba Agendados: semana e perfil
+  var botoesSemana = Array.prototype.slice.call(document.querySelectorAll('.filtro-semana button'));
+  botoesSemana.forEach(function (b) {
+    b.addEventListener('click', function () {
+      botoesSemana.forEach(function (x) { x.classList.toggle('ativo', x === b); });
+      document.querySelectorAll('#agendados .semana').forEach(function (s) {
+        s.hidden = s.getAttribute('data-semana') !== b.getAttribute('data-semana');
+      });
+    });
+  });
+  var botoesPerfil = Array.prototype.slice.call(document.querySelectorAll('.filtro-perfil button'));
+  botoesPerfil.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var perfil = b.getAttribute('data-perfil');
+      botoesPerfil.forEach(function (x) { x.classList.toggle('ativo', x === b); });
+      document.querySelectorAll('#agendados .so-celular .post').forEach(function (p) {
+        p.hidden = perfil !== 'todos' && p.getAttribute('data-perfil') !== perfil;
+      });
+    });
+  });
+
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));
   botoes.forEach(function (b) {

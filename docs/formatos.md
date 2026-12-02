@@ -194,3 +194,10 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
 - API do GitHub: últimas execuções de cada workflow dos repos em `config.yml`.
 - Token fine-grained só leitura (`Actions: read`, `Metadata: read`) → segredo `GH_LEITURA`.
 - Por robô: último sucesso, última falha (nome do workflow) e "parado" se não roda há mais de `parado_apos_horas`.
+
+## Agendados (não é arquivo, é consulta)
+- `src/robos.js` lê pela API do GitHub (token `GH_LEITURA`, `Contents: read`), sem escrever nada, e grava `cache/robos.json` (fora do repo).
+- Sabia Não? e Giro 60: `dados/videos.jsonl` + `pautas/<id>.json` dos últimos 8 dias. Jararaca: `pautas/J*.json`. Fafito: `channels/videos_log.json`.
+- Estados: **esperando seu ok** (pauta ou vídeo sem aprovação, só dos últimos 3 dias), **na fila** (aprovado, sem horário),
+  **agendado** (horário no futuro), **no ar** (publicado, ou horário já passou: o Buffer não volta para avisar).
+- Se um robô mudar o formato desses arquivos, ajustar `interpretarMotor`/`interpretarJararaca`/`interpretarFafito` e os testes em `test/robos.test.js`.
