@@ -3,15 +3,16 @@
 
 id: varzeiro
 nome: "VARzeiro"
-nicho: ""
-tom: ""
-voz: { motor: kokoro, id: pm_santa, pitch: 0 }
-cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
+nicho: futebol (notícias e resultados)
+tom: "resenha de amigos que entendem de futebol: animada, bem-humorada, sem torcer para time nenhum"
+voz: { motor: gemini, id: Puck, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pm_santa, pitch: 0 }
+cores: { primaria: "#16A34A", secundaria: "#FACC15", fundo: "#0A2416", texto: "#FFFFFF" }
 fontes: { titulo: "", legenda: "" }
 bio_padrao: ""
-hashtags_fixas: []
-duracao_s: { min: "", max: "" }
-horarios: []
-regras_conteudo: []
-proibido: []
-repo_robo: ""
+hashtags_fixas: ["#varzeiro"]
+duracao_s: { min: 30, max: 75 }
+horarios: ["12:30"]
+regras_conteudo: ["cada notícia checada em 2 veículos ou fonte oficial", "contratação só quando anunciada ou acertada", "humor leve sobre o jogo, nunca sobre torcida ou pessoa"]
+proibido: ["escudo, uniforme ou cores de clube real", "rosto de jogador", "trecho de jogo (direitos)", "memes de terceiros", "torcer ou debochar de torcida"]
+repo_robo: igorsantanaadm-hub/varzeiro

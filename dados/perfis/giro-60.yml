@@ -14,4 +14,4 @@ duracao_s: { min: "", max: "" }
 horarios: []
 regras_conteudo: []
 proibido: []
-repo_robo: ""
+repo_robo: igorsantanaadm-hub/giro60

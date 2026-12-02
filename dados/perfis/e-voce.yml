@@ -3,15 +3,16 @@
 
 id: e-voce
 nome: "E Você?"
-nicho: ""
-tom: ""
-voz: { motor: kokoro, id: pf_dora, pitch: -10 }   # pitch em %: -10 = 10% mais grave
-cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
+nicho: debate (os temas que dividem o Brasil)
+tom: "conversa séria e calma, com os dados e os argumentos dos dois lados; o canal nunca toma lado"
+voz: { motor: gemini, id: Kore, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }
+cores: { primaria: "#FF6B4A", secundaria: "#FFD166", fundo: "#1E1035", texto: "#FFFFFF" }
 fontes: { titulo: "", legenda: "" }
-bio_padrao: ""
-hashtags_fixas: []
-duracao_s: { min: 45, max: 60 }
-horarios: []
-regras_conteudo: []
-proibido: []
-repo_robo: ""
+bio_padrao: "Os temas que dividem o Brasil, com dados e fontes. Aqui o debate é seu: discorde à vontade."
+hashtags_fixas: ["#evoce"]
+duracao_s: { min: 40, max: 70 }
+horarios: ["19:00"]
+regras_conteudo: ["1 tema por vídeo: o fato, quem defende, quem critica, a pergunta", "dados de cada lado checados em 2 veículos ou fonte oficial", "pergunta sobre a medida, nunca sobre político ou partido"]
+proibido: ["tomar lado", "tema que ataca grupo por religião, raça, origem, gênero ou orientação sexual", "rosto de político gerado por IA", "símbolo ou cor de partido"]
+repo_robo: igorsantanaadm-hub/e-voce
