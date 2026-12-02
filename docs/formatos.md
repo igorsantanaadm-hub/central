@@ -1,6 +1,8 @@
 # Formatos dos arquivos de `dados/`
 
-Todos em YAML, editáveis pelo site do GitHub. O `npm test` valida cada um.
+Todos em YAML, editáveis pelo site do GitHub. O `npm test` valida cada um (regras em `src/validar.js`, listas de valores em `src/regras.js`).
+Os arquivos de lista (vencimentos, calendário, contas-alvo, aprendizados, qualidade) podem ficar só com comentários.
+Em qualquer arquivo, texto com cara de e-mail ou de token é barrado (a página é pública).
 
 ---
 
@@ -18,7 +20,7 @@ orcamento_min_dia: 120
 parado_apos_horas: 26
 robos:
   - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
-  - { perfil: sabia-nao, repo: "" }   # confirmar dono/nome do repo
+  - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
 ```
 
 ---
@@ -86,7 +88,7 @@ Regra de redes (02/12/2026):
 - **X ativo:** Giro 60, VARzeiro, E Você? e Jararaca. No Sabia Não?, `so_reservar`.
 - **Threads e Pinterest:** `so_reservar` em todos.
 
-Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60. O resto: `falta_criar` até o Igor confirmar.
+Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60; TikTok (@canal.sabia.nao) e Facebook do Sabia Não? criados (o robô já publica neles). O resto: `falta_criar` até o Igor confirmar.
 
 A aba mostra uma **grade perfil × rede** colorida por status e o contador de pendências no topo.
 
@@ -99,19 +101,24 @@ Formato pensado para servir também de arquivo de variáveis do futuro motor com
 id: sabia-nao
 nome: "Sabia Não?"
 nicho: curiosidades
-tom: ""
-voz: { motor: kokoro, id: pf_dora, pitch: 0 }
-cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
-fontes: { titulo: "", legenda: "" }
+tom: "conversa animada, como quem conta uma novidade surpreendente para um amigo"
+voz: { motor: gemini, id: Kore, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }   # opcional
+cores: { primaria: "#19B5A9", secundaria: "#FF5A6E", fundo: "#2ED3C6", texto: "#1B1446" }
+fontes: { titulo: Fredoka, legenda: Fredoka }
 bio_padrao: ""
-hashtags_fixas: []
-duracao_s: { min: 20, max: 60 }
+hashtags_fixas: ["#sabianao"]
+duracao_s: { min: 25, max: 45 }
 horarios: ["12:00", "19:00"]
 regras_conteudo: []
 proibido: []
-repo_robo: ""
+repo_robo: igorsantanaadm-hub/sabia-nao
 ```
-Já conhecidos: vozes Sabia Não? `pf_dora`, Giro 60 `pm_alex`, VARzeiro `pm_santa`, E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
+- `voz.motor`: `kokoro`, `gemini` ou `""`. `pitch` em % (−10 = 10% mais grave). `voz_reserva` é opcional.
+- Cores em `"#RRGGBB"`; horários em `"HH:MM"`; `duracao_s` com `min` ≤ `max`, ou `""` nos dois enquanto não definido.
+- Campo de texto vazio (`""`) = ainda não definido.
+
+Já conhecidos (02/12/2026): Sabia Não? voz Gemini `Kore` com reserva Kokoro `pf_dora`, 25–45 s (como no robô); Giro 60 `pm_alex`; VARzeiro `pm_santa`; E Você? `pf_dora` com pitch −10% (duração 45–60 s). Jararaca: a preencher.
 
 ---
 

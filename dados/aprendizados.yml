@@ -1,0 +1,13 @@
+# 🧪 BANCO DE APRENDIZADOS — 1 teste por perfil por semana (tarefa T22)
+# variavel: gancho | duracao | horario | tema | visual | voz | outro
+# status:   em_teste | confirmado | descartado
+# aplicar_em: outros perfis que podem usar o que for confirmado, ex.: [giro-60, e-voce]
+
+- id: A001
+  data: 2026-11-25
+  perfil: sabia-nao
+  variavel: duracao
+  hipotese: "Vídeos de 25 a 45 s, com espaço para explicar o porquê, seguram mais gente até o fim"
+  resultado: ""
+  status: em_teste
+  aplicar_em: []

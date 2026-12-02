@@ -1,0 +1,5 @@
+node_modules/
+# página gerada pelo src/gerar.js (é refeita a cada publicação)
+site/
+.env
+.wrangler/
