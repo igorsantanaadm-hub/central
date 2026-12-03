@@ -6,6 +6,7 @@ const assert = require('node:assert');
 const { interpretarMotor, interpretarJararaca, interpretarFafito, semEntidades } = require('../src/robos');
 const { abaAgendados } = require('../src/aba-agendados');
 const { carregarDados, gerar, versaoDaPagina } = require('../src/gerar');
+const FIXOS = require('node:path').join(__dirname, 'fixos', 'dados'); // cópia fixa: não quebra quando o Igor muda dados/
 
 const AGORA = '2026-12-02T15:00:00Z'; // 02/12/2026, 12h de Brasília
 const linhas = (...l) => l.map(x => JSON.stringify(x)).join('\n');
@@ -69,7 +70,7 @@ test('fafito: toda oferta gerada já está no ar', () => {
 });
 
 test('aba Agendados: cartões, lista de "esperando" só dos últimos 3 dias e aviso de erro', () => {
-  const dados = carregarDados();
+  const dados = carregarDados(FIXOS);
   const robos = { lido_em: AGORA, robos: {
     'sabia-nao': { ok: true, posts: [
       { id: 'S261202-1', titulo: 'Polvo novo', quando: '2026-12-02T10:00:00Z', estado: 'esperando', tipo: 'vídeo', redes: [] },
@@ -101,7 +102,7 @@ test('versão da página ignora o rodapé (hora de atualização)', () => {
 });
 
 test('aba Agendados: logotipo (ou iniciais), partes que abrem/fecham e link da prévia', () => {
-  const dados = carregarDados();
+  const dados = carregarDados(FIXOS);
   dados.logos = { 'sabia-nao': 'logos/sabia-nao.png' };
   const robos = { lido_em: AGORA, robos: {
     'sabia-nao': { ok: true, posts: [{ id: 'S261203-1', titulo: 'Sal', quando: '2026-12-03T15:00:00Z', estado: 'agendado', tipo: 'vídeo', redes: [], previa: 'previas/sabia-nao-S261203-1.mp4' }] },
@@ -175,7 +176,7 @@ test('saúde: tudo certo, falha recente, falha antiga, cancelado e parado', () =
 });
 
 test('aba Robôs: robô com falha em vermelho, erro de leitura em amarelo; e o alerta da manhã', () => {
-  const dados = carregarDados();
+  const dados = carregarDados(FIXOS);
   const robos = { lido_em: AGORA, robos: {
     'sabia-nao': { ok: true, posts: [], saude: { ok: true, repo: 'dono/sabia-nao', ...interpretarSaude([exec('Pautas', 'success', '2026-12-02T14:00:00Z')], AGORA) } },
     'giro-60': { ok: true, posts: [], saude: { ok: true, repo: 'dono/giro60', ...interpretarSaude([exec('Produzir vídeo', 'failure', '2026-12-02T13:00:00Z')], AGORA) } },
@@ -213,7 +214,7 @@ test('ao vivo: junta a leitura de agora com a do painel, sem perder prévia nem 
 
 test('ao vivo: lê os robôs pela API (GitHub de mentira), devolve as duas abas e não vaza file_id', async () => {
   const { montarAoVivo, dadosParaVivo } = require('../src/vivo');
-  const dados = carregarDados();
+  const dados = carregarDados(FIXOS);
   dados.config.robos = [{ perfil: 'sabia-nao', repo: 'dono/sabia-nao' }, { perfil: 'jararaca', repo: 'dono/Jararaca' }];
   const base = { dados: dadosParaVivo(dados), robos: { robos: { jararaca: { ok: true, posts: [{ id: 'J261120-1', titulo: 'Velha', quando: '2026-12-01T12:00:00Z', estado: 'no_ar', redes: [] }], saude: { ok: true, estado: 'ok', workflows: [] } } } } };
   const respostas = {

@@ -1,0 +1,8 @@
+# 📅 CALENDÁRIO DE DATAS — a página mostra os próximos 30 dias
+# perfis: [todos] ou lista, ex.: [varzeiro, giro-60]
+# Não invente datas de jogos ou eventos sem fonte.
+
+- data: 2026-12-25
+  titulo: "Natal"
+  perfis: [todos]
+  ideia: ""

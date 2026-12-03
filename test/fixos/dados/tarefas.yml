@@ -1,0 +1,28 @@
+# 📋 CATÁLOGO DE TAREFAS RECORRENTES
+# A aba Hoje monta a lista do dia com estas tarefas (formato em docs/formatos.md).
+# frequencia: diaria | perfil_do_dia | semanal (com dia: seg…dom) | mensal (com dia_do_mes: 1…31)
+# minutos: tempo estimado (por perfil, quando a tarefa se repete por perfil)
+
+# --- Rotina rápida (todo dia, todos os perfis) ---
+- { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos], minutos: 2 }
+- { id: T04, titulo: "Repostar o vídeo nos Stories do Instagram", frequencia: diaria, perfis: [todos], minutos: 1 }
+- { id: T05, titulo: "Ver avisos de erro dos robôs no Telegram", frequencia: diaria, perfis: [geral], minutos: 2 }
+
+# --- Perfil do dia (rodízio) ---
+- { id: T10, titulo: "Seguir e interagir com contas-alvo (comentário útil, não só 'top')", frequencia: perfil_do_dia, quantidade: 15, minutos: 20, registrar_em: contas-alvo.yml }
+- { id: T11, titulo: "X: 2 a 3 posts ou respostas sobre assunto do momento", frequencia: perfil_do_dia, so_com_rede: x, minutos: 15 }
+- { id: T12, titulo: "Ver o que está bombando no nicho e anotar ideias de tema", frequencia: perfil_do_dia, minutos: 15 }
+- { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia, minutos: 10 }
+
+# --- Semanal ---
+- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, minutos: 40, registrar_em: qualidade.yml }
+- { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab, minutos: 20 }
+- { id: T22, titulo: "Escolher 1 teste por perfil para a próxima semana", frequencia: semanal, dia: sab, minutos: 15, registrar_em: aprendizados.yml }
+- { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab, minutos: 15 }
+- { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, minutos: 10, registrar_em: calendario.yml }
+
+# --- Mensal ---
+- { id: T30, titulo: "Saúde das contas: avisos, restrições, strikes", frequencia: mensal, dia_do_mes: 1, minutos: 20 }
+- { id: T31, titulo: "Progresso até as metas de monetização", frequencia: mensal, dia_do_mes: 1, minutos: 15 }
+- { id: T32, titulo: "Decidir se alguma rede deve ser pausada", frequencia: mensal, dia_do_mes: 1, minutos: 10, registrar_em: contas.yml }
+- { id: T33, titulo: "Revisar bios e links na bio", frequencia: mensal, dia_do_mes: 1, minutos: 15 }

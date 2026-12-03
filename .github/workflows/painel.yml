@@ -25,6 +25,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'functions/**'
+      - 'test/**'
       - '.github/workflows/painel.yml'
   schedule:
     # UTC → Brasília: 9h17 = 6h17 · 15h17 = 12h17 · 21h17 = 18h17

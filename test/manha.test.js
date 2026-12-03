@@ -4,9 +4,10 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { carregarDados } = require('../src/gerar');
+const FIXOS = require('node:path').join(__dirname, 'fixos', 'dados'); // cópia fixa: não quebra quando o Igor muda dados/
 const { montarMensagem, textoTempo } = require('../src/manha');
 
-const dadosReais = () => structuredClone(carregarDados());
+const dadosReais = () => structuredClone(carregarDados(FIXOS));
 
 test('manhã: perfil certo do dia, tarefas, tempo e link da página', () => {
   const m = montarMensagem(dadosReais(), '2026-12-02', 'https://exemplo.pages.dev');

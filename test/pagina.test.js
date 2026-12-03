@@ -5,11 +5,12 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { carregarDados, gerar } = require('../src/gerar');
+const FIXOS = require('node:path').join(__dirname, 'fixos', 'dados'); // cópia fixa: não quebra quando o Igor muda dados/
 const { montarHoje } = require('../src/hoje');
 const D = require('../src/datas');
 
 // Cópia nova dos dados de verdade, para cada teste poder mexer sem atrapalhar o outro
-const dadosReais = () => structuredClone(carregarDados());
+const dadosReais = () => structuredClone(carregarDados(FIXOS));
 const bloco = (h, id) => h.blocos.find(b => b.id === id);
 const titulos = (b) => b.itens.map(i => i.titulo);
 const temTitulo = (b, pedaco) => titulos(b).some(t => t.includes(pedaco));
@@ -88,13 +89,25 @@ test('mensal com dia 31 cai no último dia de um mês mais curto', () => {
 });
 
 test('pendências: no máximo 3 contas a criar, principais primeiro, perfil do dia na frente', () => {
-  const h = montarHoje(dadosReais(), '2026-12-02'); // quarta = VARzeiro
+  // Cenário próprio (não depende de quais contas o Igor já criou de verdade)
+  const dados = dadosReais();
+  for (const contas of Object.values(dados.contas)) for (const c of Object.values(contas)) if (c && c.status === 'falta_criar') c.status = 'criada';
+  const faltar = (perfil, rede, principal) => Object.assign(dados.contas[perfil][rede], { status: 'falta_criar', principal });
+  faltar('e-voce', 'facebook', true);
+  faltar('sabia-nao', 'kwai', false);
+  faltar('giro-60', 'tiktok', true);
+  faltar('varzeiro', 'kwai', false);
+  faltar('sabia-nao', 'youtube', true);
+  faltar('varzeiro', 'youtube', true);
+  const h = montarHoje(dados, '2026-12-02'); // quarta = VARzeiro
   const criar = bloco(h, 'pendencias').itens.filter(i => i.chave.startsWith('criar:'));
   assert.strictEqual(criar.length, 3);
+  // principais primeiro; entre elas, o perfil do dia na frente; depois a ordem de sempre
   assert.deepStrictEqual(criar.map(i => i.titulo), [
-    'Criar YouTube — VARzeiro', 'Criar TikTok — VARzeiro', 'Criar Facebook — VARzeiro',
+    'Criar YouTube — VARzeiro', 'Criar YouTube — Sabia Não?', 'Criar TikTok — Giro 60',
   ]);
-  // Kwai do Sabia Não? (não principal) não passa na frente das principais
+  assert.ok(criar[0].detalhe.includes('faltam 6 contas'));
+  // Kwai (não principal) não passa na frente das principais
   assert.ok(!criar.some(i => i.titulo.includes('Kwai')));
 });
 

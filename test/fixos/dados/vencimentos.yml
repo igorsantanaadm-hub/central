@@ -1,0 +1,15 @@
+# ⏰ VENCIMENTOS — tokens, planos, domínios… tudo que expira
+# Cores na página: vermelho (vencido), amarelo (faltam até avisar_dias_antes dias), verde.
+# Data no formato ano-mês-dia: 2027-01-30
+# ⚠️ Nunca escreva o token aqui, só o nome dele e quando vence.
+#
+# Conferido em 02/12/2026 (não precisam de item aqui):
+#   • GH_LEITURA (token do GitHub da central): sem validade ("No expiration").
+#   • META_TOKEN dos robôs: token de Página, "nunca expira". Se um dia virar token com data,
+#     o próprio robô avisa no resumo diário (Teste da Meta mostra a validade).
+
+# Modelo (tire o "#" do começo das 4 linhas):
+# - item: "Token da Meta — Sabia Não?"
+#   vence: 2027-01-30
+#   avisar_dias_antes: 7
+#   como_renovar: "docs/meta.md do robô Sabia Não?"

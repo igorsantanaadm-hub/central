@@ -1,0 +1,28 @@
+# 🐙 FICHA DO PERFIL — Sabia Não?
+# Preenchida com o que o robô (igorsantanaadm-hub/sabia-nao) usava em 02/12/2026.
+# Campo vazio ("") = ainda não definido.
+
+id: sabia-nao
+nome: "Sabia Não?"
+nicho: curiosidades
+tom: "conversa animada, como quem conta uma novidade surpreendente para um amigo"
+voz: { motor: gemini, id: Kore, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }   # usada quando a cota do Gemini acaba
+cores: { primaria: "#19B5A9", secundaria: "#FF5A6E", fundo: "#2ED3C6", texto: "#1B1446" }
+fontes: { titulo: Fredoka, legenda: Fredoka }
+bio_padrao: "Curiosidades com fonte, todo dia. Vídeos feitos com IA e checados por gente."   # do rascunho da página de links do robô
+hashtags_fixas: ["#sabianao"]
+duracao_s: { min: 25, max: 45 }
+horarios: ["12:00", "19:00"]   # alternando dia a dia (seg 12h, ter 19h…)
+regras_conteudo:
+  - "Todo fato com 2 fontes independentes ou 1 fonte primária (Wikipedia e redes sociais não contam)"
+  - "Gancho de até 3 segundos"
+  - "Números por extenso na fala e em algarismos na tela"
+  - "Descrição sempre com as fontes e a frase 'Vídeo feito com IA'"
+  - "Nada é publicado sem aprovação no Telegram"
+proibido:
+  - "Marcas registradas, logotipos, pessoas reais ou personagens conhecidos nas imagens"
+  - "Copiar roteiro de outro criador"
+  - "Promessa de saúde ou cura, apostas"
+  - "Música com direitos autorais"
+repo_robo: igorsantanaadm-hub/sabia-nao
