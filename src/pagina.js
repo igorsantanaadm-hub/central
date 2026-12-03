@@ -317,7 +317,7 @@ function montarPagina(dados, data, agoraTexto, robos = null) {
     abaAprendizados(dados) + '\n' +
     abaQualidade(dados) + '\n' +
     '</main>\n<footer>atualizado em ' + esc(agoraTexto) + ' (horário de Brasília)' +
-    (robos && robos.lido_em ? ' · robôs lidos às ' + esc(D.horaDoInstante(robos.lido_em)) : '') + '</footer>\n' +
+    '<span id="lidos">' + (robos && robos.lido_em ? ' · robôs lidos às ' + esc(D.horaDoInstante(robos.lido_em)) : '') + '</span></footer>\n' +
     '<script>\n' + js + '</script>\n</body>\n</html>\n';
 }
 

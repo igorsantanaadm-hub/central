@@ -1,7 +1,8 @@
 # 🖥️ PAINEL — gera a página da Central e publica no Cloudflare Pages.
 # Roda sozinho:
 #   • quando você muda algo em dados/ (ou no código da página);
-#   • de hora em hora, das 6h17 às 21h17 de Brasília (pausa à noite para economizar minutos);
+#   • 3 vezes por dia: 6h17, 12h17 e 18h17 de Brasília (as abas Agendados e Robôs se atualizam
+#     sozinhas quando a página abre: função da Cloudflare em functions/api/vivo.js);
 #   • quando você clica em "Run workflow" (aba Actions → Painel).
 # Ordem: testes → ler os robôs → gerar → publicar. Se nada mudou desde a última publicação,
 # não publica de novo (economiza minutos). Se algum passo falhar, a página antiga continua no ar
@@ -9,7 +10,8 @@
 #
 # Segredos usados (Settings → Secrets and variables → Actions):
 #   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,
-#   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para as abas Agendados e Robôs),
+#   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para as abas Agendados e Robôs;
+#     o passo "Publicar" também guarda uma cópia na Cloudflare, para a leitura ao vivo),
 #   TELEGRAM_TOKEN_SABIA e TELEGRAM_TOKEN_GIRO (opcionais: bots dos robôs, só para a prévia dos vídeos)
 
 name: Painel
@@ -22,10 +24,11 @@ on:
       - 'src/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'functions/**'
       - '.github/workflows/painel.yml'
   schedule:
-    # UTC → Brasília: 9h17 = 6h17 … 23h17 = 20h17 · 0h17 = 21h17. Das 22h às 6h não roda.
-    - cron: '17 0,9-23 * * *'
+    # UTC → Brasília: 9h17 = 6h17 · 15h17 = 12h17 · 21h17 = 18h17
+    - cron: '17 9,15,21 * * *'
   workflow_dispatch:
 
 # Nunca dois ao mesmo tempo (o último pedido vence)
@@ -101,6 +104,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          GH_LEITURA: ${{ secrets.GH_LEITURA }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "❌ Faltam os segredos CF_PAGES_TOKEN e/ou CF_ACCOUNT_ID (Settings → Secrets and variables → Actions)."
@@ -108,8 +112,28 @@ jobs:
           fi
           # Na primeira vez cria o projeto; nas outras ele já existe e o erro é ignorado.
           npx --yes "$WRANGLER" pages project create "$PROJETO" --production-branch=main || echo "Projeto já existe, seguindo."
+          # Cópia do GH_LEITURA (só leitura) na Cloudflare, para a função da leitura ao vivo.
+          # Vai pela entrada padrão (nunca aparece no registro).
+          if [ -n "$GH_LEITURA" ]; then
+            printf '%s' "$GH_LEITURA" | npx --yes "$WRANGLER" pages secret put GH_LEITURA --project-name="$PROJETO" > /dev/null
+          fi
+          # Publica a página (pasta site/) e a função (pasta functions/)
           npx --yes "$WRANGLER" pages deploy site --project-name="$PROJETO" --branch=main --commit-dirty=true
           echo "✅ Página no ar: https://$PROJETO.pages.dev"
+
+      - name: Conferir a leitura ao vivo (Cloudflare)
+        id: conferir
+        if: steps.publicar.outcome == 'success'
+        continue-on-error: true   # se falhar, a página continua com a leitura do painel
+        run: |
+          sleep 20   # a Cloudflare leva alguns segundos para trocar a versão
+          curl -fsS --max-time 60 "https://$PROJETO.pages.dev/api/vivo" -o vivo-resposta.json
+          node -e '
+            const j = JSON.parse(require("fs").readFileSync("vivo-resposta.json", "utf8"));
+            if (!j.ok) { console.log("❌ A função respondeu com erro: " + j.erro); process.exit(1); }
+            console.log("✅ Leitura ao vivo funcionando (lida às " + j.hora + ")");
+            for (const e of j.erros || []) console.log("⚠️ " + e);
+          '
 
       - name: Avisar no Telegram (algo falhou)
         if: failure()
@@ -136,3 +160,10 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$(TZ=America/Sao_Paulo date +%H)" = "06" ]; then
             node src/avisar.js "ler os robôs" "a página foi publicada, mas sem os agendados de algum robô (veja o aviso vermelho na aba Agendados)."
           fi
+
+      - name: Avisar no Telegram (leitura ao vivo não respondeu)
+        if: steps.conferir.outcome == 'failure' && !failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node src/avisar.js "conferir a leitura ao vivo" "a página foi publicada, mas a leitura ao vivo (Cloudflare) não respondeu; as abas Agendados e Robôs ficam com a leitura do painel."

@@ -212,3 +212,9 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
 ## `logos/` — logotipo de cada perfil
 `dados/logos/<id do perfil>.png` (ou .jpg/.webp), quadrado e pequeno (96×96 basta). Aparece na aba Agendados.
 Sem arquivo, o perfil aparece com as iniciais na cor primária da ficha. Para trocar: GitHub → dados/logos → Add file → Upload files.
+
+## Leitura ao vivo (`/api/vivo`, não é arquivo)
+- `site/vivo.json` (gerado pelo painel): `{ dados: {config.robos, parado_apos_horas, perfis{nome,cores}, logos}, robos: <cache/robos.json> }`. Público: nada de segredo.
+- A função lê só as pautas dos últimos `DIAS_VIVO` (2) dias, `videos.jsonl` e as execuções; junta com o `vivo.json` (`juntarPosts`): post conferido agora vale o de agora
+  (herdando a prévia se ainda vai sair); post do painel que a leitura não conferiu continua. Robô que não respondeu mostra a leitura do painel com o aviso.
+- ~35 pedidos à API do GitHub por abertura (limite: 5.000/hora e 50 por acesso na Cloudflare grátis). O navegador reaproveita a resposta por 1 minuto.

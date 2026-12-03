@@ -1,5 +1,6 @@
 // 🖱️ O JavaScript que roda NO NAVEGADOR (vai dentro da página gerada).
-// Faz 3 coisas: troca de aba, guarda os ✅ da aba Hoje e filtra a aba Seguir por rede.
+// Faz 4 coisas: troca de aba, guarda os ✅ da aba Hoje, filtra as abas Agendados e Seguir
+// e pede a leitura "ao vivo" dos robôs (Cloudflare) para atualizar Agendados e Robôs.
 // Os ✅ ficam guardados só neste navegador (celular e notebook não se enxergam) e zeram no dia seguinte.
 // Tudo com try/catch: se o navegador não deixar guardar (aba anônima etc.), a página funciona igual.
 
@@ -11,10 +12,12 @@
 
   // ---------------------------------------------------------- abas
   var abas = Array.prototype.slice.call(document.querySelectorAll('nav.abas a'));
+  var abaAtual = 'hoje';
   function mostrarAba(id) {
     // endereço com aba desconhecida (#xyz) abre a aba Hoje
     var existe = abas.some(function (a) { return a.getAttribute('href') === '#' + id; });
     if (!existe) id = 'hoje';
+    abaAtual = id;
     document.querySelectorAll('section.aba').forEach(function (s) {
       s.classList.toggle('ativa', s.id === id);
     });
@@ -79,39 +82,91 @@
     if (hojeAqui !== DATA) document.getElementById('aviso-outro-dia').hidden = false;
   } catch (e) { /* navegador sem fuso: sem aviso */ }
 
-  // ---------------------------------------------------------- aba Agendados: semana e perfil
-  var botoesSemana = Array.prototype.slice.call(document.querySelectorAll('.filtro-semana button'));
-  botoesSemana.forEach(function (b) {
-    b.addEventListener('click', function () {
-      botoesSemana.forEach(function (x) { x.classList.toggle('ativo', x === b); });
-      document.querySelectorAll('#agendados .semana').forEach(function (s) {
-        s.hidden = s.getAttribute('data-semana') !== b.getAttribute('data-semana');
-      });
-    });
-  });
-  var botoesPerfil = Array.prototype.slice.call(document.querySelectorAll('.filtro-perfil button'));
-  botoesPerfil.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var perfil = b.getAttribute('data-perfil');
-      botoesPerfil.forEach(function (x) { x.classList.toggle('ativo', x === b); });
-      document.querySelectorAll('#agendados .so-celular .post').forEach(function (p) {
-        p.hidden = perfil !== 'todos' && p.getAttribute('data-perfil') !== perfil;
-      });
-    });
-  });
-
-  // Aberto/fechado de "Esperando" e "Calendário" fica lembrado neste navegador
+  // ---------------------------------------------------------- aba Agendados: semana, perfil e abrir/fechar
+  // Vira função porque a leitura ao vivo troca a aba inteira e os botões novos precisam ser ligados de novo.
   var CHAVE_DOBRAS = 'central-dobras';
-  var dobras = {};
-  try { dobras = JSON.parse(localStorage.getItem(CHAVE_DOBRAS) || '{}') || {}; } catch (e) { dobras = {}; }
-  document.querySelectorAll('details[data-dobra]').forEach(function (d) {
-    var nome = d.getAttribute('data-dobra');
-    if (dobras[nome] === 0) d.open = false;
-    d.addEventListener('toggle', function () {
-      dobras[nome] = d.open ? 1 : 0;
-      try { localStorage.setItem(CHAVE_DOBRAS, JSON.stringify(dobras)); } catch (e) { /* sem guardar: tudo bem */ }
+  function ligarAgendados() {
+    var botoesSemana = Array.prototype.slice.call(document.querySelectorAll('.filtro-semana button'));
+    botoesSemana.forEach(function (b) {
+      b.addEventListener('click', function () {
+        botoesSemana.forEach(function (x) { x.classList.toggle('ativo', x === b); });
+        document.querySelectorAll('#agendados .semana').forEach(function (s) {
+          s.hidden = s.getAttribute('data-semana') !== b.getAttribute('data-semana');
+        });
+      });
     });
-  });
+    var botoesPerfil = Array.prototype.slice.call(document.querySelectorAll('.filtro-perfil button'));
+    botoesPerfil.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var perfil = b.getAttribute('data-perfil');
+        botoesPerfil.forEach(function (x) { x.classList.toggle('ativo', x === b); });
+        document.querySelectorAll('#agendados .so-celular .post').forEach(function (p) {
+          p.hidden = perfil !== 'todos' && p.getAttribute('data-perfil') !== perfil;
+        });
+      });
+    });
+    // Aberto/fechado de "Esperando" e "Calendário" fica lembrado neste navegador
+    var dobras = {};
+    try { dobras = JSON.parse(localStorage.getItem(CHAVE_DOBRAS) || '{}') || {}; } catch (e) { dobras = {}; }
+    document.querySelectorAll('details[data-dobra]').forEach(function (d) {
+      var nome = d.getAttribute('data-dobra');
+      if (dobras[nome] === 0) d.open = false;
+      d.addEventListener('toggle', function () {
+        dobras[nome] = d.open ? 1 : 0;
+        try { localStorage.setItem(CHAVE_DOBRAS, JSON.stringify(dobras)); } catch (e) { /* sem guardar: tudo bem */ }
+      });
+    });
+  }
+  ligarAgendados();
+
+  // ---------------------------------------------------------- leitura ao vivo (Agendados e Robôs)
+  // A página já vem com a última leitura do painel. Ao abrir, pede /api/vivo (função da Cloudflare,
+  // que lê os robôs na hora) e troca as duas abas. Se demorar ou der erro, fica tudo como estava.
+  function trocarAba(id, html) {
+    var velha = document.getElementById(id);
+    if (!velha || !html) return;
+    var caixa = document.createElement('div');
+    caixa.innerHTML = html;
+    var nova = caixa.firstElementChild;
+    if (nova && nova.id === id) velha.parentNode.replaceChild(nova, velha);
+  }
+  function botaoAtivo(seletor, attr) {
+    var b = document.querySelector(seletor + ' button.ativo');
+    return b ? b.getAttribute(attr) : null;
+  }
+  function lerAoVivo() {
+    if (!window.fetch || location.protocol === 'file:') return; // abrindo o arquivo no computador: sem função
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var espera = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    fetch('api/vivo', { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        clearTimeout(espera);
+        if (!j || !j.ok || !j.html) return;
+        // guarda o que você tinha escolhido (semana e perfil) para escolher de novo depois da troca
+        var semana = botaoAtivo('#agendados .filtro-semana', 'data-semana');
+        var perfil = botaoAtivo('#agendados .filtro-perfil', 'data-perfil');
+        trocarAba('agendados', j.html.agendados);
+        trocarAba('robos', j.html.robos);
+        ligarAgendados();
+        var bs = document.querySelector('#agendados .filtro-semana button[data-semana="' + semana + '"]');
+        if (bs) bs.click();
+        var bp = document.querySelector('#agendados .filtro-perfil button[data-perfil="' + perfil + '"]');
+        if (bp) bp.click();
+        mostrarAba(abaAtual);
+        // marca "ao vivo" nas duas abas e no rodapé
+        document.querySelectorAll('#agendados .cab-aba, #robos .cab-aba').forEach(function (c) {
+          var m = document.createElement('span');
+          m.className = 'ao-vivo';
+          m.textContent = '● ao vivo · ' + j.hora;
+          c.appendChild(m);
+        });
+        var lidos = document.getElementById('lidos');
+        if (lidos) lidos.textContent = ' · robôs lidos ao vivo às ' + j.hora;
+      })
+      .catch(function () { clearTimeout(espera); /* sem leitura ao vivo: fica a do painel */ });
+  }
+  lerAoVivo();
 
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));

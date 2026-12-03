@@ -15,6 +15,7 @@ const D = require('./datas');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
 const { lerCache, PASTA_PREVIAS } = require('./robos');
+const { dadosParaVivo } = require('./vivo');
 const crypto = require('node:crypto');
 
 const PASTA_SITE = path.join(__dirname, '..', 'site');
@@ -77,8 +78,12 @@ function copiarPasta(origem, destino) {
 function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos } = {}) {
   const erros = validarTudo(pasta);
   if (erros.length) return { ok: false, erros, html: '' };
-  const html = montarPagina(carregarDados(pasta), data, agoraTexto, robos === undefined ? lerCache() : robos);
-  return { ok: true, erros: [], html, versao: versaoDaPagina(html) };
+  const dados = carregarDados(pasta);
+  const lidos = robos === undefined ? lerCache() : robos;
+  const html = montarPagina(dados, data, agoraTexto, lidos);
+  // vivo.json: o que a função da Cloudflare precisa para montar as abas Agendados e Robôs ao vivo
+  const vivo = { dados: dadosParaVivo(dados), robos: lidos };
+  return { ok: true, erros: [], html, vivo, versao: versaoDaPagina(html) };
 }
 
 // "Impressão digital" do conteúdo, sem o rodapé (que muda a cada execução).
@@ -88,6 +93,19 @@ function versaoDaPagina(html, extras = []) {
   const h = crypto.createHash('sha256').update(html.replace(/<footer>[\s\S]*?<\/footer>/, ''));
   for (const x of extras) h.update(x);
   return h.digest('hex').slice(0, 16);
+}
+
+// O código que vai junto para a Cloudflare (a função e o que ela usa de src/).
+// Entra na "impressão digital": mudou o código = publica de novo, mesmo com a página igual.
+function codigoDoSite() {
+  const raiz = path.join(__dirname, '..');
+  const arquivos = fs.readdirSync(__dirname).filter(a => a.endsWith('.js')).map(a => path.join('src', a)).sort()
+    .concat(path.join('functions', 'api', 'vivo.js'));
+  const saida = [];
+  for (const a of arquivos) {
+    try { saida.push(a, fs.readFileSync(path.join(raiz, a))); } catch { /* arquivo não existe: ignora */ }
+  }
+  return saida;
 }
 
 // Rodando direto (npm run gerar)
@@ -107,8 +125,11 @@ if (require.main === module) {
   fs.mkdirSync(PASTA_SITE, { recursive: true });
   const destino = path.join(PASTA_SITE, 'index.html');
   fs.writeFileSync(destino, r.html);
+  const vivo = JSON.stringify(r.vivo);
+  fs.writeFileSync(path.join(PASTA_SITE, 'vivo.json'), vivo);
   const extras = copiarPasta(path.join(PASTA_PADRAO, 'logos'), path.join(PASTA_SITE, 'logos'))
-    .concat(copiarPasta(PASTA_PREVIAS, path.join(PASTA_SITE, 'previas')));
+    .concat(copiarPasta(PASTA_PREVIAS, path.join(PASTA_SITE, 'previas')))
+    .concat(['vivo.json', vivo], codigoDoSite());
   fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), versaoDaPagina(r.html, extras) + '\n');
   console.log('✅ Página gerada para ' + D.nomeDia(data) + ', ' + D.dataBR(data, true) + ': site/index.html (' + Math.round(r.html.length / 1024) + ' KB)');
 }

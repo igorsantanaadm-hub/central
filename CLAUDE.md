@@ -18,6 +18,7 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 1. **Custo zero.** Nada que exija cartão de crédito.
 2. **A página é pública (endereço difícil de adivinhar), então nunca mostra:** senha, token, chave, e-mail de login, código 2FA. Senhas ficam num gerenciador de senhas, nunca no repo.
 3. **Segredos só no GitHub Secrets.** Nunca escreva uma chave em arquivo, log ou commit. Nunca imprima variáveis de ambiente.
+   Única exceção (aprovada pelo Igor em 03/12/2026): o `painel.yml` guarda uma cópia do `GH_LEITURA` (só leitura) como segredo do projeto na Cloudflare, para a leitura ao vivo.
 4. **Testes rodam sem chaves nem internet** (`npm test`). Eles validam todos os arquivos de `dados/`. Arquivo errado = página não publicada + erro no Telegram.
 5. **A central só lê os repos dos robôs.** Nunca escreve neles nem dispara workflow deles.
 6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade, calendário de agendados (só leitura dos robôs, aprovado em 02/12/2026).
@@ -25,7 +26,8 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 ## Como funciona
 - **Dados em YAML** na pasta `dados/`. O Igor edita pelo site do GitHub (lápis), no celular ou no notebook.
 - **`src/gerar.js`** lê os YAML, consulta a API do GitHub (saúde dos robôs) e gera uma página estática em `site/`. Sem IA: a operação não gasta token.
-- **`painel.yml`**: a cada push em `dados/` e de hora em hora das 6h17 às 21h17 (pausa à noite) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
+- **`painel.yml`**: a cada push em `dados/` e 3 vezes por dia (6h17, 12h17, 18h17) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
+- **Leitura ao vivo** (`functions/api/vivo.js` → `src/vivo.js`, Cloudflare Pages Functions, grátis): ao abrir a página, o navegador pede `/api/vivo`, que lê os robôs na hora (pautas dos últimos 2 dias + execuções) e devolve as abas Agendados e Robôs; o resto vem do `vivo.json` do painel. Se falhar, ficam as abas do painel. `src/leitura.js` é o código de leitura comum (sem `fs`: roda no Actions e na Cloudflare).
 - **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
 - Bot do Telegram: **próprio da central** (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`; cada robô tem o seu bot). Prévia de vídeo usa os bots dos robôs (`TELEGRAM_TOKEN_SABIA`, `TELEGRAM_TOKEN_GIRO`), porque o file_id só vale no bot que mandou o vídeo.
 

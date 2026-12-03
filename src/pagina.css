@@ -265,3 +265,5 @@ table.execucoes th { text-align: left; font-weight: 500; color: var(--suave); fo
 table.execucoes td { padding: .3rem .3rem .3rem 0; border-top: 1px solid var(--linha); vertical-align: top; }
 table.execucoes td a { color: inherit; }
 table.execucoes tr.falhando td { color: var(--vermelho); font-weight: 600; }
+/* marca de leitura ao vivo (Cloudflare) nas abas Agendados e Robôs */
+.ao-vivo { font-size: .72rem; font-weight: 700; color: var(--verde); white-space: nowrap; }

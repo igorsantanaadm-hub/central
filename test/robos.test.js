@@ -196,3 +196,49 @@ test('aba Robôs: robô com falha em vermelho, erro de leitura em amarelo; e o a
   assert.deepStrictEqual(alertasRobos(dados, null, '2026-12-02'), ['⚠️ Não deu para ler a saúde dos robôs hoje']);
   assert.ok(gerar({ data: '2026-12-02', agoraTexto: 'x', robos: null }).html.includes('id="robos"'));
 });
+
+// ------------------------------------------------------------------ leitura ao vivo (Cloudflare)
+test('ao vivo: junta a leitura de agora com a do painel, sem perder prévia nem pauta velha', () => {
+  const { juntarPosts } = require('../src/vivo');
+  const agora = [{ id: 'S2', estado: 'agendado' }, { id: 'S3', estado: 'no_ar' }];
+  const painel = [
+    { id: 'S1', estado: 'esperando' },                        // pauta velha: a leitura de agora não conferiu → fica
+    { id: 'S2', estado: 'fila', previa: 'previas/s2.mp4' },   // virou agendado: fica a versão nova, com a prévia
+    { id: 'S3', estado: 'agendado', previa: 'previas/s3.mp4' }, // já saiu: sem prévia
+    { id: 'S4', estado: 'esperando' },                        // conferido agora e descartado → some
+  ];
+  const r = juntarPosts(agora, new Set(['S2', 'S3', 'S4']), painel);
+  assert.deepStrictEqual(r.map(p => p.id + ':' + p.estado + ':' + (p.previa || '')), ['S2:agendado:previas/s2.mp4', 'S3:no_ar:', 'S1:esperando:']);
+});
+
+test('ao vivo: lê os robôs pela API (GitHub de mentira), devolve as duas abas e não vaza file_id', async () => {
+  const { montarAoVivo, dadosParaVivo } = require('../src/vivo');
+  const dados = carregarDados();
+  dados.config.robos = [{ perfil: 'sabia-nao', repo: 'dono/sabia-nao' }, { perfil: 'jararaca', repo: 'dono/Jararaca' }];
+  const base = { dados: dadosParaVivo(dados), robos: { robos: { jararaca: { ok: true, posts: [{ id: 'J261120-1', titulo: 'Velha', quando: '2026-12-01T12:00:00Z', estado: 'no_ar', redes: [] }], saude: { ok: true, estado: 'ok', workflows: [] } } } } };
+  const respostas = {
+    '/repos/dono/sabia-nao/contents/dados/videos.jsonl': '{"video_id":"S261202-1","data":"2026-12-02T10:00:00Z","status":"agendado","rede":"youtube","publica_em":"2026-12-03T15:00:00Z","titulo":"Polvo ao vivo"}',
+    '/repos/dono/sabia-nao/contents/pautas': JSON.stringify([{ name: 'S261202-1.json' }, { name: 'S261101-1.json' }]),
+    '/repos/dono/sabia-nao/contents/pautas/S261202-1.json': JSON.stringify({ id: 'S261202-1', status: 'video_aprovado', video: { file_id: 'SEGREDO-FILE-ID' } }),
+    '/repos/dono/sabia-nao/actions/runs?per_page=100': JSON.stringify({ workflow_runs: [exec('Pautas', 'success', '2026-12-02T14:00:00Z')] }),
+  };
+  const fetchAntes = global.fetch;
+  const pedidos = [];
+  global.fetch = async (url) => {
+    const c = url.replace('https://api.github.com', ''); pedidos.push(c);
+    return c in respostas ? { ok: true, status: 200, text: async () => respostas[c] } : { ok: false, status: 500, text: async () => '' };
+  };
+  try {
+    const r = await montarAoVivo(base, 'token-falso', AGORA);
+    assert.ok(r.ok);
+    assert.ok(r.html.agendados.includes('Polvo ao vivo'), 'post lido agora aparece');
+    assert.ok(r.html.agendados.includes('Velha'), 'jararaca não respondeu: mostra a leitura do painel');
+    assert.ok(r.html.agendados.includes('mostrando a leitura do painel'));
+    assert.ok(r.html.robos.includes('robo-verde'), 'saúde do Jararaca vem do painel quando a de agora falha');
+    assert.ok(!JSON.stringify(r).includes('SEGREDO-FILE-ID'), 'file_id não vai para o navegador');
+    assert.ok(!pedidos.includes('/repos/dono/sabia-nao/contents/pautas/S261101-1.json'), 'pauta velha não é lida ao vivo');
+    assert.ok(r.erros.some(e => e.startsWith('jararaca')));
+  } finally {
+    global.fetch = fetchAntes;
+  }
+});
