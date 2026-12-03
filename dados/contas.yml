@@ -26,20 +26,20 @@ giro-60:
   pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
 
 varzeiro:
-  youtube:   { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
+  youtube:   { status: criada,      usuario: "@Varzeiro-s3x",             principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@var.zeiro",                principal: true,  pendencias: [] }
   tiktok:    { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
-  facebook:  { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
+  facebook:  { status: criada,      usuario: "61597217908272",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
   pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
 
 e-voce:
-  youtube:   { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
+  youtube:   { status: criada,      usuario: "@canalevocebr",             principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [] }
-  tiktok:    { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
-  facebook:  { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
+  tiktok:    { status: criada,      usuario: "",                          principal: true,  pendencias: [trocar usuario para @canalevoce, colocar bio] }
+  facebook:  { status: criada,      usuario: "61597119482468",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
