@@ -12,7 +12,7 @@
 const D = require('./datas');
 
 // Qual "tradutor" serve para cada perfil (os robôs nasceram de bases diferentes)
-const TIPO_ROBO = { 'sabia-nao': 'motor', 'giro-60': 'motor', jararaca: 'jararaca', fafito: 'fafito' };
+const TIPO_ROBO = { 'sabia-nao': 'motor', 'giro-60': 'motor', varzeiro: 'motor', 'e-voce': 'motor', jararaca: 'jararaca', fafito: 'fafito' };
 
 // Quantos dias para trás olhar (o calendário mostra esta semana e a próxima)
 const DIAS_ATRAS = 8;
@@ -37,8 +37,8 @@ function dataDoId(id) {
   return m ? '20' + m[1] + '-' + m[2] + '-' + m[3] : '';
 }
 
-// Título sem o " | Giro 60" do fim (o perfil já aparece no cartão)
-const limparTitulo = (t) => semEntidades(t).replace(/\s*\|\s*(Giro 60|Arquivo [^|]*#\d+)\s*$/i, '').trim();
+// Título sem o " | Giro 60" (ou "| VARzeiro", "| E Você?") do fim (o perfil já aparece no cartão)
+const limparTitulo = (t) => semEntidades(t).replace(/\s*\|\s*(Giro 60|VARzeiro|E Você\?|Arquivo [^|]*#\d+)\s*$/i, '').trim();
 
 // ------------------------------------------------------------------ Sabia Não? e Giro 60 ("motor")
 // textoVideos = conteúdo de dados/videos.jsonl (uma linha por acontecimento: vídeo produzido, aprovado,

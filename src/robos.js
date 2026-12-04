@@ -33,7 +33,7 @@ async function lerBinario(repo, caminho, token) {
 
 // Cada robô tem o seu bot, e o file_id de um vídeo só vale no bot que o mandou.
 // Por isso a prévia usa o token do bot do robô (segredo próprio, opcional: sem ele, fica sem prévia de vídeo).
-const TOKEN_DO_BOT = { 'sabia-nao': 'TELEGRAM_TOKEN_SABIA', 'giro-60': 'TELEGRAM_TOKEN_GIRO' };
+const TOKEN_DO_BOT = { 'sabia-nao': 'TELEGRAM_TOKEN_SABIA', 'giro-60': 'TELEGRAM_TOKEN_GIRO', varzeiro: 'TELEGRAM_TOKEN_VARZEIRO', 'e-voce': 'TELEGRAM_TOKEN_EVOCE' };
 
 // Baixa um vídeo do Telegram pelo file_id. O endereço tem o token: nunca vai para log nem para a página.
 async function baixarDoTelegram(fileId, perfil) {

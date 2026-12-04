@@ -12,7 +12,7 @@
 #   CF_PAGES_TOKEN, CF_ACCOUNT_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,
 #   GH_LEITURA (token do GitHub SÓ DE LEITURA dos robôs, para as abas Agendados e Robôs;
 #     o passo "Publicar" também guarda uma cópia na Cloudflare, para a leitura ao vivo),
-#   TELEGRAM_TOKEN_SABIA e TELEGRAM_TOKEN_GIRO (opcionais: bots dos robôs, só para a prévia dos vídeos)
+#   TELEGRAM_TOKEN_SABIA, _GIRO, _VARZEIRO e _EVOCE (opcionais: bots dos robôs, só para a prévia dos vídeos)
 
 name: Painel
 
@@ -79,6 +79,8 @@ jobs:
           # bots do Sabia e do Giro: só para baixar o vídeo pronto (prévia) dos agendados (getFile, só leitura)
           TELEGRAM_TOKEN_SABIA: ${{ secrets.TELEGRAM_TOKEN_SABIA }}
           TELEGRAM_TOKEN_GIRO: ${{ secrets.TELEGRAM_TOKEN_GIRO }}
+          TELEGRAM_TOKEN_VARZEIRO: ${{ secrets.TELEGRAM_TOKEN_VARZEIRO }}
+          TELEGRAM_TOKEN_EVOCE: ${{ secrets.TELEGRAM_TOKEN_EVOCE }}
         run: node src/robos.js
 
       - name: Gerar a página

@@ -1,17 +1,28 @@
-# FICHA DO PERFIL — E Você?
-# Campo vazio ("") = ainda não definido. Preencha na Etapa 6.
+# 🗣️ FICHA DO PERFIL — E Você?
+# Preenchida com o que o robô (igorsantanaadm-hub/e-voce) usava em 04/12/2026.
+# Campo vazio ("") = ainda não definido.
 
 id: e-voce
 nome: "E Você?"
-nicho: ""
-tom: ""
-voz: { motor: kokoro, id: pf_dora, pitch: -10 }   # pitch em %: -10 = 10% mais grave
-cores: { primaria: "", secundaria: "", fundo: "", texto: "" }
-fontes: { titulo: "", legenda: "" }
-bio_padrao: ""
-hashtags_fixas: []
-duracao_s: { min: 45, max: 60 }
-horarios: []
-regras_conteudo: []
-proibido: []
-repo_robo: ""
+nicho: "debate: 1 tema do noticiário por dia que divide opiniões, com o fato, quem defende, quem critica e a pergunta \"E você?\""
+tom: "firme, calmo e neutro: nunca toma lado, dá o mesmo tempo aos dois lados e devolve a pergunta ao público"
+voz: { motor: gemini, id: Kore, pitch: 0 }
+voz_reserva: { motor: kokoro, id: pf_dora, pitch: 0 }   # usada quando o Gemini falha (velocidade 1,08 no robô)
+cores: { primaria: "#FF6B4A", secundaria: "#FFD166", fundo: "#1E1035", texto: "#FFFFFF" }
+fontes: { titulo: Archivo, legenda: Archivo }
+bio_padrao: "Os temas que dividem o Brasil, com dados e fontes. Aqui o debate é seu: discorde à vontade."
+hashtags_fixas: ["#evoce"]   # + até 4 do assunto, escolhidas pelo robô
+duracao_s: { min: 40, max: 70 }
+horarios: ["19:00"]   # pautas começam 16h37
+regras_conteudo:
+  - "Tema confirmado por 2 veículos independentes ou 1 fonte oficial; os lados só com o que as matérias registram"
+  - "Cada lado com o melhor argumento e o dado, tempo parecido e sempre atribuído (\"segundo a Câmara\", \"dizem os críticos\")"
+  - "A pergunta é sobre a medida ou o tema, nunca sobre político ou partido, e não induz a resposta"
+  - "Abertura com o fato mais forte em até 9 palavras; a última parte termina com \"E você? …\""
+proibido:
+  - "Tomar lado, opinião, ironia, deboche, rótulo político ou adjetivo de valor"
+  - "Tema que ataca grupo por religião, raça, origem, gênero ou orientação sexual; crime individual; tragédia; briga pessoal entre políticos"
+  - "Imputar crime sem condenação (usar investigado, suspeito, acusado de)"
+  - "Rosto de político ou pessoa real gerado por IA; bandeira, cor ou símbolo de partido"
+  - "Publicar tema vencido (depois de 24 horas)"
+repo_robo: igorsantanaadm-hub/e-voce

@@ -22,3 +22,5 @@ robos:
   - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
   - { perfil: giro-60,   repo: igorsantanaadm-hub/giro60 }
   - { perfil: fafito,    repo: igorsantanaadm-hub/fafito-ofertas }
+  - { perfil: varzeiro,  repo: igorsantanaadm-hub/varzeiro }
+  - { perfil: e-voce,    repo: igorsantanaadm-hub/e-voce }
