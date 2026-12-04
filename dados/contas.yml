@@ -58,7 +58,7 @@ jararaca:
 # Fafito: ofertas com link de afiliado (robô igorsantanaadm-hub/fafito-ofertas)
 fafito:
   youtube:   { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
-  instagram: { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
+  instagram: { status: configurada, usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "61596869530558",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
