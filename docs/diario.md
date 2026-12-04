@@ -23,3 +23,8 @@
 - 02/12/2026: logo do VARzeiro (print do Instagram enviado pelo Igor): bolha das "Notas" apagada pintando de verde o alto do círculo, recorte redondo 96×96 em dados/logos/. Agora os 6 perfis têm logo.
 - 03/12/2026: leitura ao vivo (aprovada pelo Igor): functions/api/vivo.js (Cloudflare Pages Functions, grátis) lê os robôs na hora em que a página abre e troca as abas Agendados e Robôs (marca "● ao vivo"); lê só 2 dias de pautas e junta com o vivo.json do painel para caber no limite grátis. Código de leitura separado em src/leitura.js (roda no Actions e na Cloudflare). painel.yml: 3×/dia (6h17/12h17/18h17), copia o GH_LEITURA para segredo da Cloudflare (exceção à regra 3, anotada no CLAUDE.md) e confere /api/vivo depois de publicar. Testado no workerd local (chegou no GitHub; 401 com token falso). 48 testes.
 - 03/12/2026: o Igor criou contas do VARzeiro e do E Você? (contas.yml) e o Painel falhou nos testes: um teste dependia de quais contas faltavam criar nos dados reais. Corrigido: os testes de comportamento usam uma cópia fixa (test/fixos/dados); dados/ de verdade seguem conferidos pela validação. Push em test/ agora também dispara o Painel.
+
+## 04/12/2026 — contas-alvo do Jararaca e kit do Fafito
+- contas-alvo.yml: 8 contas do Instagram (arrobas conferidas na busca) e 2 do X para o Jararaca, todas com seguindo: false.
+- docs/kits/fafito: foto de perfil e banner do YouTube a partir do mascote, bio do Instagram e descrição do YouTube (pendências do Fafito).
+- Achado: o robô do Fafito não publica no Instagram (só TikTok, X e YouTube pelo Buffer, canal com "fafito" no nome).

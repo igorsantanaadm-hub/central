@@ -5,3 +5,16 @@
 # Modelo (tire o "#" do começo das 2 linhas e troque pelos dados reais):
 # jararaca:
 #   - { usuario: "@conta", rede: x, por_que: "motivo de seguir", seguindo: false }
+
+# Jararaca — Instagram (levantado em 04/12/2026; arrobas conferidas na busca, confira o perfil antes de seguir)
+jararaca:
+  - { usuario: "@sflbrasil", rede: instagram, por_que: "Students For Liberty Brasil: maior perfil pró-liberdade do nicho (~129 mil)", seguindo: false }
+  - { usuario: "@sejaliber", rede: instagram, por_que: "LIBER (Libertários): doutrina libertária, mesmo público", seguindo: false }
+  - { usuario: "@institutoliberdade", rede: instagram, por_que: "think tank liberal do Sul, desde 1986", seguindo: false }
+  - { usuario: "@institutobrasilpelaliberdade", rede: instagram, por_que: "instituto pró-liberdade, posta política e economia", seguindo: false }
+  - { usuario: "@libertabrasiliptm", rede: instagram, por_que: "movimento pró-liberdade (~18 mil), público engajado", seguindo: false }
+  - { usuario: "@marcelgorgatti", rede: instagram, por_que: "criador: liberdade econômica e Estado mínimo", seguindo: false }
+  - { usuario: "@ideias.de.liberdade", rede: instagram, por_que: "reels e memes sobre liberdade: bom para ver o que viraliza", seguindo: false }
+  - { usuario: "@simposioliberdadeeconomica", rede: instagram, por_que: "evento de liberdade econômica: quem participa é público-alvo", seguindo: false }
+  - { usuario: "@sejaliber", rede: x, por_que: "LIBER no X: bom para responder assunto do momento", seguindo: false }
+  - { usuario: "@LibertariosCWB", rede: x, por_que: "humor político e liberdade econômica, tom parecido", seguindo: false }
