@@ -38,7 +38,7 @@ varzeiro:
 e-voce:
   youtube:   { status: criada,      usuario: "@canalevocebr",             principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [] }
-  tiktok:    { status: criada,      usuario: "",                          principal: true,  pendencias: [trocar usuario para @canalevoce, colocar bio] }
+  tiktok:    { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "61597119482468",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
@@ -57,8 +57,8 @@ jararaca:
 
 # Fafito: ofertas com link de afiliado (robô igorsantanaadm-hub/fafito-ofertas)
 fafito:
-  youtube:   { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
-  instagram: { status: falta_criar, usuario: "",                          principal: true,  pendencias: [] }
+  youtube:   { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
+  instagram: { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "61596869530558",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
