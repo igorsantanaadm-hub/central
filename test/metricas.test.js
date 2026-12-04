@@ -94,3 +94,55 @@ test('aba Métricas: sem leitura mostra aviso; com dados mostra comparação, se
   assert.ok(html.includes('respondeu 403'), 'erro de leitura aparece');
   assert.ok(!html.includes('Post G0'), 'post de 9 dias atrás não entra nos melhores da semana');
 });
+
+test('seguidores.jsonl: um ponto por rede e por dia, data de Brasília, linha ruim pula', () => {
+  const texto = [
+    linha({ data: '2026-12-04T01:17:00Z', dia: '2026-12-03', rede: 'instagram', n: 100 }),
+    linha({ data: '2026-12-04T01:30:00Z', dia: '2026-12-03', rede: 'instagram', n: 101 }),   // 2ª leitura do mesmo dia: vale a última
+    linha({ data: '2026-12-05T01:17:00Z', rede: 'youtube', n: 7 }),                         // sem "dia": 22h17 de Brasília do dia 04
+    linha({ data: '2026-12-05T01:17:00Z', dia: '2026-12-04', rede: 'facebook', n: 'muitos' }),
+    linha({ dia: '2026-12-04', rede: 'tiktok', n: -1 }),
+    'quebrada {',
+  ].join('\n');
+  assert.deepStrictEqual(M.interpretarSeguidores(texto), [
+    { dia: '2026-12-03', rede: 'instagram', n: 101 },
+    { dia: '2026-12-04', rede: 'youtube', n: 7 },
+  ]);
+  assert.deepStrictEqual(M.interpretarSeguidores(null), [], 'arquivo que ainda não existe');
+  // histórico antigo do Jararaca (metricas/AAAA-MM-DD.json) + arquivo novo: o mesmo dia não repete
+  assert.deepStrictEqual(M.juntarSeguidores([{ dia: '2026-12-04', rede: 'instagram', n: 850 }, { dia: '2026-11-25', rede: 'instagram', n: 800 }],
+    [{ dia: '2026-12-04', rede: 'instagram', n: 852 }, { dia: '2026-12-04', rede: 'facebook', n: 60 }]),
+  [{ dia: '2026-11-25', rede: 'instagram', n: 800 }, { dia: '2026-12-04', rede: 'facebook', n: 60 }, { dia: '2026-12-04', rede: 'instagram', n: 852 }]);
+});
+
+test('leitura de um perfil: junta seguidores.jsonl e, no Jararaca, o Facebook/TikTok/YouTube do metricas.jsonl (só leitura, sem internet)', async () => {
+  const L = require('../src/leitura');
+  const original = L.lerArquivo;
+  const arquivos = {
+    'igorsantanaadm-hub/giro60/dados/metricas.jsonl': linha({ data: '2026-12-04T01:00:00Z', id: 'G1', rede: 'youtube', horas_no_ar: 10, numeros: { visualizacoes: 142 } }),
+    'igorsantanaadm-hub/giro60/dados/seguidores.jsonl': linha({ data: '2026-12-05T01:17:00Z', dia: '2026-12-04', rede: 'instagram', n: 321 }),
+    'igorsantanaadm-hub/Jararaca/metricas/ultimo.json': JSON.stringify({ coletado: '2026-12-01T09:14:00Z', conta: { seguidores: 852 },
+      posts: [{ id: 'J1', titulo: 'T', publicado: '2026-11-30T15:00:00+0000', curtidas: 3 }] }),
+    'igorsantanaadm-hub/Jararaca/metricas': JSON.stringify([{ name: '2026-12-01.json' }]),
+    'igorsantanaadm-hub/Jararaca/metricas/2026-12-01.json': JSON.stringify({ conta: { seguidores: 850 } }),
+    'igorsantanaadm-hub/Jararaca/dados/metricas.jsonl': linha({ data: '2026-12-05T01:21:00Z', id: 'J1', rede: 'facebook', horas_no_ar: 100, numeros: { curtidas: 9 } }),
+    'igorsantanaadm-hub/Jararaca/dados/seguidores.jsonl': [
+      linha({ data: '2026-12-05T01:21:00Z', dia: '2026-12-04', rede: 'instagram', n: 860 }),
+      linha({ data: '2026-12-05T01:21:00Z', dia: '2026-12-04', rede: 'facebook', n: 60 })].join('\n'),
+  };
+  const pedidos = [];
+  L.lerArquivo = async (repo, caminho) => { pedidos.push(caminho); const k = repo + '/' + caminho; return k in arquivos ? arquivos[k] : null; };
+  try {
+    const giro = await M.lerMetricasPerfil('giro-60', 'token-falso');
+    assert.ok(giro.ok, giro.erro);
+    assert.deepStrictEqual(giro.seguidores, [{ dia: '2026-12-04', rede: 'instagram', n: 321 }]);
+    const jar = await M.lerMetricasPerfil('jararaca', 'token-falso');
+    assert.ok(jar.ok, jar.erro);
+    assert.deepStrictEqual(jar.redes, ['facebook', 'instagram']);
+    assert.strictEqual(jar.ultima_coleta, '2026-12-05T01:21:00Z', 'a coleta mais nova entre as duas');
+    assert.deepStrictEqual(jar.seguidores.map(p => p.dia + ' ' + p.rede + ' ' + p.n), ['2026-12-01 instagram 850', '2026-12-04 facebook 60', '2026-12-04 instagram 860']);
+    const va = await M.lerMetricasPerfil('varzeiro', 'token-falso');
+    assert.ok(va.ok && va.seguidores.length === 0 && va.posts.length === 0, 'robô que ainda não gravou nada não dá erro');
+    assert.ok(pedidos.every(c => !/^\.|\/\./.test(c)), 'só lê caminhos normais');
+  } finally { L.lerArquivo = original; }
+});

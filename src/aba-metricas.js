@@ -1,6 +1,6 @@
 // 📊 Aba "Métricas" (aprovada pelo Igor em 04/12/2026). Mostra os números que cada robô já coleta:
 //   1. Coleta por robô     → o que cada robô coleta, de quais redes, e quando foi a última vez
-//   2. Seguidores          → por perfil e rede, com a mudança na semana (hoje só o Jararaca grava seguidores)
+//   2. Seguidores          → por perfil e rede, com a mudança na semana (cada robô grava dados/seguidores.jsonl)
 //   3. Comparação          → últimos 7 dias, perfil ao lado de perfil (visualizações, curtidas, comentários…)
 //   4. Por semana          → visualizações das últimas 8 semanas, em barrinhas
 //   5. Melhores da semana  → os 3 posts com mais visualizações de cada perfil nos últimos 7 dias

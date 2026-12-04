@@ -9,3 +9,5 @@ Regra: custo zero, nada que exija cartão de crédito.
 | Cloudflare Pages (publica a página) | grátis (conta que já existe, sem cartão) | 500 publicações/mês; a central usa ~4/dia + 1 por edição em dados/ | 02/12/2026 |
 | Cloudflare Pages Functions (leitura ao vivo, `/api/vivo`) | grátis (plano Workers Free) | 100.000 acessos/dia; pouco tempo de CPU por acesso (a função lê só 2 dias) | 03/12/2026 |
 | Wrangler 3.90.0 (ferramenta oficial da Cloudflare, roda só no Actions via npx) | código aberto | sem limite | 02/12/2026 |
+| YouTube Data API v3 (inscritos de cada canal, lida pelos robôs, não pela central) | grátis (projeto no Google Cloud, sem cartão; chave YOUTUBE_API_KEY nos Secrets de cada robô) | 10.000 unidades/dia por projeto; os 5 robôs usam ~5/dia | 04/12/2026 |
+| GitHub Actions — workflow "Jararaca Métricas" (novo, no robô Jararaca) | grátis (mesma conta) | ~1 min/dia = ~30 min/mês, somando nos 2.000 min/mês da conta | 04/12/2026 |

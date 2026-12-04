@@ -2,7 +2,9 @@
 // A central não fala com Instagram, TikTok, YouTube nem Buffer: quem coleta são os robôs.
 //
 //   Jararaca             → metricas/ultimo.json (Instagram: posts + seguidores) e metricas/AAAA-MM-DD.json (histórico)
+//                          + dados/metricas.jsonl (Facebook, TikTok e YouTube, desde 04/12/2026)
 //   Sabia, Giro, VARzeiro, E Você? → dados/metricas.jsonl (uma linha por leitura de um post numa rede)
+//   Todos os robôs       → dados/seguidores.jsonl (uma linha por rede e por dia: { data, dia, rede, n }, desde 04/12/2026)
 //   Fafito               → ainda não coleta
 //
 // Tudo vira o mesmo formato (normalizado), usado pela aba Métricas:
@@ -95,6 +97,34 @@ function interpretarJararaca(json) {
   return { posts, ultima_coleta: j.coletado || null, seguidores: num(j.conta && j.conta.seguidores) };
 }
 
+// dados/seguidores.jsonl de qualquer robô → [{ dia, rede, n }], um ponto por rede e por dia (o mais novo do dia vale).
+// "dia" é a data de Brasília que o robô grava; linha sem "dia" usa a data de Brasília do "data".
+function interpretarSeguidores(texto) {
+  const pontos = [];
+  for (const l of String(texto || '').split('\n').map(x => x.trim()).filter(Boolean)) {
+    let x;
+    try { x = JSON.parse(l); } catch { continue; } // linha quebrada: pula
+    const n = num(x && x.n);
+    const dia = /^\d{4}-\d{2}-\d{2}$/.test(String(x && x.dia)) ? x.dia : diaBR(x && x.data);
+    if (n === null || n < 0 || !dia || !x.rede) continue;
+    pontos.push({ dia, rede: String(x.rede), n });
+  }
+  return juntarSeguidores([], pontos);
+}
+
+// Junta duas listas de pontos de seguidores: o mesmo dia e rede fica uma vez só (vale o da 2ª lista)
+function juntarSeguidores(a, b) {
+  const m = new Map();
+  for (const p of [...(a || []), ...(b || [])]) m.set(p.dia + '|' + p.rede, p);
+  return [...m.values()].sort((x, y) => x.dia.localeCompare(y.dia) || x.rede.localeCompare(y.rede));
+}
+
+// ISO → data de Brasília (AAAA-MM-DD). Data que não dá para ler = null.
+function diaBR(iso) {
+  const t = Date.parse(iso || '');
+  return Number.isFinite(t) ? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(t)) : null;
+}
+
 // "2026-11-15T15:51:41+0000" (formato da Meta) → ISO. Data que não dá para ler = null.
 function isoOuNull(texto) {
   if (!texto) return null;
@@ -123,7 +153,14 @@ async function lerMetricasPerfil(perfil, token) {
       base.posts = r.posts;
       base.ultima_coleta = r.ultima_coleta;
       base.seguidores = await historicoJararaca(f.repo, token, r);
+      // Facebook, TikTok e YouTube do Jararaca (coletor diário, desde 04/12/2026)
+      const outras = interpretarJsonl(await L.lerArquivo(f.repo, 'dados/metricas.jsonl', token));
+      base.posts = base.posts.concat(outras.posts);
+      if (outras.ultima_coleta && (!base.ultima_coleta || outras.ultima_coleta > base.ultima_coleta)) base.ultima_coleta = outras.ultima_coleta;
     }
+    // seguidores de cada rede, 1 por dia (todos os robôs). Arquivo que ainda não existe = nada a juntar.
+    const seg = interpretarSeguidores(await L.lerArquivo(f.repo, 'dados/seguidores.jsonl', token));
+    base.seguidores = juntarSeguidores(base.seguidores, seg);
     base.redes = [...new Set(base.posts.map(p => p.rede))].sort();
     return base;
   } catch (e) {
@@ -156,4 +193,4 @@ async function lerMetricas(token) {
   return resultado;
 }
 
-module.exports = { FONTES, NUMEROS, numerosDaLinha, interpretarJsonl, interpretarJararaca, lerMetricasPerfil, lerMetricas };
+module.exports = { FONTES, NUMEROS, numerosDaLinha, interpretarJsonl, interpretarJararaca, interpretarSeguidores, juntarSeguidores, lerMetricasPerfil, lerMetricas };
