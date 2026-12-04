@@ -13,3 +13,13 @@
 #   vence: 2027-01-30
 #   avisar_dias_antes: 7
 #   como_renovar: "docs/meta.md do robô Sabia Não?"
+
+- item: "Chave do Buffer — VARzeiro"
+  vence: 2027-12-04
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do VARzeiro → Settings → API → nova chave; trocar BUFFER_API_KEY no repo varzeiro"
+
+- item: "Chave do Buffer — E Você?"
+  vence: 2027-12-03
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do E Você? → Settings → API → nova chave; trocar BUFFER_API_KEY no repo e-voce"

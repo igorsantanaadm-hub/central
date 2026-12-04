@@ -31,3 +31,4 @@
 - Igor criou a conta (Gmail novo do VARzeiro); configurei nome, bio e foto do kit. O @ ficou **@canal.varzeiro** (não @var.zeiro), no padrão do @canalevoce.
 - Conta comercial só existe no app; rótulo de IA no TikTok é por vídeo. Ficaram como pendências no contas.yml: 2FA, conta comercial, Buffer.
 - Depois: tirei "ligar 2FA" das pendências (pedido do Igor). O TikTok do VARzeiro entrou por engano no Buffer do E Você?; desconectei e conectei num Buffer próprio do VARzeiro, junto com o YouTube (2/3: "canal.varzeiro" e "Varzeiro"). O robô varzeiro precisa da chave desse Buffer novo (BUFFER_API_KEY) e do "Teste do Buffer" antes do buffer_auto.
+- Teste do Buffer no varzeiro com a chave nova: achou "Varzeiro" (YouTube) e "canal.varzeiro" (TikTok); TikTok entrou no buffer_auto do varzeiro. Vencimentos das chaves do Buffer do VARzeiro (04/12/2027) e do E Você? (03/12/2027) agora em dados/vencimentos.yml.
