@@ -37,11 +37,11 @@ test('quarta: perfil do dia é o VARzeiro e a tarefa do X aparece quando ele tem
   assert.ok(temTitulo(b, 'X: 2 a 3 posts'), 'esperava a tarefa do X. Veio: ' + titulos(b).join(' | '));
 });
 
-test('tarefa do X some quando o perfil do dia não tem X ativo (falta criar ou só reservar)', () => {
+test('tarefa do X some quando o perfil do dia não tem X ativo (falta criar)', () => {
   const dados = dadosReais();
   dados.contas.varzeiro.x.status = 'falta_criar';
   assert.ok(!temTitulo(bloco(montarHoje(dados, '2026-12-02'), 'perfil'), 'X: 2 a 3 posts'));
-  // segunda = Sabia Não?, que tem X só para reservar
+  // segunda = Sabia Não?, que ainda não tem X
   assert.ok(!temTitulo(bloco(montarHoje(dados, '2026-12-07'), 'perfil'), 'X: 2 a 3 posts'));
 });
 
@@ -180,4 +180,24 @@ test('página pública: nenhum e-mail nem token no HTML gerado', () => {
   const { html } = gerar({ data: '2026-12-02', agoraTexto: 'agora' });
   assert.ok(!/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/.test(html), 'achei algo com cara de e-mail');
   assert.ok(!/ghp_|github_pat_|gho_|EAA[A-Za-z0-9]{20,}/.test(html), 'achei algo com cara de token');
+});
+
+test('contas: só "criada" e "falta criar"; criada com pendência fica amarela', () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'central-contas-'));
+  fs.cpSync(FIXOS, pasta, { recursive: true });
+  const arq = path.join(pasta, 'contas.yml');
+  // Giro 60 · Instagram (@giro.60) ganha uma pendência: deve ficar amarelo
+  const antes = fs.readFileSync(arq, 'utf8');
+  const depois = antes.replace(/(instagram: \{ status: criada, +usuario: "@giro\.60", +principal: true, +pendencias: )\[\]/, '$1[mudar para conta profissional]');
+  assert.notStrictEqual(depois, antes, 'não achei a linha do Instagram do Giro 60 nos dados de teste');
+  fs.writeFileSync(arq, depois);
+  const { ok, html, erros } = gerar({ pasta, data: '2026-12-02', agoraTexto: 'agora', robos: null, metricas: null });
+  assert.ok(ok, erros.join(' | '));
+  assert.ok(html.includes('class="st-pendente" title="@giro.60'), 'casa amarela na grade');
+  assert.ok(html.includes('class="st-falta_criar"') && html.includes('class="st-criada"'));
+  assert.ok(!/st-(configurada|verificada|monetizada|so_reservar|pausada)/.test(html), 'status antigos sumiram');
+  // um status antigo no YAML agora é erro (o fiscal avisa onde está)
+  fs.writeFileSync(arq, antes.replace('status: criada,', 'status: configurada,'));
+  assert.strictEqual(gerar({ pasta, data: '2026-12-02', agoraTexto: 'agora', robos: null, metricas: null }).ok, false);
 });

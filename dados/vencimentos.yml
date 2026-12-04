@@ -23,3 +23,26 @@
   vence: 2027-12-03
   avisar_dias_antes: 14
   como_renovar: "Buffer do E Você? → Settings → API → nova chave; trocar BUFFER_API_KEY no repo e-voce"
+
+# Chaves do Buffer dos outros robôs. Data ESTIMADA (04/12/2026): 1 ano depois da última vez que o
+# segredo BUFFER_API_KEY foi gravado no GitHub (Settings → Secrets do repo de cada robô).
+# Quando renovar, confira no Buffer a data real e corrija aqui.
+- item: "Chave do Buffer — Sabia Não? (estimado)"
+  vence: 2027-11-22
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do Sabia Não? → Settings → API → nova chave; trocar BUFFER_API_KEY no repo sabia-nao"
+
+- item: "Chave do Buffer — Jararaca (estimado)"
+  vence: 2027-11-22
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do Jararaca → Settings → API → nova chave; trocar BUFFER_API_KEY no repo Jararaca"
+
+- item: "Chave do Buffer — Giro 60 (estimado)"
+  vence: 2027-11-25
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do Giro 60 → Settings → API → nova chave; trocar BUFFER_API_KEY no repo giro60"
+
+- item: "Chave do Buffer — Fafito (estimado)"
+  vence: 2027-11-30
+  avisar_dias_antes: 14
+  como_renovar: "Buffer do Fafito → Settings → API → nova chave; trocar BUFFER_API_KEY no repo fafito-ofertas"

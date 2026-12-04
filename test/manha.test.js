@@ -38,7 +38,7 @@ test('manhã: alerta de vencimento (vencido e perto) e de data do calendário em
 test('manhã: sem alertas não mostra o título "Alertas"', () => {
   const dados = dadosReais();
   dados.vencimentos = []; dados.calendario = [];
-  for (const contas of Object.values(dados.contas)) for (const c of Object.values(contas)) if (c && c.status === 'falta_criar') c.status = 'so_reservar';
+  for (const contas of Object.values(dados.contas)) for (const c of Object.values(contas)) if (c && c.status === 'falta_criar') c.status = 'criada';
   assert.ok(!montarMensagem(dados, '2026-12-02').includes('Alertas'));
   assert.strictEqual(textoTempo(45), '45 min');
   assert.strictEqual(textoTempo(125), '2h05');

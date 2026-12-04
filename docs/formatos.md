@@ -38,7 +38,7 @@ Catálogo de tarefas recorrentes. A aba **Hoje** monta a lista do dia assim:
 No topo: soma dos minutos estimados × `orcamento_min_dia` (amarelo se passar).
 
 Detalhes da regra (código em `src/hoje.js`, valores em `src/regras.js`):
-- **Rede ativa** (para `so_com_rede`) = status `criada`, `configurada`, `verificada` ou `monetizada`. Conta `falta_criar`, `so_reservar` ou `pausada` não conta: a tarefa do X só aparece para quem já tem o X.
+- **Rede ativa** (para `so_com_rede`) = status `criada`. Conta `falta_criar` não conta: a tarefa do X só aparece para quem já tem o X.
 - Tarefas automáticas não têm `minutos` no YAML; a estimativa fixa é: criar conta 10 min, pendência 5, vencimento 5, data do calendário 5.
 - Contas a criar: principais primeiro, depois as do perfil do dia, depois a ordem de sempre (perfis e redes).
 - Vencimento entra na lista quando faltam `avisar_dias_antes` dias ou menos (e continua, em vermelho, depois de vencido).
@@ -80,21 +80,22 @@ Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `
 
 ## `contas.yml` — mapa de contas
 Uma entrada por perfil × rede. Redes: `youtube`, `instagram`, `tiktok`, `facebook`, `kwai`, `x`, `threads`, `pinterest`.
-Status: `falta_criar` · `criada` · `configurada` · `verificada` · `monetizada` · `so_reservar` · `pausada`.
-`configurada` = implantação completa (foto, bio padrão, link na bio, conta profissional/criador, 2FA, rótulo de IA).
+Status (só dois desde 04/12/2026, pedido do Igor): `falta_criar` · `criada`.
+Na página: vermelho = falta criar, azul = criada, **amarelo = criada com algo em `pendencias`** (ex.: mudar para conta profissional).
+Os antigos `configurada`, `verificada`, `monetizada`, `so_reservar` e `pausada` saíram: as contas "só reservar" viraram `falta_criar` (não são principais, então entram por último na fila da aba Hoje).
 
 ```yaml
 sabia-nao:
   youtube:   { status: criada, usuario: "", principal: true, pendencias: [verificar canal] }
   instagram: { status: criada, usuario: "@canal.sabia.nao", principal: true, pendencias: [] }
   kwai:      { status: falta_criar, usuario: "", principal: false, pendencias: [] }
-  x:         { status: so_reservar, usuario: "", principal: false, pendencias: [] }
+  x:         { status: falta_criar, usuario: "", principal: false, pendencias: [] }
 ```
 
 Regra de redes (02/12/2026):
 - **Todos:** YouTube, Instagram, TikTok, Facebook, Kwai. Nenhum tem Kwai ainda → `falta_criar`.
-- **X ativo:** Giro 60, VARzeiro, E Você?, Jararaca e Fafito. No Sabia Não?, `so_reservar`.
-- **Threads e Pinterest:** `so_reservar` em todos.
+- **X ativo:** Giro 60, VARzeiro, E Você?, Jararaca e Fafito. No Sabia Não?, `falta_criar` (era `so_reservar` até 04/12/2026).
+- **Threads e Pinterest:** `falta_criar` em todos (eram `so_reservar` até 04/12/2026).
 
 Situação conhecida em 02/12/2026: Instagram criado nos 5 (@canal.sabia.nao, @giro.60, @var.zeiro, @canalevoce, @jararacacorp); YouTube criado no Sabia Não? e no Giro 60; TikTok (@canal.sabia.nao) e Facebook do Sabia Não? criados (o robô já publica neles). O resto: `falta_criar` até o Igor confirmar.
 

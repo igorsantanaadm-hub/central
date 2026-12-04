@@ -9,7 +9,9 @@ const PERFIS = ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca', 'fafit
 const REDES = ['youtube', 'instagram', 'tiktok', 'facebook', 'kwai', 'x', 'threads', 'pinterest'];
 
 // Situação de cada conta (contas.yml)
-const STATUS_CONTA = ['falta_criar', 'criada', 'configurada', 'verificada', 'monetizada', 'so_reservar', 'pausada'];
+// Só dois, desde 04/12/2026 (pedido do Igor). Conta criada com algo a fazer fica amarela na página:
+// é só escrever o que falta em "pendencias" (ex.: [mudar para conta profissional]).
+const STATUS_CONTA = ['falta_criar', 'criada'];
 
 // Dias da semana, na ordem do rodízio
 const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
@@ -47,20 +49,14 @@ const REDE_NOME = {
 };
 
 // Nome de cada status por extenso (legenda e fichas)
-const STATUS_NOME = {
-  falta_criar: 'falta criar', criada: 'criada', configurada: 'configurada', verificada: 'verificada',
-  monetizada: 'monetizada', so_reservar: 'só reservar', pausada: 'pausada',
-};
+const STATUS_NOME = { falta_criar: 'falta criar', criada: 'criada' };
 
 // Versão bem curta, para a grade perfil × rede (5 colunas num celular)
-const STATUS_CURTO = {
-  falta_criar: 'falta', criada: 'criada', configurada: 'config.', verificada: 'verif.',
-  monetizada: 'R$', so_reservar: 'reserva', pausada: 'pausa',
-};
+const STATUS_CURTO = { falta_criar: 'falta', criada: 'criada' };
 
 // Conta "ativa" = já existe e está em uso. Só nessas a tarefa com so_com_rede aparece
 // (não adianta pedir post no X de um perfil que ainda não tem a conta).
-const STATUS_ATIVOS = ['criada', 'configurada', 'verificada', 'monetizada'];
+const STATUS_ATIVOS = ['criada'];
 
 // Minutos estimados das tarefas automáticas (as que vêm de outros arquivos, sem "minutos")
 const MINUTOS_AUTOMATICAS = {

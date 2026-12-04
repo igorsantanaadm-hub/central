@@ -99,13 +99,13 @@ function abaContas(dados) {
       const c = contas[p] && contas[p][r];
       if (!c) return '<td></td>';
       const dica = [c.usuario, c.principal ? 'rede principal' : '', (c.pendencias || []).join('; ')].filter(Boolean).join(' · ');
-      const marca = (c.pendencias || []).length ? ' •' : '';
-      return '<td class="st-' + esc(c.status) + '" title="' + esc(dica) + '">' + esc(R.STATUS_CURTO[c.status] || c.status) + marca + '</td>';
+      return '<td class="' + classeConta(c) + '" title="' + esc(dica) + '">' + esc(R.STATUS_CURTO[c.status] || c.status) + ((c.pendencias || []).length ? ' •' : '') + '</td>';
     }).join('') + '</tr>'
   ).join('');
 
   const legenda = R.STATUS_CONTA.map(s => '<span class="st-' + s + '">' + esc(R.STATUS_CURTO[s]) +
-    (R.STATUS_CURTO[s] !== R.STATUS_NOME[s] ? ' = ' + esc(R.STATUS_NOME[s]) : '') + '</span>').join('');
+    (R.STATUS_CURTO[s] !== R.STATUS_NOME[s] ? ' = ' + esc(R.STATUS_NOME[s]) : '') + '</span>').join('') +
+    '<span class="st-pendente">criada • = falta ajustar algo</span>';
 
   // pendências escritas, por extenso
   const pendLista = [];
@@ -121,9 +121,15 @@ function abaContas(dados) {
       : '<p class="miudo">Nenhuma conta para criar. 🎉</p>') + '</div>' +
     '<div class="cartao"><div class="grade-wrap"><table class="grade">' + cab + linhas + '</table></div>' +
     '<div class="legenda">' + legenda + '</div>' +
-    '<p class="miudo" style="margin:.5rem 0 0">• = conta com pendência. No notebook, pare o mouse numa casa para ver o @ e as pendências.</p></div>' +
+    '<p class="miudo" style="margin:.5rem 0 0">• e amarelo = conta criada com pendência (ex.: mudar para conta profissional). No notebook, pare o mouse numa casa para ver o @ e as pendências.</p></div>' +
     (pendLista.length ? '<div class="cartao"><h2>Pendências das contas</h2><ul class="lista">' + pendLista.join('') + '</ul></div>' : '') +
     '</section>';
+}
+
+// Classe de cor de uma conta: vermelho = falta criar, azul = criada, amarelo = criada mas com pendência
+function classeConta(c) {
+  if (c.status === 'criada' && (c.pendencias || []).length) return 'st-pendente';
+  return 'st-' + c.status;
 }
 
 // ================================================================== aba Perfis
@@ -137,11 +143,11 @@ function fichaPerfil(dados, id, perfilDoDia) {
     '<span><span class="bolinha" style="background:' + esc(cores[n]) + '"></span>' + esc(n) + '</span>').join('');
   const listaTextos = (l) => l && l.length ? '<ul style="margin:0;padding-left:1.1rem">' + l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<span class="vazio">nenhuma</span>';
 
-  // contas deste perfil (só as que existem ou faltam criar; "só reservar" fica de fora para não poluir)
-  const contas = (dados.contas[id] ? R.REDES.filter(r => dados.contas[id][r] && dados.contas[id][r].status !== 'so_reservar') : [])
+  // contas deste perfil (as que existem e as que faltam criar)
+  const contas = (dados.contas[id] ? R.REDES.filter(r => dados.contas[id][r]) : [])
     .map(r => {
       const c = dados.contas[id][r];
-      return '<span class="selo-conta st-' + esc(c.status) + '" title="' + esc(R.STATUS_NOME[c.status]) + '">' + esc(R.REDE_NOME[r]) + (c.usuario ? ' ' + esc(c.usuario) : '') + '</span>';
+      return '<span class="selo-conta ' + classeConta(c) + '" title="' + esc([R.STATUS_NOME[c.status]].concat(c.pendencias || []).join(' · ')) + '">' + esc(R.REDE_NOME[r]) + (c.usuario ? ' ' + esc(c.usuario) : '') + '</span>';
     }).join(' ');
 
   // aprendizados de OUTROS perfis que citam este em aplicar_em

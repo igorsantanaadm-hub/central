@@ -1,6 +1,7 @@
 # 🗺️ MAPA DE CONTAS — 6 perfis × 8 redes
-# status: falta_criar · criada · configurada · verificada · monetizada · so_reservar · pausada
-#   configurada = foto, bio padrão, link na bio, conta profissional/criador, 2FA e rótulo de IA.
+# status: falta_criar · criada   (só esses dois, desde 04/12/2026)
+#   Conta criada com algo a ajustar → escreva em "pendencias" e ela fica AMARELA na página
+#   (ex.: pendencias: [mudar para conta profissional]). Ajustou? Apague o item.
 # principal: true = rede principal (as contas que faltam criar dessas aparecem primeiro na aba Hoje)
 # pendencias: lista de coisas a fazer nessa conta, ex.: [verificar canal, ligar 2FA]
 # ⚠️ Nunca escreva senha, e-mail de login ou código aqui: a página é pública.
@@ -11,9 +12,9 @@ sabia-nao:
   tiktok:    { status: criada,      usuario: "@canal.sabia.nao",          principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "61596658888306",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
-  x:         { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
 
 giro-60:
   youtube:   { status: criada,      usuario: "",                          principal: true,  pendencias: [] }
@@ -22,8 +23,8 @@ giro-60:
   facebook:  { status: criada,      usuario: "61596061631585",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
 
 varzeiro:
   youtube:   { status: criada,      usuario: "@Varzeiro-s3x",             principal: true,  pendencias: [] }
@@ -32,8 +33,8 @@ varzeiro:
   facebook:  { status: criada,      usuario: "61597217908272",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
 
 e-voce:
   youtube:   { status: criada,      usuario: "@canalevocebr",             principal: true,  pendencias: [] }
@@ -42,8 +43,8 @@ e-voce:
   facebook:  { status: criada,      usuario: "61597119482468",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
 
 jararaca:
   youtube:   { status: criada,      usuario: "@jararacacorporation8690",  principal: true,  pendencias: [] }
@@ -52,16 +53,16 @@ jararaca:
   facebook:  { status: criada,      usuario: "jararacacorp",              principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: criada,      usuario: "@jararacacorp",             principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
 
 # Fafito: ofertas com link de afiliado (robô igorsantanaadm-hub/fafito-ofertas)
 fafito:
   youtube:   { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
-  instagram: { status: configurada, usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
+  instagram: { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   tiktok:    { status: criada,      usuario: "@fafitoofertas",            principal: true,  pendencias: [] }
   facebook:  { status: criada,      usuario: "61596869530558",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: criada,      usuario: "@fafitoofertas",            principal: false, pendencias: [] }
-  threads:   { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
-  pinterest: { status: so_reservar, usuario: "",                          principal: false, pendencias: [] }
+  threads:   { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
+  pinterest: { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }

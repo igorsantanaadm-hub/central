@@ -3,9 +3,9 @@
 //
 //   Jararaca             → metricas/ultimo.json (Instagram: posts + seguidores) e metricas/AAAA-MM-DD.json (histórico)
 //                          + dados/metricas.jsonl (Facebook, TikTok e YouTube, desde 04/12/2026)
-//   Sabia, Giro, VARzeiro, E Você? → dados/metricas.jsonl (uma linha por leitura de um post numa rede)
+//   Sabia, Giro, VARzeiro, E Você?, Fafito → dados/metricas.jsonl (uma linha por leitura de um post numa rede)
 //   Todos os robôs       → dados/seguidores.jsonl (uma linha por rede e por dia: { data, dia, rede, n }, desde 04/12/2026)
-//   Fafito               → ainda não coleta
+//   Fafito               → dados/metricas.jsonl (TikTok e X pelo Buffer) e dados/seguidores.jsonl (Telegram)
 //
 // Tudo vira o mesmo formato (normalizado), usado pela aba Métricas:
 //   { perfil: { ok, erro, coleta, redes, ultima_coleta, posts: [post], seguidores: [{ dia, rede, n }] } }
@@ -21,7 +21,7 @@ const FONTES = {
   'giro-60': { repo: 'igorsantanaadm-hub/giro60', formato: 'jsonl' },
   varzeiro: { repo: 'igorsantanaadm-hub/varzeiro', formato: 'jsonl' },
   'e-voce': { repo: 'igorsantanaadm-hub/e-voce', formato: 'jsonl' },
-  fafito: { repo: 'igorsantanaadm-hub/fafito-ofertas', formato: 'nenhum' },
+  fafito: { repo: 'igorsantanaadm-hub/fafito-ofertas', formato: 'jsonl' }, // TikTok e X pelo Buffer (desde 04/12/2026)
 };
 
 const NUMEROS = ['visualizacoes', 'alcance', 'curtidas', 'comentarios', 'compartilhamentos', 'salvamentos'];

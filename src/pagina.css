@@ -15,11 +15,7 @@
   /* status das contas */
   --st-falta: #fde3e1;       --st-falta-t: #b42318;
   --st-criada: #e1ecfd;      --st-criada-t: #1d4f9c;
-  --st-config: #cfe0ff;      --st-config-t: #163f80;
-  --st-verif: #dcf5e3;       --st-verif-t: #1a7f37;
-  --st-monet: #ffe9a8;       --st-monet-t: #7a5600;
-  --st-reserva: #eef0f3;     --st-reserva-t: #6b7385;
-  --st-pausa: #d9dce2;       --st-pausa-t: #4a5060;
+  --st-pend: #fff3bf;       --st-pend-t: #7a5600;
   /* situação dos posts (aba Agendados) */
   --est-esperando: #e8590c;  --est-esperando-f: #fff0e6;
   --est-fila: #0b7285;       --est-fila-f: #e3f6f9;
@@ -40,11 +36,7 @@
     --vermelho: #ff8a80;   --vermelho-fundo: #3d1a17;
     --st-falta: #4a1f1b;   --st-falta-t: #ffb3ab;
     --st-criada: #1d2c47;  --st-criada-t: #a9c7ff;
-    --st-config: #213a66;  --st-config-t: #c4d8ff;
-    --st-verif: #173323;   --st-verif-t: #7ee09a;
-    --st-monet: #4a3c10;   --st-monet-t: #ffd966;
-    --st-reserva: #232733; --st-reserva-t: #8d95a8;
-    --st-pausa: #2e3340;   --st-pausa-t: #b3b9c7;
+    --st-pend: #4a3c10;    --st-pend-t: #ffd966;
     --est-esperando: #ffa94d;  --est-esperando-f: #3a2412;
     --est-fila: #66d9e8;       --est-fila-f: #10303a;
     --est-agendado: #b197fc;   --est-agendado-f: #2a2145;
@@ -135,11 +127,7 @@ table.grade th.rede { text-align: left; width: 24%; font-size: .74rem; vertical-
 table.grade td { text-align: center; padding: .45rem 0; border-radius: 6px; line-height: 1.15; white-space: nowrap; overflow: hidden; }
 .st-falta_criar { background: var(--st-falta); color: var(--st-falta-t); font-weight: 700; }
 .st-criada { background: var(--st-criada); color: var(--st-criada-t); }
-.st-configurada { background: var(--st-config); color: var(--st-config-t); }
-.st-verificada { background: var(--st-verif); color: var(--st-verif-t); }
-.st-monetizada { background: var(--st-monet); color: var(--st-monet-t); font-weight: 700; }
-.st-so_reservar { background: var(--st-reserva); color: var(--st-reserva-t); }
-.st-pausada { background: var(--st-pausa); color: var(--st-pausa-t); }
+.st-pendente { background: var(--st-pend); color: var(--st-pend-t); font-weight: 700; }
 .legenda { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
 .legenda span { font-size: .78rem; padding: .15rem .45rem; border-radius: 6px; }
 .falta-lista li { margin: .25rem 0; }
