@@ -145,6 +145,27 @@ test('prévias: só de quem ainda vai sair; arte do GitHub em .jpg; link públic
   }
 });
 
+test('prévias: arquivo acima do limite do Cloudflare fica de fora (não derruba a publicação)', async () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const { buscarPrevias, PREVIA_MAX_BYTES } = require('../src/robos');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'previas-'));
+  const fetchAntes = global.fetch;
+  // a .jpg não existe; o vídeo existe e passa do limite em 1 byte
+  global.fetch = async (url) => url.endsWith('.jpg')
+    ? { ok: false, status: 404 }
+    : { ok: true, status: 200, arrayBuffer: async () => new ArrayBuffer(PREVIA_MAX_BYTES + 1) };
+  try {
+    const posts = [{ id: 'J9', quando: '2026-12-03T15:00:00Z', estado: 'agendado', fonte_previa: { tipo: 'github', caminho: 'pautas/J9/video.mp4' } }];
+    await buscarPrevias('jararaca', 'dono/Jararaca', posts, 'token-falso', '2026-12-02', pasta);
+    assert.strictEqual(posts[0].previa, undefined, 'sem prévia');
+    assert.strictEqual(fs.readdirSync(pasta).length, 0, 'nada gravado em previas/');
+    assert.ok(PREVIA_MAX_BYTES < 25 * 1024 * 1024, 'abaixo do limite de 25 MiB do Cloudflare Pages');
+  } finally {
+    global.fetch = fetchAntes;
+    fs.rmSync(pasta, { recursive: true, force: true });
+  }
+});
+
 // ------------------------------------------------------------------ saúde dos robôs (Etapa 5)
 const { interpretarSaude } = require('../src/robos');
 const { abaRobos } = require('../src/aba-robos');

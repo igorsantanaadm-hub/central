@@ -45,6 +45,10 @@ async function baixarDoTelegram(fileId, perfil) {
   return Buffer.from(await v.arrayBuffer());
 }
 
+// O Cloudflare Pages recusa arquivos acima de 25 MiB, e um só arquivo grande derruba a publicação inteira
+// (aconteceu em 04/12/2026 com um vídeo de 27,4 MiB do Jararaca). Prévia maior que isto fica de fora.
+const PREVIA_MAX_BYTES = 24 * 1024 * 1024;
+
 // Só os posts que ainda vão sair (na fila ou agendados, de ontem em diante) ganham prévia: os que já saíram têm o link do post.
 // Grava em cache/previas/ e põe no post o endereço relativo (ex.: "previas/S261202-2.mp4").
 // Se não der para baixar, o post fica sem prévia (nunca derruba a leitura).
@@ -66,6 +70,10 @@ async function buscarPrevias(perfil, repo, posts, token, hoje = D.hojeSP(), past
         bytes = await baixarDoTelegram(f.file_id, perfil); ext = '.mp4';
       }
       if (!bytes) continue;
+      if (bytes.length > PREVIA_MAX_BYTES) {
+        console.log('⚠️ ' + perfil + ' ' + p.id + ': sem prévia (arquivo de ' + (bytes.length / 1048576).toFixed(1) + ' MiB passa do limite do Cloudflare)');
+        continue;
+      }
       const nome = (perfil + '-' + p.id).replace(/[^\w.-]/g, '_') + ext;
       fs.mkdirSync(pasta, { recursive: true });
       fs.writeFileSync(path.join(pasta, nome), bytes);
@@ -129,5 +137,5 @@ if (require.main === module) {
 module.exports = {
   interpretarSaude: L.interpretarSaude, interpretarMotor: L.interpretarMotor, interpretarJararaca: L.interpretarJararaca,
   interpretarFafito: L.interpretarFafito, semEntidades: L.semEntidades,
-  buscarPrevias, PASTA_PREVIAS, lerTodos, lerCache, ARQUIVO_CACHE,
+  buscarPrevias, PASTA_PREVIAS, PREVIA_MAX_BYTES, lerTodos, lerCache, ARQUIVO_CACHE,
 };
