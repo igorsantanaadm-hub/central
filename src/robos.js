@@ -17,6 +17,8 @@ const { DIAS_ATRAS } = L;
 const PASTA_CACHE = path.join(__dirname, '..', 'cache');
 const ARQUIVO_CACHE = path.join(PASTA_CACHE, 'robos.json');
 const PASTA_PREVIAS = path.join(PASTA_CACHE, 'previas'); // vídeos e artes dos posts que ainda vão sair
+const ARQUIVO_METRICAS = path.join(PASTA_CACHE, 'metricas.json'); // números que cada robô coleta (aba Métricas)
+const { lerMetricas } = require('./metricas');
 
 // ------------------------------------------------------------------ prévias (só no GitHub Actions: grava arquivos)
 // Mesmo que lerArquivo, mas devolve os bytes (imagem). null = não existe.
@@ -108,6 +110,8 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
 function lerCache(arquivo = ARQUIVO_CACHE) {
   try { return JSON.parse(fs.readFileSync(arquivo, 'utf8')); } catch { return null; }
 }
+// Lê cache/metricas.json. null = não existe (a aba Métricas mostra um aviso).
+const lerCacheMetricas = (arquivo = ARQUIVO_METRICAS) => lerCache(arquivo);
 
 if (require.main === module) {
   (async () => {
@@ -122,6 +126,16 @@ if (require.main === module) {
     // --sem-previas: só para a mensagem da manhã (não precisa baixar vídeos)
     const r = await lerTodos(config, token, D.hojeSP(), { previas: !process.argv.includes('--sem-previas') });
     fs.writeFileSync(ARQUIVO_CACHE, JSON.stringify(r));
+    // Métricas que cada robô coleta (aba Métricas). Não entra na mensagem da manhã (--sem-previas).
+    // Problema aqui só deixa a aba sem números: nunca derruba a leitura dos robôs.
+    if (!process.argv.includes('--sem-previas')) {
+      const m = await lerMetricas(token);
+      fs.writeFileSync(ARQUIVO_METRICAS, JSON.stringify(m));
+      for (const [perfil, x] of Object.entries(m.perfis)) {
+        if (!x.coleta) continue;
+        console.log((x.ok ? '📊 ' : '⚠️ ') + perfil + ' (métricas): ' + (x.ok ? x.posts.length + ' posts' : x.erro));
+      }
+    }
     let falhou = false;
     for (const [perfil, x] of Object.entries(r.robos)) {
       if (x.ok) console.log('✅ ' + perfil + ': ' + x.posts.length + ' posts');
@@ -137,5 +151,5 @@ if (require.main === module) {
 module.exports = {
   interpretarSaude: L.interpretarSaude, interpretarMotor: L.interpretarMotor, interpretarJararaca: L.interpretarJararaca,
   interpretarFafito: L.interpretarFafito, semEntidades: L.semEntidades,
-  buscarPrevias, PASTA_PREVIAS, PREVIA_MAX_BYTES, lerTodos, lerCache, ARQUIVO_CACHE,
+  buscarPrevias, PASTA_PREVIAS, PREVIA_MAX_BYTES, lerTodos, lerCache, ARQUIVO_CACHE, lerCacheMetricas, ARQUIVO_METRICAS,
 };

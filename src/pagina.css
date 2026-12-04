@@ -267,3 +267,22 @@ table.execucoes td a { color: inherit; }
 table.execucoes tr.falhando td { color: var(--vermelho); font-weight: 600; }
 /* marca de leitura ao vivo (Cloudflare) nas abas Agendados e Robôs */
 .ao-vivo { font-size: .72rem; font-weight: 700; color: var(--verde); white-space: nowrap; }
+
+/* ---------- aba Métricas ---------- */
+table.metricas { width: 100%; border-collapse: collapse; font-size: .8rem; white-space: nowrap; }
+table.metricas th { text-align: left; font-weight: 500; color: var(--suave); font-size: .72rem; padding: .2rem .4rem .2rem 0; }
+table.metricas td { padding: .3rem .4rem .3rem 0; border-top: 1px solid var(--linha); vertical-align: middle; }
+table.metricas .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cor-cinza { color: var(--suave); }
+#metricas h3 { display: flex; align-items: center; font-size: .9rem; margin: .7rem 0 .3rem; }
+ol.melhores { margin: 0; padding-left: 1.3rem; }
+ol.melhores li { margin-bottom: .35rem; }
+ol.melhores a { color: inherit; }
+.semanas-perfil { margin-bottom: .7rem; }
+.semanas-perfil b { display: inline-flex; align-items: center; }
+.barras-sem { display: grid; grid-template-columns: repeat(8, 1fr); gap: .25rem; align-items: end; height: 6.5rem; margin-top: .25rem; }
+.barra-sem { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; min-width: 0; }
+.barra-sem .area { flex: 1; display: flex; align-items: flex-end; min-height: 0; }
+.barra-sem .coluna { width: 100%; background: var(--destaque); border-radius: 3px 3px 0 0; }
+.barra-sem .valor { font-size: .6rem; color: var(--suave); white-space: nowrap; overflow: hidden; }
+.barra-sem .rotulo { font-size: .6rem; color: var(--suave); border-top: 1px solid var(--linha); padding-top: .1rem; }

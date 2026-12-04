@@ -21,18 +21,19 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
    Única exceção (aprovada pelo Igor em 03/12/2026): o `painel.yml` guarda uma cópia do `GH_LEITURA` (só leitura) como segredo do projeto na Cloudflare, para a leitura ao vivo.
 4. **Testes rodam sem chaves nem internet** (`npm test`). Eles validam todos os arquivos de `dados/`. Arquivo errado = página não publicada + erro no Telegram.
 5. **A central só lê os repos dos robôs.** Nunca escreve neles nem dispara workflow deles.
-6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade, calendário de agendados (só leitura dos robôs, aprovado em 02/12/2026).
+6. **Funções aprovadas, e só elas:** tarefas do dia, mapa de contas, saúde dos robôs, vencimentos, ficha de cada perfil, calendário de datas, contas-alvo por nicho, banco de aprendizados, histórico de qualidade, calendário de agendados (só leitura dos robôs, aprovado em 02/12/2026), métricas dos robôs (só leitura dos números que cada robô já coleta, aprovado em 04/12/2026).
 
 ## Como funciona
 - **Dados em YAML** na pasta `dados/`. O Igor edita pelo site do GitHub (lápis), no celular ou no notebook.
 - **`src/gerar.js`** lê os YAML, consulta a API do GitHub (saúde dos robôs) e gera uma página estática em `site/`. Sem IA: a operação não gasta token.
 - **`painel.yml`**: a cada push em `dados/` e 3 vezes por dia (6h17, 12h17, 18h17) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
 - **Leitura ao vivo** (`functions/api/vivo.js` → `src/vivo.js`, Cloudflare Pages Functions, grátis): ao abrir a página, o navegador pede `/api/vivo`, que lê os robôs na hora (pautas dos últimos 2 dias + execuções) e devolve as abas Agendados e Robôs; o resto vem do `vivo.json` do painel. Se falhar, ficam as abas do painel. `src/leitura.js` é o código de leitura comum (sem `fs`: roda no Actions e na Cloudflare).
+- **Métricas** (`src/metricas.js` → `cache/metricas.json` → `src/aba-metricas.js`): no mesmo passo de `src/robos.js`, lê o que cada robô grava (Jararaca: `metricas/ultimo.json` e `metricas/AAAA-MM-DD.json`; Sabia, Giro, VARzeiro e E Você?: `dados/metricas.jsonl`; Fafito ainda não coleta). A central não fala com as redes nem com o Buffer: quem coleta é o robô.
 - **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
 - Bot do Telegram: **próprio da central** (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`; cada robô tem o seu bot). Prévia de vídeo usa os bots dos robôs (`TELEGRAM_TOKEN_SABIA`, `TELEGRAM_TOKEN_GIRO`), porque o file_id só vale no bot que mandou o vídeo.
 
 ## A página
-- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Agenda · Seguir · Aprendizados · Qualidade.
+- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Métricas · Agenda · Seguir · Aprendizados · Qualidade.
 - HTML + CSS + um pouco de JS, sem framework. Rodapé: "atualizado em <data e hora>".
 - Cada aba tem um link "editar" que abre o YAML correspondente no site do GitHub.
 - Os ✅ da aba Hoje ficam guardados **no navegador** (por data, zeram no dia seguinte; sempre com try/catch). Não sincronizam entre celular e notebook. Tarefas de uma vez só (ex.: criar conta) são concluídas mudando o YAML, não pelo ✅.

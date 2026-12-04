@@ -1,0 +1,159 @@
+// 📊 Métricas: lê os números que CADA ROBÔ já coleta e grava no próprio repositório (só leitura).
+// A central não fala com Instagram, TikTok, YouTube nem Buffer: quem coleta são os robôs.
+//
+//   Jararaca             → metricas/ultimo.json (Instagram: posts + seguidores) e metricas/AAAA-MM-DD.json (histórico)
+//   Sabia, Giro, VARzeiro, E Você? → dados/metricas.jsonl (uma linha por leitura de um post numa rede)
+//   Fafito               → ainda não coleta
+//
+// Tudo vira o mesmo formato (normalizado), usado pela aba Métricas:
+//   { perfil: { ok, erro, coleta, redes, ultima_coleta, posts: [post], seguidores: [{ dia, rede, n }] } }
+//   post = { id, rede, titulo, publicado (ISO), link, visualizacoes, alcance, curtidas, comentarios,
+//            compartilhamentos, salvamentos }   (número ausente = null)
+
+const L = require('./leitura');
+
+// De onde vêm os números de cada perfil. repo = "dono/nome" no GitHub.
+const FONTES = {
+  jararaca: { repo: 'igorsantanaadm-hub/Jararaca', formato: 'jararaca' },
+  'sabia-nao': { repo: 'igorsantanaadm-hub/sabia-nao', formato: 'jsonl' },
+  'giro-60': { repo: 'igorsantanaadm-hub/giro60', formato: 'jsonl' },
+  varzeiro: { repo: 'igorsantanaadm-hub/varzeiro', formato: 'jsonl' },
+  'e-voce': { repo: 'igorsantanaadm-hub/e-voce', formato: 'jsonl' },
+  fafito: { repo: 'igorsantanaadm-hub/fafito-ofertas', formato: 'nenhum' },
+};
+
+const NUMEROS = ['visualizacoes', 'alcance', 'curtidas', 'comentarios', 'compartilhamentos', 'salvamentos'];
+
+// Cada rede (e cada versão do coletor) chama o mesmo número de um jeito. Aqui tudo vira o nome em português.
+const SINONIMOS = {
+  visualizacoes: ['visualizacoes', 'views', 'video_views', 'fb_reels_total_plays', 'blue_reels_play_count', 'plays'],
+  alcance: ['alcance', 'reach'],
+  curtidas: ['curtidas', 'likes', 'like_count'],
+  comentarios: ['comentarios', 'comments', 'comments_count'],
+  compartilhamentos: ['compartilhamentos', 'shares'],
+  salvamentos: ['salvamentos', 'saved'],
+};
+
+// Número de verdade (0 vale; texto, objeto e null não)
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+// Tira os números de uma leitura, venha ela no formato novo ({ numeros: {...} }) ou no antigo (campos soltos)
+function numerosDaLinha(linha) {
+  const fonte = linha.numeros && typeof linha.numeros === 'object' ? { ...linha, ...linha.numeros } : linha;
+  const out = {};
+  for (const [nome, nomes] of Object.entries(SINONIMOS)) {
+    for (const n of nomes) {
+      const v = num(fonte[n]);
+      if (v !== null) { out[nome] = v; break; }
+    }
+  }
+  return out;
+}
+
+// Instante menos algumas horas, em ISO (para achar quando o post saiu)
+function menosHoras(iso, horas) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t) || !Number.isFinite(horas)) return null;
+  return new Date(t - horas * 3600000).toISOString();
+}
+
+// dados/metricas.jsonl (Sabia, Giro, VARzeiro, E Você?). O mesmo post é lido várias vezes (uma por dia):
+// junta as leituras em ordem de data, e um número só é trocado por outro número (leitura vazia não apaga o que já se sabia).
+function interpretarJsonl(texto) {
+  const porPost = new Map();
+  let ultima = null;
+  const linhas = String(texto || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const lidas = [];
+  for (const l of linhas) {
+    try { lidas.push(JSON.parse(l)); } catch { /* linha quebrada: pula */ }
+  }
+  lidas.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  for (const x of lidas) {
+    const id = x.id || x.video_id;
+    if (!id || !x.rede) continue;
+    if (x.data && (!ultima || x.data > ultima)) ultima = x.data;
+    if (x.erro) continue; // ex.: "post ainda não saiu no Buffer"
+    const chave = id + '|' + x.rede;
+    const horas = num(x.horas_no_ar) !== null ? x.horas_no_ar : num(x.idade_horas);
+    const p = porPost.get(chave) || { id, rede: x.rede, titulo: '', publicado: null, link: '' };
+    if (x.titulo) p.titulo = L.semEntidades(x.titulo);
+    if (!p.publicado && horas !== null && horas >= 0) p.publicado = menosHoras(x.data, horas);
+    if (x.link || x.permalink) p.link = x.link || x.permalink;
+    Object.assign(p, numerosDaLinha(x));
+    porPost.set(chave, p);
+  }
+  return { posts: [...porPost.values()].map(completar), ultima_coleta: ultima };
+}
+
+// metricas/ultimo.json do Jararaca (só Instagram; tem também os seguidores da conta)
+function interpretarJararaca(json) {
+  const j = json || {};
+  const posts = (j.posts || []).filter(p => !p.erro && p.id).map(p => completar({
+    id: p.id, rede: 'instagram', titulo: L.semEntidades(p.titulo), publicado: isoOuNull(p.publicado),
+    link: p.permalink || '', ...numerosDaLinha(p),
+  }));
+  return { posts, ultima_coleta: j.coletado || null, seguidores: num(j.conta && j.conta.seguidores) };
+}
+
+// "2026-11-15T15:51:41+0000" (formato da Meta) → ISO. Data que não dá para ler = null.
+function isoOuNull(texto) {
+  if (!texto) return null;
+  const t = Date.parse(String(texto).replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
+  return Number.isFinite(t) ? new Date(t).toISOString() : null;
+}
+
+// Garante todos os campos de número (null = a rede não informou)
+function completar(p) {
+  for (const n of NUMEROS) if (!(n in p)) p[n] = null;
+  return p;
+}
+
+// Lê um perfil. Nunca lança erro: problema vira { ok: false, erro }.
+async function lerMetricasPerfil(perfil, token) {
+  const f = FONTES[perfil];
+  const base = { ok: true, erro: '', coleta: true, repo: f ? f.repo : '', redes: [], ultima_coleta: null, posts: [], seguidores: [] };
+  if (!f || f.formato === 'nenhum') return { ...base, coleta: false };
+  try {
+    if (f.formato === 'jsonl') {
+      const texto = await L.lerArquivo(f.repo, 'dados/metricas.jsonl', token);
+      Object.assign(base, interpretarJsonl(texto));
+    } else {
+      const texto = await L.lerArquivo(f.repo, 'metricas/ultimo.json', token);
+      const r = interpretarJararaca(texto ? JSON.parse(texto) : null);
+      base.posts = r.posts;
+      base.ultima_coleta = r.ultima_coleta;
+      base.seguidores = await historicoJararaca(f.repo, token, r);
+    }
+    base.redes = [...new Set(base.posts.map(p => p.rede))].sort();
+    return base;
+  } catch (e) {
+    return { ...base, ok: false, erro: e.message };
+  }
+}
+
+// Seguidores do Jararaca ao longo do tempo: um arquivo metricas/AAAA-MM-DD.json por dia de coleta (lê os 10 últimos)
+async function historicoJararaca(repo, token, atual) {
+  const lista = JSON.parse((await L.lerArquivo(repo, 'metricas', token)) || '[]');
+  const dias = (Array.isArray(lista) ? lista : []).map(x => x.name).filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().slice(-10);
+  const hist = await Promise.all(dias.map(async n => {
+    try {
+      const j = JSON.parse(await L.lerArquivo(repo, 'metricas/' + n, token));
+      return { dia: n.slice(0, 10), rede: 'instagram', n: num(j && j.conta && j.conta.seguidores) };
+    } catch { return null; }
+  }));
+  const pontos = hist.filter(h => h && h.n !== null);
+  if (atual.seguidores !== null && atual.ultima_coleta) {
+    const dia = atual.ultima_coleta.slice(0, 10);
+    if (!pontos.some(p => p.dia === dia)) pontos.push({ dia, rede: 'instagram', n: atual.seguidores });
+  }
+  return pontos.sort((a, b) => a.dia.localeCompare(b.dia));
+}
+
+// Lê todos os perfis em paralelo
+async function lerMetricas(token) {
+  const resultado = { lido_em: new Date().toISOString(), perfis: {} };
+  await Promise.all(Object.keys(FONTES).map(async p => { resultado.perfis[p] = await lerMetricasPerfil(p, token); }));
+  return resultado;
+}
+
+module.exports = { FONTES, NUMEROS, numerosDaLinha, interpretarJsonl, interpretarJararaca, lerMetricasPerfil, lerMetricas };

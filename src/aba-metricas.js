@@ -1,0 +1,193 @@
+// 📊 Aba "Métricas" (aprovada pelo Igor em 04/12/2026). Mostra os números que cada robô já coleta:
+//   1. Coleta por robô     → o que cada robô coleta, de quais redes, e quando foi a última vez
+//   2. Seguidores          → por perfil e rede, com a mudança na semana (hoje só o Jararaca grava seguidores)
+//   3. Comparação          → últimos 7 dias, perfil ao lado de perfil (visualizações, curtidas, comentários…)
+//   4. Por semana          → visualizações das últimas 8 semanas, em barrinhas
+//   5. Melhores da semana  → os 3 posts com mais visualizações de cada perfil nos últimos 7 dias
+// Os dados vêm de cache/metricas.json (gravado por src/robos.js com src/metricas.js).
+// "Semana" de um post = a semana em que ele SAIU (os números dele continuam crescendo depois).
+
+const R = require('./regras');
+const D = require('./datas');
+const { esc } = require('./html');
+const { nomePerfil } = require('./hoje');
+const { avatar } = require('./aba-agendados');
+const { NUMEROS } = require('./metricas');
+
+const SEMANAS = 8;
+const NOME_NUM = {
+  visualizacoes: 'Visualiz.', alcance: 'Alcance', curtidas: 'Curtidas', comentarios: 'Coment.',
+  compartilhamentos: 'Compart.', salvamentos: 'Salvos',
+};
+
+// 1234 → "1.234"; 15300 → "15,3 mil"; null → "–"
+function fmt(n) {
+  if (n === null || n === undefined) return '–';
+  if (Math.abs(n) >= 10000) return (Math.round(n / 100) / 10).toLocaleString('pt-BR') + ' mil';
+  return Math.round(n).toLocaleString('pt-BR');
+}
+const pct = (x) => (x === null ? '–' : (Math.round(x * 1000) / 10).toLocaleString('pt-BR') + '%');
+
+// Soma de um número numa lista de posts. null se nenhum post tem esse número (diferente de "0").
+function soma(posts, campo) {
+  const v = posts.map(p => p[campo]).filter(x => typeof x === 'number');
+  return v.length ? v.reduce((s, x) => s + x, 0) : null;
+}
+
+// Engajamento = (curtidas + comentários + compartilhamentos + salvamentos) ÷ visualizações
+function engajamento(posts) {
+  const vis = soma(posts, 'visualizacoes');
+  if (!vis) return null;
+  const acoes = ['curtidas', 'comentarios', 'compartilhamentos', 'salvamentos'].map(c => soma(posts, c) || 0).reduce((s, x) => s + x, 0);
+  return acoes / vis;
+}
+
+// Posts que saíram entre dois dias (inclusive), pelo horário de Brasília
+const entre = (posts, de, ate) => posts.filter(p => p.publicado && D.diaDoInstante(p.publicado) >= de && D.diaDoInstante(p.publicado) <= ate);
+
+function quandoColeta(iso, data) {
+  if (!iso) return '';
+  const dia = D.diaDoInstante(iso);
+  return (dia === data ? 'hoje' : dia === D.somarDias(data, -1) ? 'ontem' : D.dataBR(dia)) + ' ' + D.horaDoInstante(iso);
+}
+
+const nomesRedes = (redes) => redes.map(r => R.REDE_NOME[r] || r).join(', ');
+
+// ------------------------------------------------------------------ 1. coleta por robô
+function cartaoColeta(dados, perfis, data) {
+  const linhas = R.PERFIS.map(p => {
+    const m = perfis[p];
+    let texto, cor;
+    if (!m || !m.coleta) { texto = 'o robô ainda não coleta métricas'; cor = 'cinza'; }
+    else if (!m.ok) { texto = 'não deu para ler: ' + m.erro; cor = 'vermelho'; }
+    else if (!m.posts.length) { texto = 'coleta ligada, mas ainda sem números' + (m.ultima_coleta ? ' (última tentativa: ' + quandoColeta(m.ultima_coleta, data) + ')' : ''); cor = 'amarelo'; }
+    else { texto = nomesRedes(m.redes) + ' · ' + m.posts.length + ' posts · última coleta: ' + quandoColeta(m.ultima_coleta, data); cor = 'verde'; }
+    return '<li><div class="linha-topo"><b>' + avatar(dados, p) + esc(nomePerfil(dados, p)) + '</b>' +
+      '<span class="cor-' + cor + '">' + (cor === 'verde' ? '●' : cor === 'cinza' ? '○' : '⚠️') + '</span></div>' +
+      '<div class="miudo">' + esc(texto) + '</div></li>';
+  }).join('');
+  return '<div class="cartao"><h2>Coleta de cada robô</h2><ul class="lista">' + linhas + '</ul>' +
+    '<p class="miudo" style="margin:.4rem 0 0">Quem coleta é o robô de cada perfil (a central só lê). Redes que faltam aqui não estão sendo coletadas.</p></div>';
+}
+
+// ------------------------------------------------------------------ 2. seguidores
+function cartaoSeguidores(dados, perfis, data) {
+  const linhas = [];
+  for (const p of R.PERFIS) {
+    const pontos = (perfis[p] && perfis[p].seguidores) || [];
+    for (const rede of [...new Set(pontos.map(x => x.rede))]) {
+      const da = pontos.filter(x => x.rede === rede).sort((a, b) => a.dia.localeCompare(b.dia));
+      const ult = da[da.length - 1];
+      // compara com o ponto mais recente que tenha 7 dias ou mais; sem ele, com o mais antigo
+      const ref = da.filter(x => D.diasEntre(x.dia, ult.dia) >= 7).pop() || (da.length > 1 ? da[0] : null);
+      const dif = ref ? ult.n - ref.n : null;
+      const difTxt = dif === null ? '<span class="miudo">–</span>'
+        : '<span class="' + (dif > 0 ? 'cor-verde' : dif < 0 ? 'cor-vermelho' : 'miudo') + '">' + (dif > 0 ? '+' : '') + fmt(dif) + '</span>' +
+          ' <span class="miudo">desde ' + esc(D.dataBR(ref.dia)) + '</span>';
+      linhas.push('<tr><td>' + avatar(dados, p) + esc(nomePerfil(dados, p)) + '</td><td>' + esc(R.REDE_NOME[rede] || rede) + '</td>' +
+        '<td class="num"><b>' + fmt(ult.n) + '</b></td><td>' + difTxt + '</td></tr>');
+    }
+  }
+  const sem = R.PERFIS.filter(p => !((perfis[p] && perfis[p].seguidores) || []).length).map(p => nomePerfil(dados, p));
+  return '<div class="cartao"><h2>Seguidores</h2>' +
+    (linhas.length ? '<div class="grade-wrap"><table class="metricas"><tr><th>Perfil</th><th>Rede</th><th class="num">Seguidores</th><th>Na semana</th></tr>' + linhas.join('') + '</table></div>' : '') +
+    (sem.length ? '<p class="miudo" style="margin:.4rem 0 0">Sem número de seguidores (o robô não grava): ' + esc(sem.join(', ')) + '.</p>' : '') + '</div>';
+}
+
+// ------------------------------------------------------------------ 3. comparação (últimos 7 dias)
+function cartaoComparacao(dados, perfis, data) {
+  const de = D.somarDias(data, -6), antesDe = D.somarDias(data, -13), antesAte = D.somarDias(data, -7);
+  const comDados = R.PERFIS.filter(p => perfis[p] && perfis[p].posts && perfis[p].posts.length);
+  if (!comDados.length) return '';
+  const linha = (rotulo, posts, anteriores) => {
+    const vis = soma(posts, 'visualizacoes'), visAntes = soma(anteriores, 'visualizacoes');
+    const seta = vis !== null && visAntes ? (vis > visAntes ? ' <span class="cor-verde" title="semana anterior: ' + fmt(visAntes) + '">▲</span>'
+      : vis < visAntes ? ' <span class="cor-vermelho" title="semana anterior: ' + fmt(visAntes) + '">▼</span>' : '') : '';
+    const media = vis !== null && posts.length ? vis / posts.length : null;
+    return '<tr><td>' + rotulo + '</td><td class="num">' + posts.length + '</td><td class="num"><b>' + fmt(vis) + '</b>' + seta + '</td>' +
+      '<td class="num">' + fmt(media) + '</td>' +
+      NUMEROS.filter(n => n !== 'visualizacoes').map(n => '<td class="num">' + fmt(soma(posts, n)) + '</td>').join('') +
+      '<td class="num">' + pct(engajamento(posts)) + '</td></tr>';
+  };
+  const cab = '<tr><th>Perfil</th><th class="num">Posts</th><th class="num">Visualiz.</th><th class="num">Média/post</th>' +
+    NUMEROS.filter(n => n !== 'visualizacoes').map(n => '<th class="num">' + NOME_NUM[n] + '</th>').join('') + '<th class="num">Engaj.</th></tr>';
+  const linhas = comDados.map(p => {
+    const todos = perfis[p].posts;
+    return linha(avatar(dados, p) + esc(nomePerfil(dados, p)), entre(todos, de, data), entre(todos, antesDe, antesAte));
+  }).join('');
+  // a mesma conta, separada por rede (abre e fecha)
+  const porRede = comDados.map(p => {
+    const todos = perfis[p].posts;
+    return perfis[p].redes.map(r => linha(esc(nomePerfil(dados, p)) + ' · ' + esc(R.REDE_NOME[r] || r),
+      entre(todos.filter(x => x.rede === r), de, data), entre(todos.filter(x => x.rede === r), antesDe, antesAte))).join('');
+  }).join('');
+  return '<div class="cartao"><h2><span>Comparação: últimos 7 dias</span><span class="min">' + esc(D.dataBR(de)) + ' a ' + esc(D.dataBR(data)) + '</span></h2>' +
+    '<div class="grade-wrap"><table class="metricas">' + cab + linhas + '</table></div>' +
+    '<details style="margin-top:.5rem"><summary class="miudo"><b>Separado por rede</b></summary><div class="grade-wrap"><table class="metricas">' + cab + porRede + '</table></div></details>' +
+    '<p class="miudo" style="margin:.4rem 0 0">Posts que saíram nesses 7 dias, com os números de hoje. ▲▼ = visualizações contra os 7 dias anteriores. ' +
+    'Engaj. = (curtidas + comentários + compartilhamentos + salvos) ÷ visualizações. – = a rede não informa esse número.</p></div>';
+}
+
+// ------------------------------------------------------------------ 4. visualizações por semana
+function cartaoSemanas(dados, perfis, data) {
+  const seg = D.segundaDaSemana(data);
+  const semanas = Array.from({ length: SEMANAS }, (_, i) => D.somarDias(seg, -7 * (SEMANAS - 1 - i)));
+  const blocos = R.PERFIS.filter(p => perfis[p] && perfis[p].posts && perfis[p].posts.length).map(p => {
+    const todos = perfis[p].posts;
+    const valores = semanas.map(s => soma(entre(todos, s, D.somarDias(s, 6)), 'visualizacoes'));
+    const max = Math.max(1, ...valores.map(v => v || 0));
+    const barras = semanas.map((s, i) => {
+      const v = valores[i];
+      const altura = v ? Math.max(4, Math.round(v / max * 100)) : 0;
+      return '<div class="barra-sem" title="semana de ' + esc(D.dataBR(s)) + ': ' + fmt(v) + ' visualizações">' +
+        '<div class="valor">' + (v ? fmt(v) : '') + '</div><div class="area"><div class="coluna" style="height:' + altura + '%"></div></div>' +
+        '<div class="rotulo">' + esc(D.dataBR(s)) + '</div></div>';
+    }).join('');
+    return '<div class="semanas-perfil"><div class="miudo"><b>' + avatar(dados, p) + esc(nomePerfil(dados, p)) + '</b></div>' +
+      '<div class="barras-sem">' + barras + '</div></div>';
+  }).join('');
+  if (!blocos) return '';
+  return '<div class="cartao"><h2>Visualizações por semana</h2>' + blocos +
+    '<p class="miudo" style="margin:.4rem 0 0">Soma das visualizações dos posts que saíram em cada semana (segunda a domingo), em todas as redes coletadas.</p></div>';
+}
+
+// ------------------------------------------------------------------ 5. melhores da semana
+function cartaoMelhores(dados, perfis, data) {
+  const de = D.somarDias(data, -6);
+  const blocos = R.PERFIS.map(p => {
+    const posts = entre((perfis[p] && perfis[p].posts) || [], de, data)
+      .filter(x => typeof x.visualizacoes === 'number' || typeof x.alcance === 'number')
+      .sort((a, b) => (b.visualizacoes ?? b.alcance ?? 0) - (a.visualizacoes ?? a.alcance ?? 0)).slice(0, 3);
+    if (!posts.length) return '';
+    return '<h3>' + avatar(dados, p) + esc(nomePerfil(dados, p)) + '</h3><ol class="melhores">' + posts.map(x => {
+      const titulo = esc(x.titulo || x.id);
+      return '<li><div class="linha-topo"><b>' + (x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + titulo + '</a>' : titulo) + '</b>' +
+        '<span class="miudo">' + esc(R.REDE_NOME[x.rede] || x.rede) + ' · ' + esc(D.dataBR(D.diaDoInstante(x.publicado))) + '</span></div>' +
+        '<div class="miudo">👁️ ' + fmt(x.visualizacoes) + ' · ❤️ ' + fmt(x.curtidas) + ' · 💬 ' + fmt(x.comentarios) + ' · 🔁 ' + fmt(x.compartilhamentos) +
+        (x.salvamentos !== null ? ' · 🔖 ' + fmt(x.salvamentos) : '') + (x.alcance !== null ? ' · alcance ' + fmt(x.alcance) : '') + '</div></li>';
+    }).join('') + '</ol>';
+  }).join('');
+  if (!blocos) return '';
+  return '<div class="cartao"><h2>Melhores da semana</h2>' + blocos +
+    '<p class="miudo" style="margin:.4rem 0 0">Os 3 posts com mais visualizações de cada perfil entre os que saíram nos últimos 7 dias (cada rede conta separado).</p></div>';
+}
+
+// ------------------------------------------------------------------ aba inteira
+function abaMetricas(dados, metricas, data) {
+  const cab = '<div class="cab-aba"><h1>Métricas</h1><div></div></div>';
+  if (!metricas || !metricas.perfis) {
+    return '<section class="aba" id="metricas">' + cab +
+      '<div class="aviso amarelo">As métricas ainda não foram lidas. Isso acontece quando falta o segredo GH_LEITURA ou quando a leitura falhou.</div></section>';
+  }
+  const perfis = metricas.perfis;
+  return '<section class="aba" id="metricas">' + cab +
+    cartaoComparacao(dados, perfis, data) +
+    cartaoSemanas(dados, perfis, data) +
+    cartaoMelhores(dados, perfis, data) +
+    cartaoSeguidores(dados, perfis, data) +
+    cartaoColeta(dados, perfis, data) +
+    '<p class="miudo">Números lidos dos robôs às ' + esc(D.horaDoInstante(metricas.lido_em)) + ' de ' + esc(D.dataBR(D.diaDoInstante(metricas.lido_em))) +
+    '. Cada robô coleta 1 vez por dia, então os números de hoje podem ser de ontem à noite.</p></section>';
+}
+
+module.exports = { abaMetricas, soma, engajamento, fmt };

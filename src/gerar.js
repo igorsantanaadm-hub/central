@@ -14,7 +14,7 @@ const R = require('./regras');
 const D = require('./datas');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
-const { lerCache, PASTA_PREVIAS } = require('./robos');
+const { lerCache, lerCacheMetricas, PASTA_PREVIAS } = require('./robos');
 const { dadosParaVivo } = require('./vivo');
 const crypto = require('node:crypto');
 
@@ -75,12 +75,14 @@ function copiarPasta(origem, destino) {
 
 // Confere, lê e monta. Devolve { ok, erros, html }.
 // robos: undefined = lê cache/robos.json (se existir); null = sem agendados.
-function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos } = {}) {
+// metricas: undefined = lê cache/metricas.json (se existir); null = sem métricas.
+function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos, metricas } = {}) {
   const erros = validarTudo(pasta);
   if (erros.length) return { ok: false, erros, html: '' };
   const dados = carregarDados(pasta);
   const lidos = robos === undefined ? lerCache() : robos;
-  const html = montarPagina(dados, data, agoraTexto, lidos);
+  const numeros = metricas === undefined ? lerCacheMetricas() : metricas;
+  const html = montarPagina(dados, data, agoraTexto, lidos, numeros);
   // vivo.json: o que a função da Cloudflare precisa para montar as abas Agendados e Robôs ao vivo
   const vivo = { dados: dadosParaVivo(dados), robos: lidos };
   return { ok: true, erros: [], html, vivo, versao: versaoDaPagina(html) };

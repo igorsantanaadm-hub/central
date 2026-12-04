@@ -9,14 +9,15 @@ const D = require('./datas');
 const { montarHoje, contasParaCriar, nomePerfil } = require('./hoje');
 const { abaAgendados } = require('./aba-agendados');
 const { abaRobos } = require('./aba-robos');
+const { abaMetricas } = require('./aba-metricas');
 
 // Endereço para editar um arquivo de dados/ no site do GitHub (abre direto no lápis)
 const REPO_CENTRAL = 'igorsantanaadm-hub/central';
 const linkEditar = (arquivo) => 'https://github.com/' + REPO_CENTRAL + '/edit/main/dados/' + arquivo;
 
-// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026.
+// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026; Métricas em 04/12/2026.
 const ABAS = [
-  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['agenda', 'Agenda'],
+  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['metricas', 'Métricas'], ['agenda', 'Agenda'],
   ['seguir', 'Seguir'], ['aprendizados', 'Aprendizados'], ['qualidade', 'Qualidade'],
 ];
 
@@ -290,8 +291,8 @@ function abaQualidade(dados) {
 
 // ================================================================== página inteira
 // dados = tudo de dados/ já lido; data = "2026-12-02"; agoraTexto = "02/12/2026 às 14h05"
-// robos = cache/robos.json lido (null = sem leitura dos robôs)
-function montarPagina(dados, data, agoraTexto, robos = null) {
+// robos = cache/robos.json lido (null = sem leitura dos robôs); metricas = cache/metricas.json lido (null = sem)
+function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
   const h = montarHoje(dados, data);
   const perfilDoDia = h.perfilDoDia;
   const css = fs.readFileSync(path.join(__dirname, 'pagina.css'), 'utf8');
@@ -312,6 +313,7 @@ function montarPagina(dados, data, agoraTexto, robos = null) {
     abaContas(dados) + '\n' +
     abaPerfis(dados, perfilDoDia) + '\n' +
     abaRobos(dados, robos, data) + '\n' +
+    abaMetricas(dados, metricas, data) + '\n' +
     abaAgenda(dados, data) + '\n' +
     abaSeguir(dados, perfilDoDia) + '\n' +
     abaAprendizados(dados) + '\n' +
