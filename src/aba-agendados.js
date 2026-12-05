@@ -1,4 +1,4 @@
-// 📅 Aba "Agendados": o que cada perfil tem esperando seu ok, na fila, agendado e no ar.
+// 📅 Aba "Agendados": o que cada perfil tem esperando seu ok, aprovado sem horário, agendado e no ar.
 // No notebook: uma grade da semana (perfis nas linhas, dias nas colunas).
 // No celular: uma lista dia a dia, com filtro por perfil.
 // Os dados vêm de cache/robos.json (gravado por src/robos.js, só leitura dos robôs).
@@ -10,7 +10,7 @@ const { nomePerfil } = require('./hoje');
 
 const ESTADOS = [
   ['esperando', 'esperando seu ok'],
-  ['fila', 'na fila'],
+  ['fila', 'aprovado, sem horário'],   // pronto e aprovado, mas ainda sem dia e hora para sair
   ['agendado', 'agendado'],
   ['no_ar', 'no ar'],
 ];

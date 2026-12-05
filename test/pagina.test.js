@@ -50,10 +50,8 @@ test('rotina rápida: [todos] vira um ✅ por perfil; [geral] é uma tarefa só'
   const rot = bloco(h, 'rotina');
   const t01 = rot.itens.find(i => i.chave === 'T01');
   assert.deepStrictEqual(t01.perfis.map(p => p.id), ['sabia-nao', 'giro-60', 'varzeiro', 'e-voce', 'jararaca', 'fafito']);
-  assert.strictEqual(t01.minutos, 2 * 6);
   const t05 = rot.itens.find(i => i.chave === 'T05');
   assert.strictEqual(t05.perfis.length, 0);
-  assert.strictEqual(t05.minutos, 2);
 });
 
 test('sábado é do Fafito e tem as semanais de sábado', () => {
@@ -61,7 +59,7 @@ test('sábado é do Fafito e tem as semanais de sábado', () => {
   assert.strictEqual(h.perfilDoDia, 'fafito');
   assert.strictEqual(bloco(h, 'perfil').titulo, 'Perfil do dia: Fafito Ofertas');
   const per = bloco(h, 'periodicas');
-  for (const id of ['T20', 'T21', 'T22', 'T23']) assert.ok(per.itens.some(i => i.chave === id), 'faltou ' + id);
+  for (const id of ['T20', 'T21', 'T23']) assert.ok(per.itens.some(i => i.chave === id), 'faltou ' + id);
   assert.ok(!per.itens.some(i => i.chave === 'T24'), 'T24 é de domingo');
 });
 
@@ -132,23 +130,22 @@ test('pendências: itens do contas.yml, vencimentos perto e calendário em até 
   assert.ok(!temTitulo(p, 'Dia Y'));
 });
 
-test('soma de minutos e aviso de orçamento estourado', () => {
-  const dados = dadosReais();
-  const h = montarHoje(dados, '2026-12-02');
-  const soma = h.blocos.reduce((s, b) => s + b.itens.reduce((x, i) => x + i.minutos, 0), 0);
-  assert.strictEqual(h.totalMin, soma);
-  dados.config.orcamento_min_dia = h.totalMin;
-  assert.strictEqual(montarHoje(dados, '2026-12-02').passou, false);
-  dados.config.orcamento_min_dia = h.totalMin - 1;
-  assert.strictEqual(montarHoje(dados, '2026-12-02').passou, true);
+test('total de tarefas = número de ✅ (tarefa por perfil conta um para cada perfil)', () => {
+  const h = montarHoje(dadosReais(), '2026-12-02');
+  const n = h.blocos.reduce((s, b) => s + b.itens.reduce((x, i) => x + Math.max(1, i.perfis.length), 0), 0);
+  assert.strictEqual(h.total, n);
+  assert.ok(!('totalMin' in h), 'não existe mais conta de minutos');
 });
 
 test('página: gera com as abas, links de editar, rodapé e a data no corpo', () => {
   const r = gerar({ data: '2026-12-02', agoraTexto: '02/12/2026 às 07h00' });
   assert.ok(r.ok, r.erros.join('\n'));
-  for (const id of ['hoje', 'contas', 'perfis', 'agenda', 'seguir', 'aprendizados', 'qualidade']) {
+  for (const id of ['hoje', 'contas', 'perfis', 'agenda', 'qualidade']) {
     assert.ok(r.html.includes('<section class="aba" id="' + id + '">'), 'faltou a aba ' + id);
   }
+  // escondidas a pedido do Igor (05/12/2026)
+  for (const id of ['seguir', 'aprendizados']) assert.ok(!r.html.includes('href="#' + id + '"'), 'a aba ' + id + ' devia estar escondida');
+  assert.ok(!/\d+ min\b/.test(r.html.replace(/<style>[\s\S]*?<\/style>/, '')), 'não mostra mais minutos');
   assert.ok(r.html.includes('https://github.com/igorsantanaadm-hub/central/edit/main/dados/contas.yml'));
   assert.ok(r.html.includes('atualizado em 02/12/2026 às 07h00'));
   assert.ok(r.html.includes('data-hoje="2026-12-02"'));

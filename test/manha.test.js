@@ -5,15 +5,16 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { carregarDados } = require('../src/gerar');
 const FIXOS = require('node:path').join(__dirname, 'fixos', 'dados'); // cópia fixa: não quebra quando o Igor muda dados/
-const { montarMensagem, textoTempo } = require('../src/manha');
+const { montarMensagem } = require('../src/manha');
 
 const dadosReais = () => structuredClone(carregarDados(FIXOS));
 
-test('manhã: perfil certo do dia, tarefas, tempo e link da página', () => {
+test('manhã: perfil certo do dia, tarefas e link da página', () => {
   const m = montarMensagem(dadosReais(), '2026-12-02', 'https://exemplo.pages.dev');
   assert.ok(m.startsWith('☀️ Bom dia! Quarta, 02/12'), m);
   assert.ok(m.includes('Perfil do dia: VARzeiro'));
-  assert.match(m, /📋 \d+ tarefas · ~/);
+  assert.match(m, /📋 \d+ tarefas\n/);
+  assert.ok(!m.includes('min') && !m.includes('orçamento'), 'sem minutos na mensagem');
   assert.ok(m.trim().endsWith('👉 https://exemplo.pages.dev'));
   assert.ok(montarMensagem(dadosReais(), '2026-12-05').includes('Perfil do dia: Fafito'));
   assert.ok(montarMensagem(dadosReais(), '2026-12-06').includes('Folga'));
@@ -40,6 +41,4 @@ test('manhã: sem alertas não mostra o título "Alertas"', () => {
   dados.vencimentos = []; dados.calendario = [];
   for (const contas of Object.values(dados.contas)) for (const c of Object.values(contas)) if (c && c.status === 'falta_criar') c.status = 'criada';
   assert.ok(!montarMensagem(dados, '2026-12-02').includes('Alertas'));
-  assert.strictEqual(textoTempo(45), '45 min');
-  assert.strictEqual(textoTempo(125), '2h05');
 });

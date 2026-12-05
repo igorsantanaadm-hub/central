@@ -29,11 +29,13 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 - **`painel.yml`**: a cada push em `dados/` e 3 vezes por dia (6h17, 12h17, 18h17) → `npm test` → ler os robôs (`src/robos.js`, token `GH_LEITURA`, só leitura) → gerar → publicar só se a página mudou (`site/versao.txt`) no **Cloudflare Pages** (`wrangler pages deploy`). Não usar GitHub Pages (não publica repo privado na conta grátis).
 - **Leitura ao vivo** (`functions/api/vivo.js` → `src/vivo.js`, Cloudflare Pages Functions, grátis): ao abrir a página, o navegador pede `/api/vivo`, que lê os robôs na hora (pautas dos últimos 2 dias + execuções) e devolve as abas Agendados e Robôs; o resto vem do `vivo.json` do painel. Se falhar, ficam as abas do painel. `src/leitura.js` é o código de leitura comum (sem `fs`: roda no Actions e na Cloudflare).
 - **Métricas** (`src/metricas.js` → `cache/metricas.json` → `src/aba-metricas.js`): no mesmo passo de `src/robos.js`, lê o que cada robô grava (Jararaca: `metricas/ultimo.json` e `metricas/AAAA-MM-DD.json`; Sabia, Giro, VARzeiro, E Você? e Fafito: `dados/metricas.jsonl`; todos: `dados/seguidores.jsonl`). A central não fala com as redes nem com o Buffer: quem coleta é o robô.
-- **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia, o número de tarefas e o tempo estimado, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
+- **`avisos.yml`** (7h17): uma mensagem no Telegram com o perfil do dia e o número de tarefas, mais os alertas (vencimento em até 7 dias, robô com falha ou parado há mais de 26 h, data do calendário em até 3 dias) e o link da página.
 - Bot do Telegram: **próprio da central** (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`; cada robô tem o seu bot). Prévia de vídeo usa os bots dos robôs (`TELEGRAM_TOKEN_SABIA`, `_GIRO`, `_VARZEIRO`, `_EVOCE`, todos opcionais), porque o file_id só vale no bot que mandou o vídeo.
 
 ## A página
-- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Métricas · Agenda · Seguir · Aprendizados · Qualidade.
+- **Celular primeiro.** Abas, nesta ordem: **Hoje** · Agendados · Contas · Perfis · Robôs · Métricas · Agenda · Qualidade, em quantas linhas precisar (sem arrastar).
+  Seguir e Aprendizados estão **escondidas** desde 05/12/2026 (os arquivos `contas-alvo.yml` e `aprendizados.yml` continuam).
+- **Sem minutos** (decisão de 05/12/2026): a aba Hoje e a mensagem da manhã mostram só o número de tarefas, sem tempo nem orçamento.
 - HTML + CSS + um pouco de JS, sem framework. Rodapé: "atualizado em <data e hora>".
 - Cada aba tem um link "editar" que abre o YAML correspondente no site do GitHub.
 - Os ✅ da aba Hoje ficam guardados **no navegador** (por data, zeram no dia seguinte; sempre com try/catch). Não sincronizam entre celular e notebook. Tarefas de uma vez só (ex.: criar conta) são concluídas mudando o YAML, não pelo ✅.
@@ -42,7 +44,7 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 - Fuso: `America/Sao_Paulo`. Cron em UTC e fora da hora cheia.
 - IDs de perfil: `sabia-nao`, `giro-60`, `varzeiro`, `e-voce`, `jararaca`, `fafito`.
 - Erros: avisar no Telegram com o nome do passo que falhou. Nunca falhar em silêncio.
-- Gasto estimado de GitHub Actions: ~3 a 5 min por dia. Anotar o real em `docs/custos.md`.
+- Gasto estimado de GitHub Actions da central: ~3 a 5 min por dia. Anotar o real em `docs/custos.md`.
 
 ## Diário de bordo (obrigatório)
 Ao terminar cada tarefa: acrescente em `docs/diario.md` uma entrada com data, o que foi feito,

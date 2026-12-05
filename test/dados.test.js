@@ -13,7 +13,8 @@ const MODELOS = path.join(__dirname, 'modelos');
 // Copia dados/ para uma pasta temporária e aplica uma troca de texto num arquivo.
 function copiaEstragada(arquivo, de, para) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'central-teste-'));
-  fs.cpSync(PASTA_PADRAO, pasta, { recursive: true });
+  // parte da cópia fixa (test/fixos/dados): o teste não quebra quando o Igor muda os dados de verdade
+  fs.cpSync(path.join(__dirname, 'fixos', 'dados'), pasta, { recursive: true });
   // As listas reais podem estar vazias: os testes usam os exemplos guardados em test/modelos/
   for (const n of fs.readdirSync(MODELOS)) fs.copyFileSync(path.join(MODELOS, n), path.join(pasta, n));
   if (arquivo) {
@@ -70,7 +71,7 @@ test('tarefas.yml: id repetido, semanal sem dia e frequência errada', () => {
   let pasta = copiaEstragada('tarefas.yml', '{ id: T04,', '{ id: T01,');
   esperaErro(validarTudo(pasta), 'tarefas.yml', 'id "T01" aparece mais de uma vez');
 
-  pasta = copiaEstragada('tarefas.yml', 'frequencia: semanal, dia: sab, minutos: 40', 'frequencia: semanal, minutos: 40');
+  pasta = copiaEstragada('tarefas.yml', 'frequencia: semanal, dia: sab, registrar_em: qualidade.yml', 'frequencia: semanal, registrar_em: qualidade.yml');
   esperaErro(validarTudo(pasta), '(T20)', 'falta o campo "dia"');
 
   pasta = copiaEstragada('tarefas.yml', 'id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia',

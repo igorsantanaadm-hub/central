@@ -13,7 +13,6 @@ rodizio:
   sab: fafito     # também é o dia das tarefas semanais (qualidade, métricas, lote)
   dom: folga
 
-orcamento_min_dia: 120    # minutos por dia; a aba Hoje fica amarela se passar
 parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 
 # Robôs cuja saúde a central acompanha (só leitura). repo = "dono/nome" no GitHub.

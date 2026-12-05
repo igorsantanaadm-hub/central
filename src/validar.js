@@ -151,7 +151,7 @@ const nomeItem = (i, it, campo) => 'item ' + (i + 1) + (it && it[campo] ? ' (' +
 function validarConfig(d, f) {
   const c = ['config.yml'];
   if (!f.objeto(d, c)) return;
-  f.soCampos(d, ['rodizio', 'orcamento_min_dia', 'parado_apos_horas', 'robos'], c);
+  f.soCampos(d, ['rodizio', 'parado_apos_horas', 'robos'], c);
 
   if (f.tem(d, 'rodizio', c) && f.objeto(d.rodizio, c.concat('rodizio'))) {
     f.soCampos(d.rodizio, R.DIAS, c.concat('rodizio'));
@@ -159,7 +159,6 @@ function validarConfig(d, f) {
       if (f.tem(d.rodizio, dia, c.concat('rodizio'))) f.escolha(d.rodizio[dia], R.PERFIS.concat(R.RODIZIO_EXTRA), c.concat('rodizio', dia));
     }
   }
-  if (f.tem(d, 'orcamento_min_dia', c)) f.inteiro(d.orcamento_min_dia, c.concat('orcamento_min_dia'), 1, 1440);
   if (f.tem(d, 'parado_apos_horas', c)) f.inteiro(d.parado_apos_horas, c.concat('parado_apos_horas'), 1);
 
   if (f.tem(d, 'robos', c) && f.lista(d.robos, c.concat('robos'))) {
@@ -177,7 +176,7 @@ function validarConfig(d, f) {
 function validarTarefas(d, f) {
   const c = ['tarefas.yml'];
   if (!f.lista(d, c)) return;
-  const campos = ['id', 'titulo', 'frequencia', 'minutos', 'perfis', 'so_com_rede', 'quantidade', 'dia', 'dia_do_mes', 'registrar_em'];
+  const campos = ['id', 'titulo', 'frequencia', 'perfis', 'so_com_rede', 'quantidade', 'dia', 'dia_do_mes', 'registrar_em'];
   d.forEach((t, i) => {
     const ci = c.concat(nomeItem(i, t, 'id'));
     if (!f.objeto(t, ci)) return;
@@ -186,7 +185,6 @@ function validarTarefas(d, f) {
       f.erro(ci.concat('id'), 'id deveria ser T seguido de números, ex.: T14');
     }
     if (f.tem(t, 'titulo', ci)) f.texto(t.titulo, ci.concat('titulo'), true);
-    if (f.tem(t, 'minutos', ci)) f.inteiro(t.minutos, ci.concat('minutos'), 1, 600);
 
     if (f.tem(t, 'frequencia', ci) && f.escolha(t.frequencia, R.FREQUENCIAS, ci.concat('frequencia'))) {
       // semanal precisa do dia da semana; mensal precisa do dia do mês

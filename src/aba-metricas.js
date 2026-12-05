@@ -101,8 +101,14 @@ function cartaoComparacao(dados, perfis, data) {
   if (!comDados.length) return '';
   const linha = (rotulo, posts, anteriores) => {
     const vis = soma(posts, 'visualizacoes'), visAntes = soma(anteriores, 'visualizacoes');
-    const seta = vis !== null && visAntes ? (vis > visAntes ? ' <span class="cor-verde" title="semana anterior: ' + fmt(visAntes) + '">▲</span>'
-      : vis < visAntes ? ' <span class="cor-vermelho" title="semana anterior: ' + fmt(visAntes) + '">▼</span>' : '') : '';
+    // Comparação escrita (sem precisar passar o mouse): "▲ +18%" e, embaixo, quanto foi nos 7 dias anteriores
+    let seta = '';
+    if (vis !== null && visAntes) {
+      const variacao = Math.round((vis - visAntes) / visAntes * 100) || 0; // || 0: nunca "-0%"
+      const cor = variacao > 0 ? 'cor-verde' : variacao < 0 ? 'cor-vermelho' : '';
+      seta = '<div class="variacao ' + cor + '">' + (variacao > 0 ? '▲ +' : variacao < 0 ? '▼ ' : '= ') + variacao.toLocaleString('pt-BR') + '%</div>';
+    }
+    if (vis !== null) seta += '<div class="antes">antes: ' + fmt(visAntes) + '</div>';
     const media = vis !== null && posts.length ? vis / posts.length : null;
     return '<tr><td>' + rotulo + '</td><td class="num">' + posts.length + '</td><td class="num"><b>' + fmt(vis) + '</b>' + seta + '</td>' +
       '<td class="num">' + fmt(media) + '</td>' +
@@ -124,7 +130,7 @@ function cartaoComparacao(dados, perfis, data) {
   return '<div class="cartao"><h2><span>Comparação: últimos 7 dias</span><span class="min">' + esc(D.dataBR(de)) + ' a ' + esc(D.dataBR(data)) + '</span></h2>' +
     '<div class="grade-wrap"><table class="metricas">' + cab + linhas + '</table></div>' +
     '<details style="margin-top:.5rem"><summary class="miudo"><b>Separado por rede</b></summary><div class="grade-wrap"><table class="metricas">' + cab + porRede + '</table></div></details>' +
-    '<p class="miudo" style="margin:.4rem 0 0">Posts que saíram nesses 7 dias, com os números de hoje. ▲▼ = visualizações contra os 7 dias anteriores. ' +
+    '<p class="miudo" style="margin:.4rem 0 0">Posts que saíram nesses 7 dias, com os números de hoje. ▲▼ % = visualizações contra os 7 dias anteriores ("antes"). ' +
     'Engaj. = (curtidas + comentários + compartilhamentos + salvos) ÷ visualizações. – = a rede não informa esse número.</p></div>';
 }
 

@@ -51,19 +51,18 @@
 
   var caixas = Array.prototype.slice.call(document.querySelectorAll('input[data-chave]'));
   var feitos = lerFeitos();
-  var total = Number(document.getElementById('total-min').getAttribute('data-min')) || 0;
+  var total = caixas.length;
 
   function atualizar() {
-    var feitosMin = 0;
+    var feitas = 0;
     caixas.forEach(function (c) {
-      var marcado = c.checked;
-      if (marcado) feitosMin += Number(c.getAttribute('data-min')) || 0;
+      if (c.checked) feitas++;
       var rotulo = c.closest('label');
-      if (rotulo) rotulo.classList.toggle('feito', marcado);
+      if (rotulo) rotulo.classList.toggle('feito', c.checked);
     });
-    document.getElementById('feitos-min').textContent = feitosMin;
+    document.getElementById('feitas').textContent = feitas;
     var barra = document.getElementById('barra-feitos');
-    if (barra) barra.style.width = (total ? Math.min(100, Math.round(feitosMin * 100 / total)) : 0) + '%';
+    if (barra) barra.style.width = (total ? Math.round(feitas * 100 / total) : 0) + '%';
   }
   caixas.forEach(function (c) {
     c.checked = !!feitos[c.getAttribute('data-chave')];

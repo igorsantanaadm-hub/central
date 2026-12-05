@@ -27,13 +27,6 @@ function contarTarefas(hoje) {
   return n;
 }
 
-// "97 min" ou "2h05"
-function textoTempo(min) {
-  if (min < 60) return min + ' min';
-  const h = Math.floor(min / 60), m = min % 60;
-  return h + 'h' + String(m).padStart(2, '0');
-}
-
 // Linhas de alerta da saúde dos robôs (robos = cache/robos.json; null = não foi lido)
 function alertasRobos(dados, robos, data) {
   if (!robos) return ['⚠️ Não deu para ler a saúde dos robôs hoje'];
@@ -69,9 +62,7 @@ function montarMensagem(dados, data, pagina = PAGINA_PADRAO, robos = undefined) 
   else linhas.push('😴 Folga: só a rotina rápida');
 
   const n = contarTarefas(hoje);
-  linhas.push('📋 ' + n + (n === 1 ? ' tarefa' : ' tarefas') + ' · ~' + textoTempo(hoje.totalMin) +
-    ' (orçamento: ' + textoTempo(hoje.orcamento) + ')');
-  if (hoje.passou) linhas.push('⚠️ Passou do orçamento: escolha o que pode ficar para amanhã.');
+  linhas.push('📋 ' + n + (n === 1 ? ' tarefa' : ' tarefas'));
 
   // Alertas: os mesmos itens da aba Hoje → Pendências, só vencimentos e calendário
   const pend = hoje.blocos.find(b => b.id === 'pendencias').itens;
@@ -112,4 +103,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { alertasRobos, montarMensagem, contarTarefas, textoTempo };
+module.exports = { alertasRobos, montarMensagem, contarTarefas };

@@ -16,7 +16,6 @@ rodizio:            # perfil do dia
   sex: jararaca
   sab: fafito       # também dia das tarefas semanais (métricas e qualidade); "geral" continua valendo
   dom: folga
-orcamento_min_dia: 120
 parado_apos_horas: 26
 robos:
   - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
@@ -35,45 +34,43 @@ Catálogo de tarefas recorrentes. A aba **Hoje** monta a lista do dia assim:
    - cada item de `pendencias` em `contas.yml`;
    - vencimentos em até 7 dias; datas do calendário em até 3 dias.
 
-No topo: soma dos minutos estimados × `orcamento_min_dia` (amarelo se passar).
 
 Detalhes da regra (código em `src/hoje.js`, valores em `src/regras.js`):
 - **Rede ativa** (para `so_com_rede`) = status `criada`. Conta `falta_criar` não conta: a tarefa do X só aparece para quem já tem o X.
-- Tarefas automáticas não têm `minutos` no YAML; a estimativa fixa é: criar conta 10 min, pendência 5, vencimento 5, data do calendário 5.
+- Sem minutos (05/12/2026): a lista mostra só quantas tarefas há; nenhum arquivo tem tempo estimado.
 - Contas a criar: principais primeiro, depois as do perfil do dia, depois a ordem de sempre (perfis e redes).
 - Vencimento entra na lista quando faltam `avisar_dias_antes` dias ou menos (e continua, em vermelho, depois de vencido).
 - Mensal com `dia_do_mes` maior que o mês (ex.: 31 em novembro) cai no último dia do mês.
 - A lista é montada quando a página é gerada (data de Brasília). Se o navegador já estiver em outro dia, aparece um aviso.
 
-Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `mensal`), `minutos` (por perfil quando for por perfil), e conforme o caso `perfis` (`[todos]` ou lista), `so_com_rede` (só perfis com essa rede ativa), `quantidade`, `dia` (`seg`…`dom`), `dia_do_mes`, `registrar_em` (arquivo onde o resultado é anotado).
+Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `mensal`) e, conforme o caso `perfis` (`[todos]` ou lista), `so_com_rede` (só perfis com essa rede ativa), `quantidade`, `dia` (`seg`…`dom`), `dia_do_mes`, `registrar_em` (arquivo onde o resultado é anotado).
 
 **Catálogo inicial** (em 02/12/2026 o Igor tirou T02 "Responder comentários" e T03 "Fixar comentário": os posts ainda não têm comentários; voltam quando tiverem):
 ```yaml
 # --- Rotina rápida (todo dia, todos os perfis) ---
-- { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos], minutos: 2 }
-- { id: T02, titulo: "Responder comentários (prioridade: 1ª hora após o post)", frequencia: diaria, perfis: [todos], minutos: 5 }
-- { id: T03, titulo: "Fixar comentário com uma pergunta", frequencia: diaria, perfis: [todos], minutos: 1 }
-- { id: T04, titulo: "Repostar o vídeo nos Stories do Instagram", frequencia: diaria, perfis: [todos], minutos: 1 }
-- { id: T05, titulo: "Ver avisos de erro dos robôs no Telegram", frequencia: diaria, perfis: [geral], minutos: 2 }
+- { id: T01, titulo: "Conferir se o vídeo saiu em todas as redes", frequencia: diaria, perfis: [todos] }
+- { id: T02, titulo: "Responder comentários (prioridade: 1ª hora após o post)", frequencia: diaria, perfis: [todos] }
+- { id: T03, titulo: "Fixar comentário com uma pergunta", frequencia: diaria, perfis: [todos] }
+- { id: T04, titulo: "Repostar o vídeo nos Stories do Instagram", frequencia: diaria, perfis: [todos] }
+- { id: T05, titulo: "Ver avisos de erro dos robôs no Telegram", frequencia: diaria, perfis: [geral] }
 
 # --- Perfil do dia (rodízio) ---
-- { id: T10, titulo: "Seguir e interagir com contas-alvo (comentário útil, não só 'top')", frequencia: perfil_do_dia, quantidade: 15, minutos: 20, registrar_em: contas-alvo.yml }
-- { id: T11, titulo: "X: 2 a 3 posts ou respostas sobre assunto do momento", frequencia: perfil_do_dia, so_com_rede: x, minutos: 15 }
-- { id: T12, titulo: "Ver o que está bombando no nicho e anotar ideias de tema", frequencia: perfil_do_dia, minutos: 15 }
-- { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia, minutos: 10 }
+- { id: T10, titulo: "Seguir e interagir com contas-alvo (comentário útil, não só 'top')", frequencia: perfil_do_dia, quantidade: 15 }
+- { id: T11, titulo: "X: 2 a 3 posts ou respostas sobre assunto do momento", frequencia: perfil_do_dia, so_com_rede: x }
+- { id: T12, titulo: "Ver o que está bombando no nicho e anotar ideias de tema", frequencia: perfil_do_dia }
+- { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia }
 
 # --- Semanal ---
-- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, minutos: 40, registrar_em: qualidade.yml }
-- { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab, minutos: 20 }
-- { id: T22, titulo: "Escolher 1 teste por perfil para a próxima semana", frequencia: semanal, dia: sab, minutos: 15, registrar_em: aprendizados.yml }
-- { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab, minutos: 15 }
-- { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, minutos: 10, registrar_em: calendario.yml }
+- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, registrar_em: qualidade.yml }
+- { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab }
+- { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab }
+- { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, registrar_em: calendario.yml }
 
 # --- Mensal ---
-- { id: T30, titulo: "Saúde das contas: avisos, restrições, strikes", frequencia: mensal, dia_do_mes: 1, minutos: 20 }
-- { id: T31, titulo: "Progresso até as metas de monetização", frequencia: mensal, dia_do_mes: 1, minutos: 15 }
-- { id: T32, titulo: "Decidir se alguma rede deve ser pausada", frequencia: mensal, dia_do_mes: 1, minutos: 10, registrar_em: contas.yml }
-- { id: T33, titulo: "Revisar bios e links na bio", frequencia: mensal, dia_do_mes: 1, minutos: 15 }
+- { id: T30, titulo: "Saúde das contas: avisos, restrições, strikes", frequencia: mensal, dia_do_mes: 1 }
+- { id: T31, titulo: "Progresso até as metas de monetização", frequencia: mensal, dia_do_mes: 1 }
+- { id: T32, titulo: "Decidir se alguma rede deve ser pausada", frequencia: mensal, dia_do_mes: 1, registrar_em: contas.yml }
+- { id: T33, titulo: "Revisar bios e links na bio", frequencia: mensal, dia_do_mes: 1 }
 ```
 
 ---
@@ -203,7 +200,7 @@ Mostra a média semanal por perfil e por critério; `erro_factual: true` em verm
 ## Agendados (não é arquivo, é consulta)
 - `src/robos.js` lê pela API do GitHub (token `GH_LEITURA`, `Contents: read`), sem escrever nada, e grava `cache/robos.json` (fora do repo).
 - Sabia Não? e Giro 60: `dados/videos.jsonl` + `pautas/<id>.json` dos últimos 8 dias. Jararaca: `pautas/J*.json`. Fafito: `channels/videos_log.json`.
-- Estados: **esperando seu ok** (pauta ou vídeo sem aprovação, só dos últimos 3 dias), **na fila** (aprovado, sem horário),
+- Estados: **esperando seu ok** (pauta ou vídeo sem aprovação, só dos últimos 3 dias), **aprovado, sem horário** (estado `fila` no código: pronto e aprovado, ainda sem dia e hora),
   **agendado** (horário no futuro), **no ar** (publicado, ou horário já passou: o Buffer não volta para avisar).
 - Se um robô mudar o formato desses arquivos, ajustar `interpretarMotor`/`interpretarJararaca`/`interpretarFafito` e os testes em `test/robos.test.js`.
 - **Prévia** (só posts na fila ou agendados, de ontem em diante): Sabia/Giro = o vídeo pronto, baixado do Telegram pelo `video.file_id` da pauta

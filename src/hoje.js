@@ -56,12 +56,10 @@ function itemDaTarefa(dados, t, perfisFixos) {
     titulo: t.titulo,
     detalhe: detalheTarefa(t),
     editar: t.registrar_em || '',
-    minutos: t.minutos,
     perfis: [],
   };
   if (ids.length > 0) {
-    item.perfis = ids.map(p => ({ id: p, nome: nomePerfil(dados, p), chave: t.id + ':' + p, minutos: t.minutos }));
-    item.minutos = t.minutos * ids.length;
+    item.perfis = ids.map(p => ({ id: p, nome: nomePerfil(dados, p), chave: t.id + ':' + p }));
   }
   return item;
 }
@@ -112,7 +110,6 @@ function textoPrazo(dias, passado) {
 
 function pendencias(dados, data, perfilDoDia) {
   const itens = [];
-  const M = R.MINUTOS_AUTOMATICAS;
 
   // 1) Contas a criar (no máximo CONTAS_POR_DIA por dia)
   const criar = contasParaCriar(dados, perfilDoDia);
@@ -124,7 +121,6 @@ function pendencias(dados, data, perfilDoDia) {
         ? 'faltam ' + criar.length + ' contas no total; ao criar, mude o status no contas.yml'
         : 'ao criar, mude o status no contas.yml',
       editar: 'contas.yml',
-      minutos: M.criar_conta,
       perfis: [],
     });
   });
@@ -141,7 +137,6 @@ function pendencias(dados, data, perfilDoDia) {
           titulo: nomePerfil(dados, perfil) + ' · ' + R.REDE_NOME[rede] + ': ' + p,
           detalhe: 'quando terminar, apague do contas.yml',
           editar: 'contas.yml',
-          minutos: M.pendencia,
           perfis: [],
         });
       }
@@ -160,7 +155,6 @@ function pendencias(dados, data, perfilDoDia) {
         (v.como_renovar ? ' · como: ' + v.como_renovar : ''),
       editar: 'vencimentos.yml',
       alerta: dias < 0 ? 'vermelho' : 'amarelo',
-      minutos: M.vencimento,
       perfis: [],
     });
   }
@@ -176,7 +170,6 @@ function pendencias(dados, data, perfilDoDia) {
       titulo: 'Data especial: ' + e.titulo + ' (' + D.dataBR(e.data) + ', ' + textoPrazo(dias) + ')',
       detalhe: [quem, e.ideia ? 'ideia: ' + e.ideia : ''].filter(Boolean).join(' · '),
       editar: 'calendario.yml',
-      minutos: M.calendario,
       perfis: [],
     });
   }
@@ -223,9 +216,8 @@ function montarHoje(dados, data) {
     { id: 'periodicas', titulo: 'Semanal e mensal', aviso: periodicas.length ? '' : 'Nada para hoje.', itens: periodicas },
     { id: 'pendencias', titulo: 'Pendências', aviso: pend.length ? '' : 'Nenhuma pendência. 🎉', itens: pend },
   ];
-  for (const b of blocos) b.minutos = b.itens.reduce((s, it) => s + it.minutos, 0);
-  const totalMin = blocos.reduce((s, b) => s + b.minutos, 0);
-  const orcamento = dados.config.orcamento_min_dia;
+  // Quantos ✅ a lista tem (tarefa por perfil conta um ✅ para cada perfil)
+  const total = blocos.reduce((n, b) => n + b.itens.reduce((x, it) => x + Math.max(1, it.perfis.length), 0), 0);
 
   return {
     data,
@@ -233,9 +225,7 @@ function montarHoje(dados, data) {
     nomeDia: D.nomeDia(data),
     perfilDoDia,
     blocos,
-    totalMin,
-    orcamento,
-    passou: totalMin > orcamento,
+    total,
   };
 }
 

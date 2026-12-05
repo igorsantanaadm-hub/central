@@ -58,18 +58,11 @@ const STATUS_CURTO = { falta_criar: 'falta', criada: 'criada' };
 // (não adianta pedir post no X de um perfil que ainda não tem a conta).
 const STATUS_ATIVOS = ['criada'];
 
-// Minutos estimados das tarefas automáticas (as que vêm de outros arquivos, sem "minutos")
-const MINUTOS_AUTOMATICAS = {
-  criar_conta: 10,   // criar uma conta numa rede
-  pendencia: 5,      // um item de "pendencias" do contas.yml
-  vencimento: 5,     // renovar algo que vence
-  calendario: 5,     // pensar no post de uma data especial
-};
 // No máximo quantas contas "falta criar" entram na lista de um dia
 const CONTAS_POR_DIA = 3;
 
 module.exports = {
   PERFIS, REDES, STATUS_CONTA, DIAS, RODIZIO_EXTRA, FREQUENCIAS, PERFIS_TAREFA_EXTRA,
   VARIAVEIS, STATUS_APRENDIZADO, CRITERIOS, MOTORES_VOZ, ARQUIVOS,
-  REDE_NOME, STATUS_NOME, STATUS_CURTO, STATUS_ATIVOS, MINUTOS_AUTOMATICAS, CONTAS_POR_DIA,
+  REDE_NOME, STATUS_NOME, STATUS_CURTO, STATUS_ATIVOS, CONTAS_POR_DIA,
 };

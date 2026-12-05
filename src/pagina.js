@@ -18,7 +18,9 @@ const linkEditar = (arquivo) => 'https://github.com/' + REPO_CENTRAL + '/edit/ma
 // Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026; Métricas em 04/12/2026.
 const ABAS = [
   ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['metricas', 'Métricas'], ['agenda', 'Agenda'],
-  ['seguir', 'Seguir'], ['aprendizados', 'Aprendizados'], ['qualidade', 'Qualidade'],
+  ['qualidade', 'Qualidade'],
+  // Seguir e Aprendizados ficam escondidas (pedido do Igor em 05/12/2026): os arquivos continuam em dados/
+
 ];
 
 const { esc } = require('./html');
@@ -40,40 +42,37 @@ function itemTarefa(it) {
   if (it.perfis.length === 0) {
     // tarefa única: um ✅ só
     return '<li' + classe + '><label class="marcar">' +
-      '<input type="checkbox" data-chave="' + esc(it.chave) + '" data-min="' + it.minutos + '">' +
-      '<span><span class="tarefa-titulo">' + esc(it.titulo) + '</span> <span class="min">' + it.minutos + ' min</span>' +
+      '<input type="checkbox" data-chave="' + esc(it.chave) + '">' +
+      '<span><span class="tarefa-titulo">' + esc(it.titulo) + '</span>' +
       detalhe + '</span></label></li>';
   }
   // tarefa por perfil: um ✅ para cada perfil
   const chips = it.perfis.map(p =>
-    '<label class="chip"><input type="checkbox" data-chave="' + esc(p.chave) + '" data-min="' + p.minutos + '">' + esc(p.nome) + '</label>'
+    '<label class="chip"><input type="checkbox" data-chave="' + esc(p.chave) + '">' + esc(p.nome) + '</label>'
   ).join('');
-  return '<li' + classe + '><div><span class="tarefa-titulo">' + esc(it.titulo) + '</span> ' +
-    '<span class="min">' + it.perfis[0].minutos + ' min × ' + it.perfis.length + '</span></div>' +
+  return '<li' + classe + '><div><span class="tarefa-titulo">' + esc(it.titulo) + '</span></div>' +
     detalhe + '<div class="chips">' + chips + '</div></li>';
 }
 
 function abaHoje(h) {
   const blocos = h.blocos.map(b =>
-    '<div class="cartao"><h2><span>' + esc(b.titulo) + '</span><span class="min">' + b.minutos + ' min</span></h2>' +
+    '<div class="cartao"><h2><span>' + esc(b.titulo) + '</span>' +
+    (b.itens.length ? '<span class="min">' + b.itens.reduce((n, it) => n + Math.max(1, it.perfis.length), 0) + '</span>' : '') + '</h2>' +
     (b.aviso ? '<p class="miudo" style="margin:0 0 .3rem">' + esc(b.aviso) + '</p>' : '') +
     (b.itens.length ? '<ul class="tarefas">' + b.itens.map(itemTarefa).join('') + '</ul>' : '') +
     '</div>'
   ).join('');
 
   const nomeDia = h.nomeDia.charAt(0).toUpperCase() + h.nomeDia.slice(1);
-  const passou = h.passou
-    ? '<div class="miudo cor-amarelo">⚠️ Passou do orçamento de ' + h.orcamento + ' min. Escolha o que pode ficar para amanhã.</div>'
-    : '<div class="miudo">Orçamento do dia: ' + h.orcamento + ' min</div>';
 
   return '<section class="aba" id="hoje">' +
     cabecalho(nomeDia + ', ' + D.dataBR(h.data), ['tarefas.yml']) +
     '<div class="aviso amarelo" id="aviso-outro-dia" hidden>Esta lista é de ' + esc(D.dataBR(h.data)) +
     '. A página se refaz sozinha de tempos em tempos; recarregue mais tarde.</div>' +
-    '<div class="cartao resumo-dia' + (h.passou ? ' passou' : '') + '">' +
-    '<div class="numeros"><span><span class="grande" id="total-min" data-min="' + h.totalMin + '">' + h.totalMin + ' min</span> de tarefas hoje</span>' +
-    '<span class="miudo">feito: <b id="feitos-min">0</b> min</span></div>' +
-    passou + '<div class="barra"><div id="barra-feitos"></div></div></div>' +
+    '<div class="cartao resumo-dia">' +
+    '<div class="numeros"><span><span class="grande">' + h.total + '</span> ' + (h.total === 1 ? 'tarefa' : 'tarefas') + ' hoje</span>' +
+    '<span class="miudo">feitas: <b id="feitas">0</b></span></div>' +
+    '<div class="barra"><div id="barra-feitos"></div></div></div>' +
     blocos +
     '<p class="miudo">Os ✅ ficam guardados só neste navegador e zeram amanhã. Tarefas de uma vez só (como criar conta) ' +
     'saem da lista quando você muda o arquivo, não pelo ✅.</p>' +
@@ -311,7 +310,7 @@ function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
     '<title>Central de Planejamento</title>\n<style>\n' + css + '</style>\n</head>\n' +
     '<body data-hoje="' + esc(data) + '">\n' +
     '<header class="topo"><div class="titulo"><h1>Central · ' + esc(D.dataBR(data)) + '</h1>' +
-    '<div class="miudo">perfil do dia: <b>' + esc(nomeDoDia) + '</b> · ' + h.totalMin + ' min de tarefas</div></div>' +
+    '<div class="miudo">perfil do dia: <b>' + esc(nomeDoDia) + '</b> · ' + h.total + ' tarefas</div></div>' +
     '<nav class="abas">' + ABAS.map(([id, nome]) => '<a href="#' + id + '">' + nome + '</a>').join('') + '</nav></header>\n' +
     '<main>\n' +
     abaHoje(h) + '\n' +
@@ -321,8 +320,7 @@ function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
     abaRobos(dados, robos, data) + '\n' +
     abaMetricas(dados, metricas, data) + '\n' +
     abaAgenda(dados, data) + '\n' +
-    abaSeguir(dados, perfilDoDia) + '\n' +
-    abaAprendizados(dados) + '\n' +
+
     abaQualidade(dados) + '\n' +
     '</main>\n<footer>atualizado em ' + esc(agoraTexto) + ' (horário de Brasília)' +
     '<span id="lidos">' + (robos && robos.lido_em ? ' · robôs lidos às ' + esc(D.horaDoInstante(robos.lido_em)) : '') + '</span></footer>\n' +
