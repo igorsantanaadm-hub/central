@@ -146,3 +146,11 @@ test('leitura de um perfil: junta seguidores.jsonl e, no Jararaca, o Facebook/Ti
     assert.ok(pedidos.every(c => !/^\.|\/\./.test(c)), 'só lê caminhos normais');
   } finally { L.lerArquivo = original; }
 });
+
+test('rede "twitter" (nome do Buffer) vira "x"', () => {
+  const texto = JSON.stringify({ data: '2026-12-07T01:00:00Z', id: 'J1', rede: 'twitter', titulo: 'T', horas_no_ar: 2, numeros: { visualizacoes: 5 } });
+  const r = M.interpretarJsonl(texto);
+  assert.equal(r.posts.length, 1);
+  assert.equal(r.posts[0].rede, 'x');
+  assert.equal(r.posts[0].visualizacoes, 5);
+});

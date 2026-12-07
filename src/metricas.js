@@ -2,7 +2,7 @@
 // A central não fala com Instagram, TikTok, YouTube nem Buffer: quem coleta são os robôs.
 //
 //   Jararaca             → metricas/ultimo.json (Instagram: posts + seguidores) e metricas/AAAA-MM-DD.json (histórico)
-//                          + dados/metricas.jsonl (Facebook, TikTok e YouTube, desde 04/12/2026)
+//                          + dados/metricas.jsonl (Facebook, TikTok e YouTube, desde 04/12/2026; X desde 07/12/2026)
 //   Sabia, Giro, VARzeiro, E Você?, Fafito → dados/metricas.jsonl (uma linha por leitura de um post numa rede)
 //   Todos os robôs       → dados/seguidores.jsonl (uma linha por rede e por dia: { data, dia, rede, n }, desde 04/12/2026)
 //   Fafito               → dados/metricas.jsonl (TikTok e X pelo Buffer) e dados/seguidores.jsonl (Telegram)
@@ -37,6 +37,9 @@ const SINONIMOS = {
 };
 
 // Número de verdade (0 vale; texto, objeto e null não)
+// O Buffer chama o X de "twitter" (Jararaca grava assim); o Fafito já grava "x". Tudo vira "x".
+const nomeRede = (r) => (String(r) === 'twitter' ? 'x' : String(r));
+
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 // Tira os números de uma leitura, venha ela no formato novo ({ numeros: {...} }) ou no antigo (campos soltos)
@@ -75,9 +78,10 @@ function interpretarJsonl(texto) {
     if (!id || !x.rede) continue;
     if (x.data && (!ultima || x.data > ultima)) ultima = x.data;
     if (x.erro) continue; // ex.: "post ainda não saiu no Buffer"
-    const chave = id + '|' + x.rede;
+    const rede = nomeRede(x.rede);
+    const chave = id + '|' + rede;
     const horas = num(x.horas_no_ar) !== null ? x.horas_no_ar : num(x.idade_horas);
-    const p = porPost.get(chave) || { id, rede: x.rede, titulo: '', publicado: null, link: '' };
+    const p = porPost.get(chave) || { id, rede, titulo: '', publicado: null, link: '' };
     if (x.titulo) p.titulo = L.semEntidades(x.titulo);
     if (!p.publicado && horas !== null && horas >= 0) p.publicado = menosHoras(x.data, horas);
     if (x.link || x.permalink) p.link = x.link || x.permalink;
@@ -107,7 +111,7 @@ function interpretarSeguidores(texto) {
     const n = num(x && x.n);
     const dia = /^\d{4}-\d{2}-\d{2}$/.test(String(x && x.dia)) ? x.dia : diaBR(x && x.data);
     if (n === null || n < 0 || !dia || !x.rede) continue;
-    pontos.push({ dia, rede: String(x.rede), n });
+    pontos.push({ dia, rede: nomeRede(x.rede), n });
   }
   return juntarSeguidores([], pontos);
 }
