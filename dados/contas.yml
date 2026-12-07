@@ -39,7 +39,7 @@ varzeiro:
 e-voce:
   youtube:   { status: criada,      usuario: "@canalevocebr",             principal: true,  pendencias: [] }
   instagram: { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [] }
-  tiktok:    { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [conectado no Buffer em 07/12; falta o nome exato em buffer_auto (o robô ainda não publica)] }
+  tiktok:    { status: criada,      usuario: "@canalevoce",               principal: true,  pendencias: [conferir o 1º vídeo (o robô publica pelo Buffer desde 07/12)] }
   facebook:  { status: criada,      usuario: "61597119482468",            principal: true,  pendencias: [] }
   kwai:      { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
   x:         { status: falta_criar, usuario: "",                          principal: false, pendencias: [] }
