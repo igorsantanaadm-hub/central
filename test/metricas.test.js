@@ -154,3 +154,34 @@ test('rede "twitter" (nome do Buffer) vira "x"', () => {
   assert.equal(r.posts[0].rede, 'x');
   assert.equal(r.posts[0].visualizacoes, 5);
 });
+
+test('aba Métricas por rede: botões só das redes com números, uma vista por rede e tabela perfil × rede', () => {
+  const dados = carregarDados(path.join(__dirname, 'fixos', 'dados'));
+  const post = (id, rede, dia, vis) => ({ id, rede, titulo: 'Post ' + id, publicado: dia + 'T15:00:00.000Z', link: '', visualizacoes: vis, alcance: null, curtidas: 1, comentarios: 0, compartilhamentos: 0, salvamentos: null });
+  const metricas = {
+    lido_em: '2026-12-04T15:00:00Z',
+    perfis: {
+      'giro-60': { ok: true, coleta: true, redes: ['tiktok', 'youtube'], ultima_coleta: '2026-12-04T01:00:00Z', seguidores: [{ dia: '2026-12-04', rede: 'youtube', n: 16 }],
+        posts: [post('G1', 'tiktok', '2026-12-03', 500), post('G2', 'youtube', '2026-12-02', 50), post('G0', 'tiktok', '2026-11-25', 100)] },
+      jararaca: { ok: true, coleta: true, redes: ['instagram'], ultima_coleta: '2026-12-04T14:00:00Z', seguidores: [],
+        posts: [post('J2', 'instagram', '2026-12-02', 40)] },
+    },
+  };
+  const html = abaMetricas(dados, metricas, '2026-12-04');
+  // botões: Todas + YouTube, Instagram e TikTok (nada de Facebook nem X, que não têm números)
+  assert.ok(html.includes('data-mrede="todas"') && html.includes('data-mrede="youtube"') && html.includes('data-mrede="instagram"') && html.includes('data-mrede="tiktok"'));
+  assert.ok(!html.includes('data-mrede="facebook"') && !html.includes('data-mrede="x"'));
+  assert.ok(!/<button[^>]*data-rede=/.test(html), 'não usa data-rede (é da aba Seguir)');
+  // tabela perfil × rede: TikTok do Giro = 500 com ▲ +400% contra os 100 da semana anterior
+  assert.ok(html.includes('Perfil × rede: últimos 7 dias'));
+  assert.ok(html.includes('<b>500</b><div class="variacao cor-verde">▲ +400%</div>'));
+  // vista só do TikTok: tem o post do Giro, não tem o do Jararaca, e fica escondida até clicar
+  const vistaTikTok = html.split('<div class="vista-rede" data-mrede="tiktok" hidden>')[1].split('<div class="vista-rede"')[0];
+  assert.ok(vistaTikTok.includes('Post G1') && !vistaTikTok.includes('Post J2'));
+  assert.ok(!vistaTikTok.includes('Separado por rede'));
+  // soRede tira os outros números
+  const so = require('../src/aba-metricas').soRede(metricas.perfis, 'youtube');
+  assert.deepStrictEqual(so['giro-60'].posts.map(p => p.id), ['G2']);
+  assert.deepStrictEqual(so['giro-60'].seguidores, [{ dia: '2026-12-04', rede: 'youtube', n: 16 }]);
+  assert.deepStrictEqual(so.jararaca.posts, []);
+});

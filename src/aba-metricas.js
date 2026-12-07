@@ -4,6 +4,10 @@
 //   3. Comparação          → últimos 7 dias, perfil ao lado de perfil (visualizações, curtidas, comentários…)
 //   4. Por semana          → visualizações das últimas 8 semanas, em barrinhas
 //   5. Melhores da semana  → os 3 posts com mais visualizações de cada perfil nos últimos 7 dias
+// Por rede (pedido do Igor em 07/12/2026, opções 1 e 2 da conversa):
+//   - botões de rede no topo (Todas · YouTube · Instagram · TikTok · Facebook · X): cada botão mostra os
+//     cartões só com os números daquela rede (a página já vem com todas as vistas; o navegador só troca);
+//   - tabela "Perfil × rede" na vista Todas: visualizações dos últimos 7 dias de cada perfil em cada rede.
 // Os dados vêm de cache/metricas.json (gravado por src/robos.js com src/metricas.js).
 // "Semana" de um post = a semana em que ele SAIU (os números dele continuam crescendo depois).
 
@@ -15,6 +19,8 @@ const { avatar } = require('./aba-agendados');
 const { NUMEROS } = require('./metricas');
 
 const SEMANAS = 8;
+// redes que ganham botão e coluna, nesta ordem (as 5 redes em que os perfis publicam)
+const REDES_METRICAS = ['youtube', 'instagram', 'tiktok', 'facebook', 'x'];
 const NOME_NUM = {
   visualizacoes: 'Visualiz.', alcance: 'Alcance', curtidas: 'Curtidas', comentarios: 'Coment.',
   compartilhamentos: 'Compart.', salvamentos: 'Salvos',
@@ -94,21 +100,27 @@ function cartaoSeguidores(dados, perfis, data) {
     (sem.length ? '<p class="miudo" style="margin:.4rem 0 0">Sem número de seguidores (o robô não grava): ' + esc(sem.join(', ')) + '.</p>' : '') + '</div>';
 }
 
+// Comparação escrita (sem precisar passar o mouse): "▲ +18%" e, embaixo, quanto foi nos 7 dias anteriores
+function variacaoHtml(vis, visAntes) {
+  let seta = '';
+  if (vis !== null && visAntes) {
+    const variacao = Math.round((vis - visAntes) / visAntes * 100) || 0; // || 0: nunca "-0%"
+    const cor = variacao > 0 ? 'cor-verde' : variacao < 0 ? 'cor-vermelho' : '';
+    seta = '<div class="variacao ' + cor + '">' + (variacao > 0 ? '▲ +' : variacao < 0 ? '▼ ' : '= ') + variacao.toLocaleString('pt-BR') + '%</div>';
+  }
+  if (vis !== null) seta += '<div class="antes">antes: ' + fmt(visAntes) + '</div>';
+  return seta;
+}
+
 // ------------------------------------------------------------------ 3. comparação (últimos 7 dias)
-function cartaoComparacao(dados, perfis, data) {
+// separarRede: false na vista de uma rede só (o "Separado por rede" repetiria a mesma tabela)
+function cartaoComparacao(dados, perfis, data, separarRede = true) {
   const de = D.somarDias(data, -6), antesDe = D.somarDias(data, -13), antesAte = D.somarDias(data, -7);
   const comDados = R.PERFIS.filter(p => perfis[p] && perfis[p].posts && perfis[p].posts.length);
   if (!comDados.length) return '';
   const linha = (rotulo, posts, anteriores) => {
     const vis = soma(posts, 'visualizacoes'), visAntes = soma(anteriores, 'visualizacoes');
-    // Comparação escrita (sem precisar passar o mouse): "▲ +18%" e, embaixo, quanto foi nos 7 dias anteriores
-    let seta = '';
-    if (vis !== null && visAntes) {
-      const variacao = Math.round((vis - visAntes) / visAntes * 100) || 0; // || 0: nunca "-0%"
-      const cor = variacao > 0 ? 'cor-verde' : variacao < 0 ? 'cor-vermelho' : '';
-      seta = '<div class="variacao ' + cor + '">' + (variacao > 0 ? '▲ +' : variacao < 0 ? '▼ ' : '= ') + variacao.toLocaleString('pt-BR') + '%</div>';
-    }
-    if (vis !== null) seta += '<div class="antes">antes: ' + fmt(visAntes) + '</div>';
+    const seta = variacaoHtml(vis, visAntes);
     const media = vis !== null && posts.length ? vis / posts.length : null;
     return '<tr><td>' + rotulo + '</td><td class="num">' + posts.length + '</td><td class="num"><b>' + fmt(vis) + '</b>' + seta + '</td>' +
       '<td class="num">' + fmt(media) + '</td>' +
@@ -129,7 +141,7 @@ function cartaoComparacao(dados, perfis, data) {
   }).join('');
   return '<div class="cartao"><h2><span>Comparação: últimos 7 dias</span><span class="min">' + esc(D.dataBR(de)) + ' a ' + esc(D.dataBR(data)) + '</span></h2>' +
     '<div class="grade-wrap"><table class="metricas">' + cab + linhas + '</table></div>' +
-    '<details style="margin-top:.5rem"><summary class="miudo"><b>Separado por rede</b></summary><div class="grade-wrap"><table class="metricas">' + cab + porRede + '</table></div></details>' +
+    (separarRede ? '<details style="margin-top:.5rem"><summary class="miudo"><b>Separado por rede</b></summary><div class="grade-wrap"><table class="metricas">' + cab + porRede + '</table></div></details>' : '') +
     '<p class="miudo" style="margin:.4rem 0 0">Posts que saíram nesses 7 dias, com os números de hoje. ▲▼ % = visualizações contra os 7 dias anteriores ("antes"). ' +
     'Engaj. = (curtidas + comentários + compartilhamentos + salvos) ÷ visualizações. – = a rede não informa esse número.</p></div>';
 }
@@ -178,6 +190,68 @@ function cartaoMelhores(dados, perfis, data) {
     '<p class="miudo" style="margin:.4rem 0 0">Os 3 posts com mais visualizações de cada perfil entre os que saíram nos últimos 7 dias (cada rede conta separado).</p></div>';
 }
 
+// ------------------------------------------------------------------ por rede
+// Os mesmos perfis, só com os posts e os seguidores de uma rede
+function soRede(perfis, rede) {
+  const out = {};
+  for (const [p, m] of Object.entries(perfis || {})) {
+    out[p] = Object.assign({}, m, {
+      posts: (m.posts || []).filter(x => x.rede === rede),
+      redes: (m.redes || []).filter(r => r === rede),
+      seguidores: (m.seguidores || []).filter(x => x.rede === rede),
+    });
+  }
+  return out;
+}
+
+// Redes que têm algum número (post ou seguidor) em algum perfil: só elas ganham botão
+function redesComNumeros(perfis) {
+  const tem = new Set();
+  for (const m of Object.values(perfis || {})) {
+    for (const x of (m.posts || [])) tem.add(x.rede);
+    for (const x of (m.seguidores || [])) tem.add(x.rede);
+  }
+  return REDES_METRICAS.filter(r => tem.has(r));
+}
+
+// Tabela Perfil × rede: visualizações dos posts que saíram nos últimos 7 dias, com ▲▼ contra os 7 anteriores
+function cartaoPerfilRede(dados, perfis, data) {
+  const de = D.somarDias(data, -6), antesDe = D.somarDias(data, -13), antesAte = D.somarDias(data, -7);
+  const redes = REDES_METRICAS.filter(r => R.PERFIS.some(p => ((perfis[p] && perfis[p].posts) || []).some(x => x.rede === r)));
+  const comDados = R.PERFIS.filter(p => perfis[p] && perfis[p].posts && perfis[p].posts.length);
+  if (!redes.length || !comDados.length) return '';
+  const celula = (posts) => {
+    if (!posts.length) return '<td class="num miudo">·</td>';            // o perfil não tem números nessa rede
+    const agora = entre(posts, de, data), antes = entre(posts, antesDe, antesAte);
+    if (!agora.length) return '<td class="num miudo">0 posts</td>';
+    const vis = soma(agora, 'visualizacoes');
+    return '<td class="num"><b>' + fmt(vis) + '</b>' + variacaoHtml(vis, soma(antes, 'visualizacoes')) +
+      '<div class="antes">' + agora.length + (agora.length === 1 ? ' post' : ' posts') + '</div></td>';
+  };
+  const linhas = comDados.map(p => '<tr><td>' + avatar(dados, p) + esc(nomePerfil(dados, p)) + '</td>' +
+    redes.map(r => celula(perfis[p].posts.filter(x => x.rede === r))).join('') + '</tr>').join('');
+  const todos = R.PERFIS.flatMap(p => (perfis[p] && perfis[p].posts) || []);
+  const total = '<tr><td><b>Todos</b></td>' + redes.map(r => celula(todos.filter(x => x.rede === r))).join('') + '</tr>';
+  return '<div class="cartao"><h2><span>Perfil × rede: últimos 7 dias</span><span class="min">' + esc(D.dataBR(de)) + ' a ' + esc(D.dataBR(data)) + '</span></h2>' +
+    '<div class="grade-wrap"><table class="metricas"><tr><th>Perfil</th>' + redes.map(r => '<th class="num">' + esc(R.REDE_NOME[r] || r) + '</th>').join('') + '</tr>' +
+    linhas + total + '</table></div>' +
+    '<p class="miudo" style="margin:.4rem 0 0">Visualizações dos posts que saíram nesses 7 dias, em cada rede. ▲▼ % = contra os 7 dias anteriores. ' +
+    '· = o perfil não tem números nessa rede. Cada rede conta "visualização" do seu jeito: compare a mesma rede entre perfis.</p></div>';
+}
+
+// Cartões de uma vista (todas as redes ou uma só)
+function cartoesDaVista(dados, perfis, data, rede) {
+  if (rede === 'todas') {
+    return cartaoPerfilRede(dados, perfis, data) + cartaoComparacao(dados, perfis, data) + cartaoSemanas(dados, perfis, data) +
+      cartaoMelhores(dados, perfis, data) + cartaoSeguidores(dados, perfis, data);
+  }
+  const so = soRede(perfis, rede);
+  const temSeguidores = R.PERFIS.some(p => ((so[p] && so[p].seguidores) || []).length);
+  const corpo = cartaoComparacao(dados, so, data, false) + cartaoSemanas(dados, so, data) + cartaoMelhores(dados, so, data) +
+    (temSeguidores ? cartaoSeguidores(dados, so, data) : '');
+  return corpo || '<div class="aviso amarelo">Ainda sem números do ' + esc(R.REDE_NOME[rede] || rede) + '.</div>';
+}
+
 // ------------------------------------------------------------------ aba inteira
 function abaMetricas(dados, metricas, data) {
   const cab = '<div class="cab-aba"><h1>Métricas</h1><div></div></div>';
@@ -186,14 +260,16 @@ function abaMetricas(dados, metricas, data) {
       '<div class="aviso amarelo">As métricas ainda não foram lidas. Isso acontece quando falta o segredo GH_LEITURA ou quando a leitura falhou.</div></section>';
   }
   const perfis = metricas.perfis;
-  return '<section class="aba" id="metricas">' + cab +
-    cartaoComparacao(dados, perfis, data) +
-    cartaoSemanas(dados, perfis, data) +
-    cartaoMelhores(dados, perfis, data) +
-    cartaoSeguidores(dados, perfis, data) +
+  const redes = redesComNumeros(perfis);
+  // data-mrede (e não data-rede): os botões da aba Seguir já usam data-rede
+  const botoes = redes.length ? '<div class="filtros filtro-mrede"><button class="ativo" data-mrede="todas">Todas</button>' +
+    redes.map(r => '<button data-mrede="' + esc(r) + '">' + esc(R.REDE_NOME[r] || r) + '</button>').join('') + '</div>' : '';
+  const vistas = ['todas', ...redes].map(r => '<div class="vista-rede" data-mrede="' + esc(r) + '"' + (r === 'todas' ? '' : ' hidden') + '>' +
+    cartoesDaVista(dados, perfis, data, r) + '</div>').join('');
+  return '<section class="aba" id="metricas">' + cab + botoes + vistas +
     cartaoColeta(dados, perfis, data) +
     '<p class="miudo">Números lidos dos robôs às ' + esc(D.horaDoInstante(metricas.lido_em)) + ' de ' + esc(D.dataBR(D.diaDoInstante(metricas.lido_em))) +
     '. Cada robô coleta 1 vez por dia, então os números de hoje podem ser de ontem à noite.</p></section>';
 }
 
-module.exports = { abaMetricas, soma, engajamento, fmt };
+module.exports = { abaMetricas, soma, engajamento, fmt, soRede, redesComNumeros, REDES_METRICAS };

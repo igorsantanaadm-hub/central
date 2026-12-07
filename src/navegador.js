@@ -167,6 +167,29 @@
   }
   lerAoVivo();
 
+  // ---------------------------------------------------------- aba Métricas: botões de rede (07/12/2026)
+  // A página já traz uma vista por rede; o botão só mostra uma e esconde as outras. A escolha fica guardada.
+  var CHAVE_MREDE = 'central-metricas-rede';
+  var botoesMRede = Array.prototype.slice.call(document.querySelectorAll('.filtro-mrede button[data-mrede]'));
+  function mostrarMRede(rede) {
+    var existe = botoesMRede.some(function (b) { return b.getAttribute('data-mrede') === rede; });
+    if (!existe) rede = 'todas';
+    botoesMRede.forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-mrede') === rede); });
+    document.querySelectorAll('#metricas .vista-rede').forEach(function (v) {
+      v.hidden = v.getAttribute('data-mrede') !== rede;
+    });
+  }
+  botoesMRede.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var rede = b.getAttribute('data-mrede');
+      mostrarMRede(rede);
+      try { localStorage.setItem(CHAVE_MREDE, rede); } catch (e) { /* sem guardar: tudo bem */ }
+    });
+  });
+  var redeGuardada = 'todas';
+  try { redeGuardada = localStorage.getItem(CHAVE_MREDE) || 'todas'; } catch (e) { /* fica em Todas */ }
+  if (botoesMRede.length) mostrarMRede(redeGuardada);
+
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));
   botoes.forEach(function (b) {
