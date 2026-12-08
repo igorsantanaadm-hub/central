@@ -1,7 +1,8 @@
 # 🖥️ PAINEL — gera a página da Central e publica no Cloudflare Pages.
 # Roda sozinho:
 #   • quando você muda algo em dados/ (ou no código da página);
-#   • 3 vezes por dia: 6h17, 12h17 e 18h17 de Brasília (as abas Agendados e Robôs se atualizam
+#   • 3 vezes por dia: 6h17, 12h17 e 18h17 de Brasília, chamado pelo despertador da Cloudflare
+#     (despertador/), com o horário do GitHub como reserva 30 min depois (as abas Agendados e Robôs se atualizam
 #     sozinhas quando a página abre: função da Cloudflare em functions/api/vivo.js);
 #   • quando você clica em "Run workflow" (aba Actions → Painel).
 # Ordem: testes → ler os robôs → gerar → publicar. Se nada mudou desde a última publicação,
@@ -27,9 +28,14 @@ on:
       - 'functions/**'
       - 'test/**'
       - '.github/workflows/painel.yml'
+  # ⏰ Despertador da Cloudflare (08/12/2026): chama às 6h17, 12h17 e 18h17 na hora certa (despertador/)
+  repository_dispatch:
+    types: [despertador]
   schedule:
-    # UTC → Brasília: 9h17 = 6h17 · 15h17 = 12h17 · 21h17 = 18h17
-    - cron: '17 9,15,21 * * *'
+    # Reserva, 30 min depois do despertador (o horário do GitHub às vezes atrasa ou é pulado).
+    # Se o despertador já publicou, esta rodada vê que nada mudou e não publica de novo.
+    # UTC → Brasília: 9h47 = 6h47 · 15h47 = 12h47 · 21h47 = 18h47
+    - cron: '47 9,15,21 * * *'
   workflow_dispatch:
 
 # Nunca dois ao mesmo tempo (o último pedido vence)
@@ -160,7 +166,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$(TZ=America/Sao_Paulo date +%H)" = "06" ]; then
+          # despertador (repository_dispatch) conta como horário agendado
+          if { [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$GITHUB_EVENT_NAME" != "repository_dispatch" ]; } || [ "$(TZ=America/Sao_Paulo date +%H)" = "06" ]; then
             node src/avisar.js "ler os robôs" "a página foi publicada, mas sem os agendados de algum robô (veja o aviso vermelho na aba Agendados)."
           fi
 

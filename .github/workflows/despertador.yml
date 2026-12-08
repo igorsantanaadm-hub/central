@@ -1,0 +1,80 @@
+# ⏰ INSTALAR O DESPERTADOR — publica o Worker "central-despertador" na Cloudflare (grátis).
+# Ele chama o Painel na hora certa (6h17, 12h17, 18h17), porque o horário do GitHub às vezes atrasa ou é pulado.
+# Rode à mão uma vez (aba Actions → "Instalar o despertador (Cloudflare)" → Run workflow) e de novo
+# só se mudar algo em despertador/ ou trocar um dos segredos abaixo.
+#
+# Segredos (Settings → Secrets and variables → Actions):
+#   CF_WORKERS_TOKEN: token da Cloudflare com "Edit Cloudflare Workers" (pode ser o mesmo valor dos robôs)
+#   CF_ACCOUNT_ID:    já existe (o mesmo do Painel)
+#   GH_DISPARO:       token do GitHub (fine-grained) só com o repositório central → Contents: Read and write.
+#                     O workflow guarda uma cópia como segredo do Worker na Cloudflare (sem mostrar o valor).
+
+name: Instalar o despertador (Cloudflare)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER: wrangler@3.90.0
+
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o repositório
+        id: baixar
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node 22
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar o Worker e o segredo dele
+        id: instalar
+        working-directory: despertador
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          GH_DISPARO: ${{ secrets.GH_DISPARO }}
+        run: |
+          for s in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID GH_DISPARO; do
+            if [ -z "${!s}" ]; then
+              echo "❌ Falta um segredo: CF_WORKERS_TOKEN, CF_ACCOUNT_ID ou GH_DISPARO (Settings → Secrets and variables → Actions)."
+              exit 1
+            fi
+          done
+          npx --yes "$WRANGLER" deploy
+          # vai pela entrada padrão: o valor nunca aparece no registro
+          printf '%s' "$GH_DISPARO" | npx --yes "$WRANGLER" secret put GH_DISPARO > /dev/null
+          echo "✅ Despertador instalado: chama o Painel às 6h17, 12h17 e 18h17 (Brasília)."
+
+      - name: Testar o token (chama o Painel agora)
+        id: testar
+        env:
+          GH_DISPARO: ${{ secrets.GH_DISPARO }}
+        run: |
+          COD=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $GH_DISPARO" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/dispatches" -d '{"event_type":"despertador"}')
+          if [ "$COD" != "204" ]; then
+            echo "❌ O GitHub recusou o GH_DISPARO (HTTP $COD). Confira: só o repositório central, Contents: Read and write."
+            exit 1
+          fi
+          echo "✅ Token certo: o Painel foi chamado agora (veja a aba Actions)."
+
+      - name: Avisar no Telegram (algo falhou)
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PASSO: >-
+            ${{ steps.instalar.outcome == 'failure' && 'instalar o despertador na Cloudflare'
+            || steps.testar.outcome == 'failure' && 'testar o token GH_DISPARO'
+            || 'desconhecido' }}
+        run: node src/avisar.js "$PASSO" "o despertador da central não foi instalado ($PASSO). O Painel segue só com o horário do GitHub."

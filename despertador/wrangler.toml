@@ -1,0 +1,14 @@
+# ⏰ Despertador da central (ver despertador/worker.mjs). Instalado pelo workflow "Instalar o despertador".
+name = "central-despertador"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+# sem endereço público: o Worker só acorda pelos horários abaixo
+workers_dev = false
+
+[vars]
+GITHUB_REPO = "igorsantanaadm-hub/central"
+
+# Horários em UTC (Brasília = UTC − 3): 9h17, 15h17 e 21h17 UTC = 6h17, 12h17 e 18h17 de Brasília.
+# Se mudar aqui, mude também o comentário e o cron de reserva do painel.yml.
+[triggers]
+crons = ["17 9,15,21 * * *"]
