@@ -11,6 +11,8 @@ const D = require('./datas');
 const L = require('./leitura');
 const { abaAgendados } = require('./aba-agendados');
 const { abaRobos } = require('./aba-robos');
+const { montarHoje } = require('./hoje');
+const { abaHoje } = require('./aba-hoje');
 
 const DIAS_VIVO = 2;
 
@@ -19,9 +21,15 @@ function dadosParaVivo(dados) {
   const perfis = {};
   for (const [id, f] of Object.entries(dados.perfis || {})) perfis[id] = { nome: (f && f.nome) || id, cores: (f && f.cores) || {} };
   return {
-    config: { robos: (dados.config && dados.config.robos) || [], parado_apos_horas: dados.config && dados.config.parado_apos_horas },
+    config: { robos: (dados.config && dados.config.robos) || [], parado_apos_horas: dados.config && dados.config.parado_apos_horas,
+      rodizio: (dados.config && dados.config.rodizio) || {} },
     perfis,
     logos: dados.logos || {},
+    // aba Hoje ao vivo (09/12/2026): o que a lista do dia usa. Já aparece na página (abas Hoje e Contas), nada secreto.
+    tarefas: dados.tarefas || [],
+    contas: dados.contas || {},
+    vencimentos: dados.vencimentos || [],
+    calendario: dados.calendario || [],
   };
 }
 
@@ -71,9 +79,29 @@ async function montarAoVivo(base, token, agora = new Date().toISOString()) {
     ok: true,
     lido_em: agora,
     hora: D.horaDoInstante(agora),
-    html: { agendados: abaAgendados(dados, robos, hoje), robos: abaRobos(dados, robos, hoje) },
+    data: hoje,
+    topo: topoDeHoje(dados, hoje),
+    html: { agendados: abaAgendados(dados, robos, hoje), robos: abaRobos(dados, robos, hoje), hoje: abaDeHoje(dados, hoje, erros) },
     erros,
   };
 }
 
-module.exports = { DIAS_VIVO, dadosParaVivo, juntarPosts, montarAoVivo };
+// Aba Hoje com a data de agora (09/12/2026): o Painel às vezes não roda (o GitHub pula horários) e a página
+// ficava com a lista de ontem. vivo.json antigo, sem os dados da lista: devolve null e fica a aba da página.
+function abaDeHoje(dados, hoje, erros = []) {
+  if (!dados.tarefas || !dados.config || !dados.config.rodizio) return null;
+  try { return abaHoje(montarHoje(dados, hoje)); } catch (e) { erros.push('aba Hoje: ' + e.message); return null; }
+}
+
+// Texto do topo da página para a data de agora (igual ao de pagina.js): título e "perfil do dia · N tarefas"
+function topoDeHoje(dados, hoje) {
+  if (!dados.tarefas || !dados.config || !dados.config.rodizio) return null;
+  try {
+    const h = montarHoje(dados, hoje);
+    const p = h.perfilDoDia;
+    const nome = (dados.perfis && dados.perfis[p] && dados.perfis[p].nome) || p;
+    return { titulo: 'Central · ' + D.dataBR(hoje), linha: 'perfil do dia: ' + nome + ' · ' + h.total + ' tarefas' };
+  } catch (e) { return null; }
+}
+
+module.exports = { abaDeHoje, topoDeHoje, DIAS_VIVO, dadosParaVivo, juntarPosts, montarAoVivo };

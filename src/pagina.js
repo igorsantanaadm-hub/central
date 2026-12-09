@@ -7,6 +7,7 @@ const path = require('node:path');
 const R = require('./regras');
 const D = require('./datas');
 const { montarHoje, contasParaCriar, nomePerfil } = require('./hoje');
+const { abaHoje } = require('./aba-hoje');
 const { abaAgendados } = require('./aba-agendados');
 const { abaRobos } = require('./aba-robos');
 const { abaMetricas } = require('./aba-metricas');
@@ -34,50 +35,6 @@ function cabecalho(titulo, arquivos) {
 // Texto ou "não definido" em cinza
 const ouVazio = (v) => (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0))
   ? '<span class="vazio">não definido</span>' : esc(Array.isArray(v) ? v.join(', ') : v);
-
-// ================================================================== aba Hoje
-function itemTarefa(it) {
-  const classe = it.alerta ? ' class="alerta-' + it.alerta + '"' : '';
-  const detalhe = it.detalhe ? '<div class="miudo">' + esc(it.detalhe) + '</div>' : '';
-  if (it.perfis.length === 0) {
-    // tarefa única: um ✅ só
-    return '<li' + classe + '><label class="marcar">' +
-      '<input type="checkbox" data-chave="' + esc(it.chave) + '">' +
-      '<span><span class="tarefa-titulo">' + esc(it.titulo) + '</span>' +
-      detalhe + '</span></label></li>';
-  }
-  // tarefa por perfil: um ✅ para cada perfil
-  const chips = it.perfis.map(p =>
-    '<label class="chip"><input type="checkbox" data-chave="' + esc(p.chave) + '">' + esc(p.nome) + '</label>'
-  ).join('');
-  return '<li' + classe + '><div><span class="tarefa-titulo">' + esc(it.titulo) + '</span></div>' +
-    detalhe + '<div class="chips">' + chips + '</div></li>';
-}
-
-function abaHoje(h) {
-  const blocos = h.blocos.map(b =>
-    '<div class="cartao"><h2><span>' + esc(b.titulo) + '</span>' +
-    (b.itens.length ? '<span class="min">' + b.itens.reduce((n, it) => n + Math.max(1, it.perfis.length), 0) + '</span>' : '') + '</h2>' +
-    (b.aviso ? '<p class="miudo" style="margin:0 0 .3rem">' + esc(b.aviso) + '</p>' : '') +
-    (b.itens.length ? '<ul class="tarefas">' + b.itens.map(itemTarefa).join('') + '</ul>' : '') +
-    '</div>'
-  ).join('');
-
-  const nomeDia = h.nomeDia.charAt(0).toUpperCase() + h.nomeDia.slice(1);
-
-  return '<section class="aba" id="hoje">' +
-    cabecalho(nomeDia + ', ' + D.dataBR(h.data), ['tarefas.yml']) +
-    '<div class="aviso amarelo" id="aviso-outro-dia" hidden>Esta lista é de ' + esc(D.dataBR(h.data)) +
-    '. A página se refaz sozinha de tempos em tempos; recarregue mais tarde.</div>' +
-    '<div class="cartao resumo-dia">' +
-    '<div class="numeros"><span><span class="grande">' + h.total + '</span> ' + (h.total === 1 ? 'tarefa' : 'tarefas') + ' hoje</span>' +
-    '<span class="miudo">feitas: <b id="feitas">0</b></span></div>' +
-    '<div class="barra"><div id="barra-feitos"></div></div></div>' +
-    blocos +
-    '<p class="miudo">Os ✅ ficam guardados só neste navegador e zeram amanhã. Tarefas de uma vez só (como criar conta) ' +
-    'saem da lista quando você muda o arquivo, não pelo ✅.</p>' +
-    '</section>';
-}
 
 // ================================================================== aba Contas
 function abaContas(dados) {

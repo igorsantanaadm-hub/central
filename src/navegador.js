@@ -7,7 +7,7 @@
 (function () {
   document.documentElement.classList.add('js');
   var pagina = document.body;
-  var DATA = pagina.getAttribute('data-hoje');   // data da lista, ex.: "2026-12-02"
+  var DATA = pagina.getAttribute('data-hoje');   // data da lista, ex.: "2026-12-02" (a leitura ao vivo pode trocar)
   var CHAVE = 'central-feitos-' + DATA;           // um registro de ✅ por dia
 
   // ---------------------------------------------------------- abas
@@ -49,10 +49,8 @@
     } catch (e) { /* não deu para guardar: os ✅ valem só enquanto a página estiver aberta */ }
   }
 
-  var caixas = Array.prototype.slice.call(document.querySelectorAll('input[data-chave]'));
-  var feitos = lerFeitos();
-  var total = caixas.length;
-
+  // Vira função (09/12/2026) porque a leitura ao vivo pode trocar a aba Hoje pela lista do dia certo.
+  var caixas = [], total = 0, feitos = {};
   function atualizar() {
     var feitas = 0;
     caixas.forEach(function (c) {
@@ -60,20 +58,27 @@
       var rotulo = c.closest('label');
       if (rotulo) rotulo.classList.toggle('feito', c.checked);
     });
-    document.getElementById('feitas').textContent = feitas;
+    var nf = document.getElementById('feitas');
+    if (nf) nf.textContent = feitas;
     var barra = document.getElementById('barra-feitos');
     if (barra) barra.style.width = (total ? Math.round(feitas * 100 / total) : 0) + '%';
   }
-  caixas.forEach(function (c) {
-    c.checked = !!feitos[c.getAttribute('data-chave')];
-    c.addEventListener('change', function () {
-      if (c.checked) feitos[c.getAttribute('data-chave')] = 1;
-      else delete feitos[c.getAttribute('data-chave')];
-      gravarFeitos(feitos);
-      atualizar();
+  function ligarHoje() {
+    caixas = Array.prototype.slice.call(document.querySelectorAll('#hoje input[data-chave]'));
+    feitos = lerFeitos();
+    total = caixas.length;
+    caixas.forEach(function (c) {
+      c.checked = !!feitos[c.getAttribute('data-chave')];
+      c.addEventListener('change', function () {
+        if (c.checked) feitos[c.getAttribute('data-chave')] = 1;
+        else delete feitos[c.getAttribute('data-chave')];
+        gravarFeitos(feitos);
+        atualizar();
+      });
     });
-  });
-  atualizar();
+    atualizar();
+  }
+  ligarHoje();
 
   // Aviso quando a lista é de outro dia (a página ainda não foi refeita depois da meia-noite)
   try {
@@ -145,6 +150,27 @@
         // guarda o que você tinha escolhido (semana e perfil) para escolher de novo depois da troca
         var semana = botaoAtivo('#agendados .filtro-semana', 'data-semana');
         var perfil = botaoAtivo('#agendados .filtro-perfil', 'data-perfil');
+        // aba Hoje (09/12/2026): a página é de outro dia (o Painel não rodou) → troca pela lista de hoje
+        if (j.data && j.data !== DATA && j.html.hoje) {
+          trocarAba('hoje', j.html.hoje);
+          DATA = j.data;
+          CHAVE = 'central-feitos-' + DATA;
+          pagina.setAttribute('data-hoje', DATA);
+          ligarHoje();
+          if (j.topo) {
+            var t = document.querySelector('.topo h1');
+            if (t) t.textContent = j.topo.titulo;
+            var linha = document.querySelector('.topo .titulo .miudo');
+            if (linha) linha.textContent = j.topo.linha;
+          }
+          var marca = document.querySelector('#hoje .cab-aba');
+          if (marca) {
+            var mh = document.createElement('span');
+            mh.className = 'ao-vivo';
+            mh.textContent = '● lista de hoje · ' + j.hora;
+            marca.appendChild(mh);
+          }
+        }
         trocarAba('agendados', j.html.agendados);
         trocarAba('robos', j.html.robos);
         ligarAgendados();

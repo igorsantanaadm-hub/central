@@ -264,3 +264,20 @@ test('ao vivo: lê os robôs pela API (GitHub de mentira), devolve as duas abas 
     global.fetch = fetchAntes;
   }
 });
+
+test('ao vivo (09/12): a aba Hoje sai com a data de agora, igual à da página; vivo.json antigo fica sem ela', () => {
+  const { abaDeHoje, topoDeHoje, dadosParaVivo } = require('../src/vivo');
+  const { montarPagina } = require('../src/pagina');
+  const dados = carregarDados(FIXOS);
+  const base = dadosParaVivo(dados);
+  const aba = abaDeHoje(base, '2026-12-09');
+  assert.ok(aba.startsWith('<section class="aba" id="hoje">'));
+  assert.ok(aba.includes('09/12'), 'lista com a data de hoje');
+  // a mesma aba que a página gerada pelo Painel teria nesse dia
+  const pagina = montarPagina(dados, '2026-12-09', 'agora');
+  assert.ok(pagina.includes(aba), 'igual à aba da página do Painel');
+  assert.ok(topoDeHoje(base, '2026-12-09').titulo.includes('09/12'));
+  // vivo.json publicado antes desta mudança (sem tarefas): não troca nada
+  assert.strictEqual(abaDeHoje({ config: { robos: [] }, perfis: {} }, '2026-12-09'), null);
+  assert.ok(!JSON.stringify(base).match(/senha|token|password/i), 'nada secreto no vivo.json');
+});
