@@ -5,7 +5,8 @@
 #
 # Segredos (Settings → Secrets and variables → Actions):
 #   CF_WORKERS_TOKEN: token da Cloudflare com "Edit Cloudflare Workers" (pode ser o mesmo valor dos robôs)
-#   CF_ACCOUNT_ID:    já existe (o mesmo do Painel)
+#   (sem CF_ACCOUNT_ID: o Worker vai para a conta da Cloudflare do próprio token. O despertador só chama o GitHub,
+#    então não precisa estar na mesma conta da página. 09/12/2026: o token foi criado na conta do E Você?.)
 #   GH_DISPARO:       token do GitHub (fine-grained) só com o repositório central → Contents: Read and write.
 #                     O workflow guarda uma cópia como segredo do Worker na Cloudflare (sem mostrar o valor).
 
@@ -40,12 +41,11 @@ jobs:
         working-directory: despertador
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GH_DISPARO: ${{ secrets.GH_DISPARO }}
         run: |
-          for s in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID GH_DISPARO; do
+          for s in CLOUDFLARE_API_TOKEN GH_DISPARO; do
             if [ -z "${!s}" ]; then
-              echo "❌ Falta um segredo: CF_WORKERS_TOKEN, CF_ACCOUNT_ID ou GH_DISPARO (Settings → Secrets and variables → Actions)."
+              echo "❌ Falta um segredo: CF_WORKERS_TOKEN ou GH_DISPARO (Settings → Secrets and variables → Actions)."
               exit 1
             fi
           done
