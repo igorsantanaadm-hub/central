@@ -20,7 +20,11 @@ parado_apos_horas: 26
 robos:
   - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
   - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
+parecidos:          # opcional (10/12/2026): ideias cruzadas da aba Métricas
+  giro-60: [e-voce, jararaca, varzeiro]   # post muito acima do normal no Giro → sugere o tema para estes
+  fafito: []                              # lista vazia = não sugere nada
 ```
+`parecidos`: cada chave é um id de perfil, cada valor uma lista de outros ids (o próprio perfil não vale). Perfil fora da lista = não sugere.
 
 ---
 
@@ -61,7 +65,7 @@ Campos: `id`, `titulo`, `frequencia` (`diaria` | `perfil_do_dia` | `semanal` | `
 - { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia }
 
 # --- Semanal ---
-- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, registrar_em: qualidade.yml }
+- { id: T20, titulo: "Ler a análise da semana (aba Qualidade) e escolher 1 mudança por perfil", frequencia: semanal, dia: sab }
 - { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab }
 - { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab }
 - { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, registrar_em: calendario.yml }
@@ -174,7 +178,9 @@ Destaca os `confirmado`. Em cada perfil, mostra os aprendizados de outros perfis
 
 ---
 
-## `qualidade.yml` — histórico de qualidade
+## `qualidade.yml` — histórico de qualidade (manual, desde 10/12/2026 opcional)
+A aba Qualidade virou **Análise da semana** (seção abaixo). Este arquivo continua válido; se tiver itens, aparecem em "Notas manuais".
+
 ```yaml
 - data: 2026-12-06
   perfil: sabia-nao
@@ -187,6 +193,14 @@ Destaca os `confirmado`. Em cada perfil, mostra os aprendizados de outros perfis
 Mostra a média semanal por perfil e por critério; `erro_factual: true` em vermelho.
 
 ---
+
+## `analises/AAAA-MM-DD.json` — sugestões do Gemini (gravado pelo workflow analise.yml, não editar)
+```json
+{ "data": "2026-12-12", "gerado_em": "<ISO>", "modelo": "gemini-3.6-flash",
+  "perfis": { "giro-60": { "sugestoes": [ { "sugestao": "…", "porque": "…" } ] } } }
+```
+Até 3 sugestões por perfil, cada texto com até 280 caracteres. A página usa o arquivo mais novo. Modelos: `config.yml → analise: { modelo, modelo_reserva }` (nomes `gemini-…`).
+O resto da aba (foi bem/mal, horário, tendência, engajamento) é calculado na hora por `src/analise.js` a partir de `cache/metricas.json`.
 
 ## Saúde dos robôs (não é arquivo, é consulta)
 - API do GitHub: últimas execuções de cada workflow dos repos em `config.yml`.
@@ -216,3 +230,28 @@ Sem arquivo, o perfil aparece com as iniciais na cor primária da ficha. Para tr
 - A função lê só as pautas dos últimos `DIAS_VIVO` (2) dias, `videos.jsonl` e as execuções; junta com o `vivo.json` (`juntarPosts`): post conferido agora vale o de agora
   (herdando a prévia se ainda vai sair); post do painel que a leitura não conferiu continua. Robô que não respondeu mostra a leitura do painel com o aviso.
 - ~35 pedidos à API do GitHub por abertura (limite: 5.000/hora e 50 por acesso na Cloudflare grátis). O navegador reaproveita a resposta por 1 minuto.
+
+## Vigia de riscos (10/12/2026) — `dados/cotas.json` gravado por CADA ROBÔ (a central só lê)
+A central avisa **antes** de um perfil ficar sem vídeo. Cada robô grava, no próprio repositório, `dados/cotas.json`
+(e faz commit junto com o resto, como já faz com `dados/metricas.jsonl`). Atualizar a cada produção e quando uma cota acabar.
+```json
+{
+  "atualizado_em": "2026-12-10T15:00:00Z",
+  "cotas": [
+    { "nome": "Imagens (Cloudflare)", "usado": 5800, "limite": 10000, "unidade": "neurons",
+      "zera_em": "2026-12-11T00:00:00Z", "esgotada_em": null, "conta": "cloudflare-sabia" },
+    { "nome": "Voz (Gemini TTS)", "usado": 4, "limite": null, "unidade": "pedidos", "esgotada_em": "2026-12-10T13:00:00Z", "conta": "google-ai-studio" }
+  ],
+  "producao": { "ultima_ok": "2026-12-10T14:58:00Z", "falhas_seguidas": 0, "ultimo_erro": "" }
+}
+```
+- `usado`/`limite`: o que o robô contou hoje (limite `null` = o serviço não publica o limite; aí só `esgotada_em` vale).
+- `esgotada_em`: quando o serviço respondeu "acabou a cota" (ISO) ou `null`. `zera_em`: quando volta (se souber).
+- `conta`: nome livre da conta/chave usada. **Nunca** a chave, o token ou o e-mail. Contas iguais em robôs diferentes = cota compartilhada (a central mostra).
+- `producao.falhas_seguidas`: produções seguidas que falharam (inclusive as que o robô não marca como erro no Actions); zera quando um vídeo fica pronto.
+- `ultimo_erro`: texto curto, sem segredo (a central corta em 120 caracteres e esconde o que parecer chave).
+
+Alertas da central: cota esgotada nas últimas 24 h ou `falhas_seguidas` ≥ 2 = 🔴; cota ≥ 80% = 🟠; arquivo sem atualizar há mais de 48 h = 🟠.
+O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_em }`), que a central lê enquanto ele existir.
+
+`config.yml → vigia` (na central): por perfil, `estoque_horas` (perfil que agenda com antecedência: 🔴 se os vídeos agendados acabam em menos que isso, 🟠 em menos que o dobro) ou `sem_post_horas` (perfil do dia a dia: 🔴 se nenhum post saiu nesse tempo).

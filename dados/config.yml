@@ -13,6 +13,33 @@ rodizio:
   sab: fafito     # também é o dia das tarefas semanais (qualidade, métricas, lote)
   dom: folga
 
+# 💡 Ideias cruzadas (aba Métricas): quando um post de um perfil vai muito acima do normal,
+# o tema é sugerido para os perfis da lista dele. Lista vazia [] = não sugere nada.
+parecidos:
+  sabia-nao: []                          # curiosidades: ainda sem par
+  giro-60:   [e-voce, jararaca, varzeiro] # notícia que bombou pode virar debate, comentário ou giro da bola
+  varzeiro:  [giro-60]
+  e-voce:    [giro-60, jararaca]
+  jararaca:  [e-voce, giro-60]
+  fafito:    []                          # ofertas: tema não passa para os outros
+
+# 🤖 Análise da semana com IA (aba Qualidade, sábado de manhã): modelos do Gemini (Google AI Studio, grátis).
+# Se o Google tirar um modelo do ar, o aviso chega no Telegram: troque o nome aqui.
+analise:
+  modelo: gemini-3.6-flash
+  modelo_reserva: gemini-3.5-flash-lite
+
+# 🚨 Vigia de riscos (aba Robôs, mensagem da manhã e alerta das 18h17): avisa ANTES de um perfil ficar sem vídeo.
+#   estoque_horas  = perfil que agenda com antecedência: 🔴 se os vídeos agendados acabam em menos que isso (🟠 menos que o dobro)
+#   sem_post_horas = perfil do dia a dia: 🔴 se nenhum post saiu nesse tempo
+vigia:
+  sabia-nao: { estoque_horas: 24 }     # curiosidades, agenda dias à frente (12h/19h alternando)
+  giro-60:   { sem_post_horas: 16 }    # 7h30 e 18h30
+  varzeiro:  { sem_post_horas: 30 }    # 12h30
+  e-voce:    { sem_post_horas: 30 }    # 19h
+  jararaca:  { sem_post_horas: 30 }    # 12h e 19h
+  fafito:    { sem_post_horas: 16 }    # 12h15, 18h e 21h
+
 parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 
 # Robôs cuja saúde a central acompanha (só leitura). repo = "dono/nome" no GitHub.

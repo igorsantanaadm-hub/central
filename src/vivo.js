@@ -22,7 +22,7 @@ function dadosParaVivo(dados) {
   for (const [id, f] of Object.entries(dados.perfis || {})) perfis[id] = { nome: (f && f.nome) || id, cores: (f && f.cores) || {} };
   return {
     config: { robos: (dados.config && dados.config.robos) || [], parado_apos_horas: dados.config && dados.config.parado_apos_horas,
-      rodizio: (dados.config && dados.config.rodizio) || {} },
+      rodizio: (dados.config && dados.config.rodizio) || {}, vigia: (dados.config && dados.config.vigia) || {} },
     perfis,
     logos: dados.logos || {},
     // aba Hoje ao vivo (09/12/2026): o que a lista do dia usa. Já aparece na página (abas Hoje e Contas), nada secreto.
@@ -67,11 +67,12 @@ async function montarAoVivo(base, token, agora = new Date().toISOString()) {
       const desde = D.somarDias(hoje, -L.DIAS_ATRAS);
       const recentes = posts.filter(p => p.quando && D.diaDoInstante(p.quando) >= desde);
       recentes.forEach(p => delete p.fonte_previa); // o file_id do Telegram não vai para o navegador
-      robos.robos[perfil] = { ok: true, erro: '', posts: juntarPosts(recentes, vistos, antes.posts || []), saude };
+      // cotas: as da leitura do painel (cada pedido a mais pesa no limite grátis da Cloudflare)
+      robos.robos[perfil] = { ok: true, erro: '', posts: juntarPosts(recentes, vistos, antes.posts || []), saude, cotas: antes.cotas || null };
     } catch (e) {
       // não deu para ler agora: mostra a última leitura do painel, com o aviso
       erros.push(perfil + ': ' + e.message);
-      robos.robos[perfil] = { ok: false, erro: e.message + ' (mostrando a leitura do painel)', posts: antes.posts || [], saude };
+      robos.robos[perfil] = { ok: false, erro: e.message + ' (mostrando a leitura do painel)', posts: antes.posts || [], saude, cotas: antes.cotas || null };
     }
   }));
 

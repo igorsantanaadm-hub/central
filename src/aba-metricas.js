@@ -4,6 +4,7 @@
 //   3. Comparação          → últimos 7 dias, perfil ao lado de perfil (visualizações, curtidas, comentários…)
 //   4. Por semana          → visualizações das últimas 8 semanas, em barrinhas
 //   5. Melhores da semana  → os 3 posts com mais visualizações de cada perfil nos últimos 7 dias
+//   6. Ideias cruzadas     → post muito acima do normal vira sugestão de tema para os perfis parecidos (10/12/2026)
 // Por rede (pedido do Igor em 07/12/2026, opções 1 e 2 da conversa):
 //   - botões de rede no topo (Todas · YouTube · Instagram · TikTok · Facebook · X): cada botão mostra os
 //     cartões só com os números daquela rede (a página já vem com todas as vistas; o navegador só troca);
@@ -17,6 +18,10 @@ const { esc } = require('./html');
 const { nomePerfil } = require('./hoje');
 const { avatar } = require('./aba-agendados');
 const { NUMEROS } = require('./metricas');
+const { ideiasCruzadas, VEZES, DIAS_DESTAQUE } = require('./ideias');
+
+// link do lápis do config.yml (mesmo endereço de src/pagina.js; repetido aqui para não criar um require circular)
+const linkConfig = 'https://github.com/igorsantanaadm-hub/central/edit/main/dados/config.yml';
 
 const SEMANAS = 8;
 // redes que ganham botão e coluna, nesta ordem (as 5 redes em que os perfis publicam)
@@ -190,6 +195,28 @@ function cartaoMelhores(dados, perfis, data) {
     '<p class="miudo" style="margin:.4rem 0 0">Os 3 posts com mais visualizações de cada perfil entre os que saíram nos últimos 7 dias (cada rede conta separado).</p></div>';
 }
 
+// ------------------------------------------------------------------ 6. ideias cruzadas (10/12/2026)
+// Post que foi muito acima do normal do perfil → sugestão de tema para os perfis parecidos (src/ideias.js)
+function cartaoIdeias(dados, perfis, data) {
+  const parecidos = (dados.config && dados.config.parecidos) || {};
+  const ideias = ideiasCruzadas(perfis, parecidos, data);
+  const vezesTxt = (v) => (Math.round(v * 10) / 10).toLocaleString('pt-BR') + '×';
+  const itens = ideias.map(x => {
+    const titulo = esc(x.titulo || x.id);
+    return '<li><div class="linha-topo"><b>' + (x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + titulo + '</a>' : titulo) + '</b>' +
+      '<span class="cor-verde">' + vezesTxt(x.vezes) + '</span></div>' +
+      '<div class="miudo">' + avatar(dados, x.perfil) + esc(nomePerfil(dados, x.perfil)) + ' · ' + esc(R.REDE_NOME[x.rede] || x.rede) + ' · ' +
+      esc(D.dataBR(D.diaDoInstante(x.publicado))) + ' · 👁️ ' + fmt(x.visualizacoes) + ' (o normal é ' + fmt(x.normal) + ')</div>' +
+      '<div>➡️ tente o tema em: <b>' + esc(x.para.map(p => nomePerfil(dados, p)).join(', ')) + '</b></div></li>';
+  }).join('');
+  return '<div class="cartao"><h2>💡 Ideias cruzadas</h2>' +
+    (itens ? '<ul class="lista">' + itens + '</ul>'
+      : '<p class="miudo">Nenhum post passou de ' + VEZES + '× o normal do perfil nos últimos ' + DIAS_DESTAQUE + ' dias.</p>') +
+    '<p class="miudo" style="margin:.4rem 0 0">Posts dos últimos ' + DIAS_DESTAQUE + ' dias com pelo menos ' + VEZES + '× as visualizações normais do perfil naquela rede ' +
+    '(normal = o post do meio dos últimos 30 dias). O tema que funcionou num perfil pode funcionar nos parecidos. ' +
+    'Quem é parecido com quem: <a href="' + esc(linkConfig) + '" target="_blank" rel="noopener">parecidos no config.yml</a>.</p></div>';
+}
+
 // ------------------------------------------------------------------ por rede
 // Os mesmos perfis, só com os posts e os seguidores de uma rede
 function soRede(perfis, rede) {
@@ -243,7 +270,7 @@ function cartaoPerfilRede(dados, perfis, data) {
 function cartoesDaVista(dados, perfis, data, rede) {
   if (rede === 'todas') {
     return cartaoPerfilRede(dados, perfis, data) + cartaoComparacao(dados, perfis, data) + cartaoSemanas(dados, perfis, data) +
-      cartaoMelhores(dados, perfis, data) + cartaoSeguidores(dados, perfis, data);
+      cartaoMelhores(dados, perfis, data) + cartaoIdeias(dados, perfis, data) + cartaoSeguidores(dados, perfis, data);
   }
   const so = soRede(perfis, rede);
   const temSeguidores = R.PERFIS.some(p => ((so[p] && so[p].seguidores) || []).length);

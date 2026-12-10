@@ -12,3 +12,5 @@ Regra: custo zero, nada que exija cartão de crédito.
 | Wrangler 3.90.0 (ferramenta oficial da Cloudflare, roda só no Actions via npx) | código aberto | sem limite | 02/12/2026 |
 | YouTube Data API v3 (inscritos de cada canal, lida pelos robôs, não pela central) | grátis (projeto no Google Cloud, sem cartão; chave YOUTUBE_API_KEY nos Secrets de cada robô) | 10.000 unidades/dia por projeto; os 5 robôs usam ~5/dia | 04/12/2026 |
 | GitHub Actions — workflow "Jararaca Métricas" (novo, no robô Jararaca) | grátis (mesma conta) | ~1 min/dia = ~30 min/mês, somando nos 2.000 min/mês da conta | 04/12/2026 |
+| Gemini API (Google AI Studio) — análise da semana (`analise.yml`, aba Qualidade) | grátis (sem cartão; segredo GEMINI_API_KEY na central) | cota grátis por modelo (pedidos por dia/minuto); a central faz **1 pedido por semana** (até 2 com o modelo reserva) | 10/12/2026 |
+| GitHub Actions — workflow "Análise da semana" | grátis (mesma conta) | ~1–2 min/semana = ~6 min/mês | 10/12/2026 |

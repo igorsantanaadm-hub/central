@@ -92,15 +92,17 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
   await Promise.all((config.robos || []).map(async ({ perfil, repo }) => {
     // Saúde: lida à parte (se os posts falharem, a saúde aparece do mesmo jeito, e vice-versa)
     const saude = await L.lerSaude(repo, token, resultado.lido_em, config.parado_apos_horas);
+    // cotas que o robô anota (vigia de riscos, 10/12/2026); nunca dá erro
+    const cotas = await L.lerCotas(repo, token);
     try {
       // guarda só o que interessa ao calendário (últimos dias e futuro)
       const desde = D.somarDias(hoje, -DIAS_ATRAS);
       const posts = (await L.lerRobo(perfil, repo, token, hoje)).posts.filter(p => p.quando && D.diaDoInstante(p.quando) >= desde);
       if (previas) await buscarPrevias(perfil, repo, posts, token, hoje);
       else posts.forEach(p => delete p.fonte_previa);
-      resultado.robos[perfil] = { ok: true, erro: '', posts, saude };
+      resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas };
     } catch (e) {
-      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude };
+      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude, cotas };
     }
   }));
   return resultado;
@@ -121,6 +123,13 @@ if (require.main === module) {
     if (!token) {
       console.log('❌ Falta o segredo GH_LEITURA (token do GitHub só de leitura). A página sai sem os agendados.');
       process.exit(1);
+    }
+    // --so-metricas: só os números (análise da semana, analise.yml). Não lê pautas nem baixa vídeos.
+    if (process.argv.includes('--so-metricas')) {
+      const m = await lerMetricas(token);
+      fs.writeFileSync(ARQUIVO_METRICAS, JSON.stringify(m));
+      for (const [perfil, x] of Object.entries(m.perfis)) if (x.coleta) console.log((x.ok ? '📊 ' : '⚠️ ') + perfil + ': ' + (x.ok ? x.posts.length + ' posts' : x.erro));
+      return;
     }
     const config = yaml.load(fs.readFileSync(path.join(__dirname, '..', 'dados', 'config.yml'), 'utf8'), { schema: yaml.CORE_SCHEMA });
     // --sem-previas: só para a mensagem da manhã (não precisa baixar vídeos)

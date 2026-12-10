@@ -17,6 +17,7 @@ const { montarPagina } = require('./pagina');
 const { lerCache, lerCacheMetricas, PASTA_PREVIAS } = require('./robos');
 const { dadosParaVivo } = require('./vivo');
 const crypto = require('node:crypto');
+const { lerUltimaAnalise } = require('./analise-ia');
 
 const PASTA_SITE = path.join(__dirname, '..', 'site');
 
@@ -73,13 +74,29 @@ function copiarPasta(origem, destino) {
   return copiados;
 }
 
+// Arquivos do "app" da Central (ícones e manifest, em src/app/): vão soltos na raiz de site/.
+// Diferente de copiarPasta, não apaga nada do destino (site/ tem a página e as outras pastas).
+const PASTA_APP = path.join(__dirname, 'app');
+function copiarApp(destino) {
+  const copiados = [];
+  for (const a of fs.readdirSync(PASTA_APP).sort()) {
+    const bytes = fs.readFileSync(path.join(PASTA_APP, a));
+    fs.writeFileSync(path.join(destino, a), bytes);
+    copiados.push(a, bytes);
+  }
+  return copiados;
+}
+
 // Confere, lê e monta. Devolve { ok, erros, html }.
 // robos: undefined = lê cache/robos.json (se existir); null = sem agendados.
 // metricas: undefined = lê cache/metricas.json (se existir); null = sem métricas.
-function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos, metricas } = {}) {
+// analiseIA: undefined = lê a última de analises/; null = sem sugestões do Gemini.
+function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos, metricas, analiseIA } = {}) {
   const erros = validarTudo(pasta);
   if (erros.length) return { ok: false, erros, html: '' };
   const dados = carregarDados(pasta);
+  // sugestões do Gemini (analises/, workflow analise.yml): não fazem parte de dados/, por isso entram aqui
+  dados.analiseIA = analiseIA === undefined ? lerUltimaAnalise() : analiseIA;
   const lidos = robos === undefined ? lerCache() : robos;
   const numeros = metricas === undefined ? lerCacheMetricas() : metricas;
   const html = montarPagina(dados, data, agoraTexto, lidos, numeros);
@@ -131,9 +148,10 @@ if (require.main === module) {
   fs.writeFileSync(path.join(PASTA_SITE, 'vivo.json'), vivo);
   const extras = copiarPasta(path.join(PASTA_PADRAO, 'logos'), path.join(PASTA_SITE, 'logos'))
     .concat(copiarPasta(PASTA_PREVIAS, path.join(PASTA_SITE, 'previas')))
+    .concat(copiarApp(PASTA_SITE))
     .concat(['vivo.json', vivo], codigoDoSite());
   fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), versaoDaPagina(r.html, extras) + '\n');
   console.log('✅ Página gerada para ' + D.nomeDia(data) + ', ' + D.dataBR(data, true) + ': site/index.html (' + Math.round(r.html.length / 1024) + ' KB)');
 }
 
-module.exports = { gerar, carregarDados, versaoDaPagina };
+module.exports = { gerar, carregarDados, versaoDaPagina, PASTA_APP };

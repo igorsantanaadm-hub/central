@@ -171,6 +171,22 @@ jobs:
             node src/avisar.js "ler os robôs" "a página foi publicada, mas sem os agendados de algum robô (veja o aviso vermelho na aba Agendados)."
           fi
 
+      - name: Alerta da tarde (vigia de riscos)
+        # 10/12/2026: às 18h17 (despertador), se algum perfil está em 🔴 (vai ficar sem vídeo, cota esgotada,
+        # produções falhando), avisa na hora. A reserva das 18h47 não repete. De manhã quem avisa é o Avisos.
+        if: always() && steps.robos.outcome == 'success'
+        continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          AGORA=$(TZ=America/Sao_Paulo date +%H%M)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$AGORA" -ge 1800 ] && [ "$AGORA" -lt 1845 ]; }; then
+            node src/avisar-riscos.js
+          else
+            echo "Fora do horário do alerta da tarde (18h00–18h44)."
+          fi
+
       - name: Avisar no Telegram (leitura ao vivo não respondeu)
         if: steps.conferir.outcome == 'failure' && !failure()
         env:

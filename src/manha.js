@@ -16,6 +16,7 @@ const { carregarDados } = require('./gerar');
 const { enviar } = require('./avisar');
 const { lerCache } = require('./robos');
 const { quando } = require('./aba-robos');
+const { calcularRiscos } = require('./riscos');
 
 // Endereço da página (o mesmo projeto do painel.yml). O workflow pode trocar pela variável PAGINA.
 const PAGINA_PADRAO = 'https://central-p7k3x9.pages.dev';
@@ -45,6 +46,10 @@ function alertasRobos(dados, robos, data) {
     } else if (s.estado === 'erro') {
       linhas.push('⚠️ Robô ' + nome + ': não deu para ler a saúde');
     }
+  }
+  // vigia de riscos (10/12/2026): vai ficar sem vídeo? cota acabando?
+  for (const r of calcularRiscos(dados, robos, robos.lido_em).riscos) {
+    linhas.push((r.nivel === 'vermelho' ? '🔴 ' : '🟠 ') + nomePerfil(dados, r.perfil) + ': ' + r.texto);
   }
   return linhas;
 }

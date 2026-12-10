@@ -11,6 +11,7 @@ const { abaHoje } = require('./aba-hoje');
 const { abaAgendados } = require('./aba-agendados');
 const { abaRobos } = require('./aba-robos');
 const { abaMetricas } = require('./aba-metricas');
+const { abaQualidade } = require('./aba-qualidade');
 
 // Endereço para editar um arquivo de dados/ no site do GitHub (abre direto no lápis)
 const REPO_CENTRAL = 'igorsantanaadm-hub/central';
@@ -213,44 +214,6 @@ function abaAprendizados(dados) {
     '</section>';
 }
 
-// ================================================================== aba Qualidade
-function abaQualidade(dados) {
-  const regs = (dados.qualidade || []).slice().sort((a, b) => b.data.localeCompare(a.data));
-  const media = (l) => l.length ? Math.round(l.reduce((s, x) => s + x, 0) / l.length * 10) / 10 : null;
-  const fmt = (m) => m === null ? '–' : '<span' + (m < 3 ? ' class="nota-baixa"' : '') + '>' + String(m).replace('.', ',') + '</span>';
-  const curto = { gancho: 'Gan.', legenda: 'Leg.', audio: 'Áudio', imagem: 'Img.', fonte: 'Fonte', variacao: 'Var.' };
-
-  // Média por semana (segunda a domingo), por perfil e por critério
-  const semanas = [...new Set(regs.map(q => D.segundaDaSemana(q.data)))].sort().reverse();
-  const tabelas = semanas.map(sem => {
-    const daSemana = regs.filter(q => D.segundaDaSemana(q.data) === sem);
-    const linhas = R.PERFIS.filter(p => daSemana.some(q => q.perfil === p)).map(p => {
-      const qs = daSemana.filter(q => q.perfil === p);
-      const porCrit = R.CRITERIOS.map(c => media(qs.map(q => q.notas[c])));
-      const geral = media(porCrit.filter(x => x !== null));
-      return '<tr><td>' + esc(nomePerfil(dados, p)) + ' <span class="miudo">(' + qs.length + ')</span></td>' + porCrit.map(fmt).map(x => '<td>' + x + '</td>').join('') + '<td><b>' + fmt(geral) + '</b></td></tr>';
-    }).join('');
-    return '<div class="cartao"><h2>Semana de ' + esc(D.dataBR(sem)) + ' a ' + esc(D.dataBR(D.somarDias(sem, 6))) + '</h2>' +
-      '<div class="grade-wrap"><table class="notas"><tr><th>Perfil</th>' + R.CRITERIOS.map(c => '<th>' + curto[c] + '</th>').join('') + '<th>Méd.</th></tr>' + linhas + '</table></div></div>';
-  }).join('');
-
-  const erros = regs.filter(q => q.erro_factual);
-  const listaErros = erros.length ? '<div class="aviso vermelho"><b>❌ Erro factual em ' + erros.length + ' vídeo(s):</b><ul style="margin:.3rem 0 0;padding-left:1.1rem">' +
-    erros.map(q => '<li>' + esc(D.dataBR(q.data)) + ' · ' + esc(nomePerfil(dados, q.perfil)) + ' · ' + esc(q.video) + (q.observacao ? ': ' + esc(q.observacao) : '') + '</li>').join('') + '</ul></div>' : '';
-
-  const ultimos = regs.slice(0, 15).map(q => '<li' + (q.erro_factual ? ' class="cor-vermelho"' : '') + '><div class="linha-topo"><b>' + esc(q.video) + '</b><span class="miudo">' +
-    esc(D.dataBR(q.data)) + ' · ' + esc(nomePerfil(dados, q.perfil)) + '</span></div>' +
-    '<div class="miudo">' + R.CRITERIOS.map(c => curto[c] + ' ' + q.notas[c]).join(' · ') + (q.erro_factual ? ' · ERRO FACTUAL' : '') + '</div>' +
-    (q.observacao ? '<div class="miudo">' + esc(q.observacao) + '</div>' : '') + '</li>').join('');
-
-  return '<section class="aba" id="qualidade">' + cabecalho('Qualidade', ['qualidade.yml']) +
-    (regs.length ? '' : '<p class="miudo">Nenhuma checagem registrada.</p>') +
-    listaErros + tabelas +
-    (ultimos ? '<div class="cartao"><h2>Últimas checagens</h2><ul class="lista">' + ultimos + '</ul>' +
-      '<p class="miudo" style="margin:.4rem 0 0">Notas de 1 a 5. Em vermelho: média abaixo de 3. Var. = quanto o vídeo difere dos anteriores.</p></div>' : '') +
-    '</section>';
-}
-
 // ================================================================== página inteira
 // dados = tudo de dados/ já lido; data = "2026-12-02"; agoraTexto = "02/12/2026 às 14h05"
 // robos = cache/robos.json lido (null = sem leitura dos robôs); metricas = cache/metricas.json lido (null = sem)
@@ -264,10 +227,19 @@ function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
   return '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<meta name="robots" content="noindex, nofollow">\n' +
+    // Central como app no celular (10/12/2026): ícone, cor da barra e manifest (arquivos de src/app/)
+    '<link rel="manifest" href="manifest.webmanifest">\n' +
+    '<link rel="icon" type="image/png" href="favicon-48.png">\n' +
+    '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n' +
+    '<meta name="theme-color" content="#151b2b">\n' +
+    '<meta name="mobile-web-app-capable" content="yes">\n' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
+    '<meta name="apple-mobile-web-app-title" content="Central">\n' +
     '<title>Central de Planejamento</title>\n<style>\n' + css + '</style>\n</head>\n' +
     '<body data-hoje="' + esc(data) + '">\n' +
-    '<header class="topo"><div class="titulo"><h1>Central · ' + esc(D.dataBR(data)) + '</h1>' +
-    '<div class="miudo">perfil do dia: <b>' + esc(nomeDoDia) + '</b> · ' + h.total + ' tarefas</div></div>' +
+    '<header class="topo"><div class="titulo"><img class="marca" src="icone-192.png" alt="" width="36" height="36">' +
+    '<div><h1>Central · ' + esc(D.dataBR(data)) + '</h1>' +
+    '<div class="miudo">perfil do dia: <b>' + esc(nomeDoDia) + '</b> · ' + h.total + ' tarefas</div></div></div>' +
     '<nav class="abas">' + ABAS.map(([id, nome]) => '<a href="#' + id + '">' + nome + '</a>').join('') + '</nav></header>\n' +
     '<main>\n' +
     abaHoje(h) + '\n' +
@@ -278,7 +250,7 @@ function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
     abaMetricas(dados, metricas, data) + '\n' +
     abaAgenda(dados, data) + '\n' +
 
-    abaQualidade(dados) + '\n' +
+    abaQualidade(dados, metricas, data, perfilDoDia) + '\n' +
     '</main>\n<footer>atualizado em ' + esc(agoraTexto) + ' (horário de Brasília)' +
     '<span id="lidos">' + (robos && robos.lido_em ? ' · robôs lidos às ' + esc(D.horaDoInstante(robos.lido_em)) : '') + '</span></footer>\n' +
     '<script>\n' + js + '</script>\n</body>\n</html>\n';

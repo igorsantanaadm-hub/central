@@ -1,0 +1,23 @@
+<!-- Ícone da Central: um centro (a central) ligado aos 6 perfis, na ordem do rodízio,
+     começando no alto e seguindo no sentido do relógio:
+     Sabia Não? (seg) · Giro 60 (ter) · VARzeiro (qua) · E Você? (qui) · Jararaca (sex) · Fafito (sáb).
+     Cada bolinha tem a cor principal da ficha do perfil. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#151b2b"/>
+  <g stroke="#ffffff" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round">
+    <line x1="256" y1="256" x2="256" y2="106"/>
+    <line x1="256" y1="256" x2="386" y2="181"/>
+    <line x1="256" y1="256" x2="386" y2="331"/>
+    <line x1="256" y1="256" x2="256" y2="406"/>
+    <line x1="256" y1="256" x2="126" y2="331"/>
+    <line x1="256" y1="256" x2="126" y2="181"/>
+  </g>
+  <circle cx="256" cy="106" r="44" fill="#FF6B4A"/>
+  <circle cx="386" cy="181" r="44" fill="#E63946"/>
+  <circle cx="386" cy="331" r="44" fill="#16A34A"/>
+  <circle cx="256" cy="406" r="44" fill="#19B5A9"/>
+  <circle cx="126" cy="331" r="44" fill="#FEC901"/>
+  <circle cx="126" cy="181" r="44" fill="#C2410C"/>
+  <circle cx="256" cy="256" r="64" fill="#4c8dff"/>
+  <circle cx="256" cy="256" r="26" fill="#151b2b"/>
+</svg>

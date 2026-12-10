@@ -151,7 +151,40 @@ const nomeItem = (i, it, campo) => 'item ' + (i + 1) + (it && it[campo] ? ' (' +
 function validarConfig(d, f) {
   const c = ['config.yml'];
   if (!f.objeto(d, c)) return;
-  f.soCampos(d, ['rodizio', 'parado_apos_horas', 'robos'], c);
+  f.soCampos(d, ['rodizio', 'parado_apos_horas', 'robos', 'parecidos', 'analise', 'vigia'], c);
+
+  // vigia (opcional, 10/12/2026): { perfil: { estoque_horas | sem_post_horas } }
+  if ('vigia' in d && f.objeto(d.vigia, c.concat('vigia'))) {
+    f.soCampos(d.vigia, R.PERFIS, c.concat('vigia'));
+    for (const [p, regra] of Object.entries(d.vigia)) {
+      const cp = c.concat('vigia', p);
+      if (!f.objeto(regra, cp)) continue;
+      f.soCampos(regra, ['estoque_horas', 'sem_post_horas'], cp);
+      for (const k of ['estoque_horas', 'sem_post_horas']) if (k in regra) f.inteiro(regra[k], cp.concat(k), 1);
+    }
+  }
+
+  // analise (opcional, 10/12/2026): modelos do Gemini da análise da semana
+  if ('analise' in d && f.objeto(d.analise, c.concat('analise'))) {
+    f.soCampos(d.analise, ['modelo', 'modelo_reserva'], c.concat('analise'));
+    for (const k of ['modelo', 'modelo_reserva']) {
+      if (k in d.analise && d.analise[k] !== null && !/^gemini-[a-z0-9.\-]+$/.test(String(d.analise[k]))) {
+        f.erro(c.concat('analise', k), 'deveria ser um nome de modelo do Gemini, ex.: gemini-3.6-flash');
+      }
+    }
+  }
+
+  // parecidos (opcional, 10/12/2026): { perfil: [outros perfis] } para as ideias cruzadas
+  if ('parecidos' in d && f.objeto(d.parecidos, c.concat('parecidos'))) {
+    f.soCampos(d.parecidos, R.PERFIS, c.concat('parecidos'));
+    for (const [p, lista] of Object.entries(d.parecidos)) {
+      const cp = c.concat('parecidos', p);
+      if (!f.lista(lista, cp)) continue;
+      for (const outro of lista) {
+        if (f.escolha(outro, R.PERFIS, cp) && outro === p) f.erro(cp, 'o perfil não pode ser parecido com ele mesmo');
+      }
+    }
+  }
 
   if (f.tem(d, 'rodizio', c) && f.objeto(d.rodizio, c.concat('rodizio'))) {
     f.soCampos(d.rodizio, R.DIAS, c.concat('rodizio'));

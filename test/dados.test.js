@@ -147,3 +147,22 @@ test('contas.yml vazio não passa (é o coração da página)', () => {
   fs.writeFileSync(path.join(pasta, 'contas.yml'), '# vazio\n');
   esperaErro(validarTudo(pasta), 'contas.yml', 'deveria ser um bloco');
 });
+
+test('config.yml: parecidos com perfil inexistente ou o próprio perfil', () => {
+  const pasta = copiaEstragada('config.yml', 'parado_apos_horas:', 'parecidos:\n  giro-60: [giro-60, gir0-60]\nparado_apos_horas:');
+  const erros = validarTudo(pasta);
+  esperaErro(erros, 'config.yml', 'parecidos', 'giro-60', 'ele mesmo');
+  esperaErro(erros, 'config.yml', 'parecidos', 'gir0-60');
+});
+
+test('config.yml: analise.modelo precisa ser um nome de modelo do Gemini', () => {
+  const pasta = copiaEstragada('config.yml', 'parado_apos_horas:', 'analise:\n  modelo: chatgpt\nparado_apos_horas:');
+  esperaErro(validarTudo(pasta), 'config.yml', 'analise', 'modelo', 'Gemini');
+});
+
+test('config.yml: vigia com campo errado e número inválido', () => {
+  const pasta = copiaEstragada('config.yml', 'parado_apos_horas:', 'vigia:\n  sabia-nao: { estoque_hora: 24 }\n  giro-60: { sem_post_horas: -3 }\nparado_apos_horas:');
+  const erros = validarTudo(pasta);
+  esperaErro(erros, 'config.yml', 'vigia', 'sabia-nao', 'estoque_hora');
+  esperaErro(erros, 'config.yml', 'vigia', 'giro-60', 'sem_post_horas');
+});

@@ -185,3 +185,50 @@ test('aba Métricas por rede: botões só das redes com números, uma vista por 
   assert.deepStrictEqual(so['giro-60'].seguidores, [{ dia: '2026-12-04', rede: 'youtube', n: 16 }]);
   assert.deepStrictEqual(so.jararaca.posts, []);
 });
+
+// ------------------------------------------------------------------ ideias cruzadas (10/12/2026)
+const { ideiasCruzadas, mediana } = require('../src/ideias');
+
+// post de mentira: saiu em "dia" ao meio-dia de Brasília
+const post = (id, rede, dia, vis) => ({ id, rede, titulo: 'Post ' + id, publicado: dia + 'T15:00:00.000Z', link: '', visualizacoes: vis });
+
+test('ideias cruzadas: post com 2× o normal vira ideia para os parecidos', () => {
+  const perfis = {
+    'giro-60': { posts: [
+      post('G1', 'youtube', '2026-12-01', 100), post('G2', 'youtube', '2026-12-03', 80), post('G3', 'youtube', '2026-12-05', 120),
+      post('G4', 'youtube', '2026-12-07', 90), post('G5', 'youtube', '2026-12-08', 400),   // 400 ÷ normal 100 = 4×
+      post('G5', 'tiktok', '2026-12-08', 999),                                               // TikTok com poucos posts: não conta
+    ] },
+    fafito: { posts: [post('F1', 'tiktok', '2026-12-01', 10), post('F2', 'tiktok', '2026-12-02', 10), post('F3', 'tiktok', '2026-12-03', 10), post('F4', 'tiktok', '2026-12-04', 900)] },
+  };
+  const ideias = ideiasCruzadas(perfis, { 'giro-60': ['varzeiro', 'giro-60'], fafito: [] }, '2026-12-10');
+  assert.strictEqual(ideias.length, 1, 'Fafito tem lista vazia: não sugere');
+  const i = ideias[0];
+  assert.strictEqual(i.id, 'G5');
+  assert.strictEqual(i.rede, 'youtube');
+  assert.strictEqual(i.normal, 100);
+  assert.strictEqual(i.vezes, 4);
+  assert.deepStrictEqual(i.para, ['varzeiro'], 'o próprio perfil sai da lista');
+});
+
+test('ideias cruzadas: post antigo, número pequeno e perfil sem parecidos ficam de fora', () => {
+  const perfis = { 'e-voce': { posts: [
+    post('E1', 'instagram', '2026-11-20', 400),  // forte, mas saiu há mais de 14 dias
+    post('E2', 'instagram', '2026-12-02', 10), post('E3', 'instagram', '2026-12-03', 12), post('E4', 'instagram', '2026-12-04', 11),
+    post('E5', 'instagram', '2026-12-05', 40),   // 3,6× o normal, mas menos de 50 visualizações
+  ] } };
+  assert.deepStrictEqual(ideiasCruzadas(perfis, { 'e-voce': ['giro-60'] }, '2026-12-10'), []);
+  assert.deepStrictEqual(ideiasCruzadas(perfis, {}, '2026-12-10'), []);
+  assert.strictEqual(mediana([5, 1, 3]), 3);
+  assert.strictEqual(mediana([1, 2, 3, 4]), 2.5);
+});
+
+test('aba Métricas mostra o cartão de ideias cruzadas', () => {
+  const dados = carregarDados(path.join(__dirname, 'fixos', 'dados'));
+  dados.config.parecidos = { 'giro-60': ['varzeiro'] };
+  const posts = [100, 80, 120, 90].map((v, n) => post('G' + n, 'youtube', '2026-12-0' + (n + 2), v)).concat(post('GX', 'youtube', '2026-12-08', 500));
+  const html = abaMetricas(dados, { lido_em: '2026-12-10T12:00:00Z', perfis: { 'giro-60': { ok: true, coleta: true, redes: ['youtube'], posts, seguidores: [] } } }, '2026-12-10');
+  assert.ok(html.includes('Ideias cruzadas'));
+  assert.ok(html.includes('Post GX'));
+  assert.ok(html.includes('tente o tema em: <b>VARzeiro</b>'));
+});

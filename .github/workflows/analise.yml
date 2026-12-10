@@ -1,0 +1,96 @@
+# 🤖 ANÁLISE DA SEMANA — sugestões do Gemini para cada perfil (aprovada pelo Igor em 10/12/2026).
+# Roda sozinho todo sábado às 8h47 de Brasília, ou quando você clica em "Run workflow" (aba Actions → Análise da semana).
+# Ordem: testes → ler os números dos robôs (só leitura) → pedir as sugestões ao Gemini → guardar em analises/
+# → chamar o Painel para publicar. Se algum passo falhar, chega um aviso no Telegram dizendo qual.
+# A página continua mostrando a análise sem IA (camada 1) mesmo se este workflow falhar.
+#
+# Segredos usados: GH_LEITURA, GEMINI_API_KEY (Google AI Studio, grátis), TELEGRAM_TOKEN, TELEGRAM_CHAT_ID.
+# Gasto: ~1–2 min de Actions por semana.
+
+name: Análise da semana
+
+on:
+  schedule:
+    # UTC → Brasília: 11h47 = 8h47 (sábado). Se o GitHub atrasar, não tem problema: é 1 vez por semana.
+    - cron: '47 11 * * 6'
+  workflow_dispatch:
+
+concurrency:
+  group: analise
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # gravar analises/AAAA-MM-DD.json neste repositório (só na central, nunca nos robôs)
+  actions: write    # chamar o Painel no fim (commit feito pelo próprio workflow não dispara o Painel sozinho)
+
+jobs:
+  analise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o repositório
+        id: baixar
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node 22
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        id: instalar
+        run: npm ci
+
+      - name: Testes
+        id: testes
+        run: npm test
+
+      - name: Ler os números dos robôs (só leitura)
+        id: metricas
+        env:
+          GH_LEITURA: ${{ secrets.GH_LEITURA }}
+        run: node src/robos.js --so-metricas
+
+      - name: Pedir as sugestões ao Gemini
+        id: gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node src/analise-ia.js
+
+      - name: Guardar a análise no repositório
+        id: guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analises/
+          if git diff --cached --quiet; then
+            echo "Nada novo para guardar."
+          else
+            git commit -m "Análise da semana: sugestões do Gemini ($(TZ=America/Sao_Paulo date +%d/%m))"
+            git push
+          fi
+
+      - name: Chamar o Painel (publicar a página com as sugestões)
+        id: painel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run painel.yml --ref main
+
+      - name: Avisar no Telegram (algo falhou)
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PASSO: >-
+            ${{ steps.baixar.outcome == 'failure' && 'baixar o repositório'
+            || steps.node.outcome == 'failure' && 'preparar o Node'
+            || steps.instalar.outcome == 'failure' && 'instalar dependências'
+            || steps.testes.outcome == 'failure' && 'testes'
+            || steps.metricas.outcome == 'failure' && 'ler os números dos robôs'
+            || steps.gemini.outcome == 'failure' && 'pedir as sugestões ao Gemini'
+            || steps.guardar.outcome == 'failure' && 'guardar a análise'
+            || steps.painel.outcome == 'failure' && 'chamar o Painel'
+            || 'desconhecido' }}
+        run: node src/avisar.js "$PASSO" "a análise da semana com IA não saiu. A aba Qualidade continua com a análise sem IA."

@@ -10,6 +10,7 @@
 // estado: "esperando" (seu ok) · "fila" (aprovado, sem horário) · "agendado" · "no_ar"
 
 const D = require('./datas');
+const { semSegredo } = require('./riscos');
 
 // Qual "tradutor" serve para cada perfil (os robôs nasceram de bases diferentes)
 const TIPO_ROBO = { 'sabia-nao': 'motor', 'giro-60': 'motor', varzeiro: 'motor', 'e-voce': 'motor', jararaca: 'jararaca', fafito: 'fafito' };
@@ -197,6 +198,19 @@ function interpretarSaude(runs, agora = new Date().toISOString(), paradoHoras = 
 
 
 // ------------------------------------------------------------------ leitura pela API do GitHub
+// Vigia de riscos (10/12/2026): cotas que o robô anota no próprio repositório (só leitura).
+// { padrao: dados/cotas.json, imagens: dados/cota_imagens.json (antigo, só do Sabia) }; arquivo que não existe = null.
+// Nunca lança erro: problema aqui não pode derrubar a leitura do robô.
+async function lerCotas(repo, token) {
+  const ler = async (caminho) => {
+    try { const t = await lerArquivo(repo, caminho, token); return t ? JSON.parse(t) : null; } catch { return null; }
+  };
+  const [padrao, imagens] = await Promise.all([ler('dados/cotas.json'), ler('dados/cota_imagens.json')]);
+  // vai para vivo.json (público): o texto de erro do robô já sai limpo daqui
+  if (padrao && padrao.producao && padrao.producao.ultimo_erro) padrao.producao.ultimo_erro = semSegredo(padrao.producao.ultimo_erro);
+  return { padrao, imagens };
+}
+
 async function lerArquivo(repo, caminho, token) {
   const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + caminho, {
     headers: {
@@ -273,5 +287,5 @@ async function lerSaude(repo, token, agora, paradoHoras) {
 
 module.exports = {
   TIPO_ROBO, DIAS_ATRAS, semEntidades, dataDoId, interpretarMotor, interpretarJararaca, interpretarFafito,
-  interpretarSaude, lerArquivo, lerExecucoes, lerPautasRecentes, lerRobo, lerSaude,
+  interpretarSaude, lerArquivo, lerCotas, lerExecucoes, lerPautasRecentes, lerRobo, lerSaude,
 };

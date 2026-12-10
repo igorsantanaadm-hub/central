@@ -14,7 +14,7 @@
 - { id: T13, titulo: "Revisar pendências e ficha do perfil", frequencia: perfil_do_dia }
 
 # --- Semanal ---
-- { id: T20, titulo: "Checagem de qualidade: 3 vídeos por perfil", frequencia: semanal, dia: sab, registrar_em: qualidade.yml }
+- { id: T20, titulo: "Ler a análise da semana (aba Qualidade) e escolher 1 mudança por perfil", frequencia: semanal, dia: sab }
 - { id: T21, titulo: "Métricas da semana por perfil (melhor e pior vídeo)", frequencia: semanal, dia: sab }
 - { id: T23, titulo: "Agendar o lote semanal do YouTube", frequencia: semanal, dia: sab }
 - { id: T24, titulo: "Olhar o calendário das próximas 2 semanas", frequencia: semanal, dia: dom, registrar_em: calendario.yml }
