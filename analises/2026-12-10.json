@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-10",
+  "gerado_em": "2026-12-10T17:36:06.562Z",
+  "modelo": "gemini-3.6-flash",
+  "perfis": {
+    "sabia-nao": {
+      "sugestoes": [
+        {
+          "sugestao": "Alterar o horário de postagem principal para 08:00, concentrando mais publicações nas quintas-feiras.",
+          "porque": "O horário das 08h rende 7,1x o normal do perfil e as quintas-feiras rendem 2,3x a média, enquanto postar às 18h rende apenas 0,5x."
+        },
+        {
+          "sugestao": "Focar os títulos e temas em fatos curiosos sobre animais e invenções do dia a dia.",
+          "porque": "O post 'Quem inventou o papel higiênico perfurado?' atingiu 27,1x o normal no YouTube, enquanto os posts do caracol (3,6x) e do pinguim (3,3x) lideraram no Instagram."
+        },
+        {
+          "sugestao": "Concentrar a distribuição de vídeos no TikTok e YouTube, pausando o foco no Facebook.",
+          "porque": "O TikTok registrou 2779 visualizações (+13%) com normal de 295 por post e o YouTube teve 1574 visualizações, enquanto o Facebook teve apenas 1 visualização em 9 posts."
+        }
+      ]
+    },
+    "giro-60": {
+      "sugestoes": [
+        {
+          "sugestao": "Priorizar manchetes sobre eventos climáticos extremos e vestibulares de grande porte.",
+          "porque": "O vídeo sobre o ciclone no Sul e SP alcançou 27x o normal no Instagram e o tema da Fuvest rendeu 4x a média da rede."
+        },
+        {
+          "sugestao": "Aumentar a frequência de publicações aos sábados e evitar priorizar as quintas-feiras.",
+          "porque": "Os sábados rendem 2,2x o normal das visualizações, enquanto as quintas-feiras caem para 0,2x a média."
+        },
+        {
+          "sugestao": "Focar a produção para o YouTube Shorts e rever a estratégia de postagens no TikTok e Facebook.",
+          "porque": "O YouTube teve 3531 visualizações na semana com alta de +106% e normal de 205 por post, ao passo que TikTok e Facebook tiveram 0 visualizações em mais de 12 posts cada."
+        }
+      ]
+    },
+    "varzeiro": {
+      "sugestoes": [
+        {
+          "sugestao": "Criar ganchos e títulos focados em grandes nomes do futebol internacional e finais de campeonatos.",
+          "porque": "O post sobre o Messi no Inter Miami rendeu 4x o normal no Instagram com 2,6% de engajamento, e o post sobre a final da Copa do Brasil atingiu 2,7x no YouTube."
+        },
+        {
+          "sugestao": "Mudar a distribuição dos posts para priorizar terças-feiras em vez de sextas-feiras.",
+          "porque": "As terças-feiras entregam 2,3x a média do perfil, enquanto as sextas-feiras registram apenas 0,7x o normal."
+        },
+        {
+          "sugestao": "Manter o foco de publicação no YouTube e Instagram, investigando os envios para TikTok e Facebook.",
+          "porque": "O YouTube acumulou 573 visualizações (normal 122) e o Instagram 166 (normal 28), enquanto TikTok e Facebook zeraram completamente nos últimos 7 dias."
+        }
+      ]
+    },
+    "e-voce": {
+      "sugestoes": [
+        {
+          "sugestao": "Trocar o horário diário das publicações das 19:00 para 12:00, impulsionando posts aos sábados.",
+          "porque": "Postar às 12h rende 13,1x a média normal (contra 0,2x às 18h) e os sábados rendem 16,9x o normal (contra 0,1x nas segundas)."
+        },
+        {
+          "sugestao": "Investir em dilemas morais do cotidiano e julgamentos do STF, reduzindo temas sobre pacotes fiscais e impostos.",
+          "porque": "'O envelope esquecido no ônibus' deu 22,2x no Instagram, 4x no YouTube e 5,4% de engajamento, enquanto pautas de pacote fiscal e impostos oscilaram entre 0x e 0,1x."
+        },
+        {
+          "sugestao": "Concentrar os vídeos no YouTube e Instagram, deixando Facebook e TikTok em segundo plano por enquanto.",
+          "porque": "O YouTube gerou 3667 visualizações (normal 290) e o Instagram 441, ao passo que Facebook e TikTok fecharam a semana com 0 visualizações."
+        }
+      ]
+    },
+    "jararaca": {
+      "sugestoes": [
+        {
+          "sugestao": "Manter as publicações fixas no horário das 19:00 e focar as postagens nas quintas-feiras.",
+          "porque": "O horário das 19h rende 1,2x o normal (contra 0,8x às 08h) e as quintas-feiras rendem 1,3x a média (contra 0,6x aos domingos)."
+        },
+        {
+          "sugestao": "Evitar títulos genéricos no estilo 'O Bote da Semana' e colocar o nome da medida ou político no título.",
+          "porque": "O vídeo 'O Bote da Semana' teve desempenho pior que o normal (0,4x no Instagram), enquanto 'Lula assina MP sobre taxa das blusinhas' teve o maior engajamento do perfil (0,6%)."
+        },
+        {
+          "sugestao": "Publicar mais vídeos no Instagram e YouTube para acumular dados suficientes de audiência.",
+          "porque": "Os dados atuais são poucos (apenas 2 posts no Instagram e 4 no YouTube na semana), fazendo o Instagram cair -89% em visualizações por falta de volume."
+        }
+      ]
+    },
+    "fafito": {
+      "sugestoes": [
+        {
+          "sugestao": "Concentrar a postagem de vídeos curtos no YouTube e pausar a produção direcionada ao Facebook e TikTok.",
+          "porque": "O YouTube foi a única rede com retorno perceptível (277 visualizações em 8 posts), enquanto Facebook, Instagram e TikTok tiveram 0 visualizações."
+        },
+        {
+          "sugestao": "Testar títulos com ganchos de urgência e preço nos produtos de utilidade doméstica e beleza para sair do engajamento zero.",
+          "porque": "Os posts sobre panela de indução e produto para corpo/cabelo tiveram 0% de engajamento sobre as visualizações, mostrando que o formato atual não está gerando reação."
+        },
+        {
+          "sugestao": "Observar as métricas de cliques nos canais do Telegram, pois os dados orgânicos em redes de vídeo curto ainda são muito escassos.",
+          "porque": "Com 64 posts publicados na semana e zero visualizações na maioria das redes sociais (e apenas 5 visualizações no X), é necessário checar se o público está indo direto para o Telegram."
+        }
+      ]
+    }
+  }
+}
