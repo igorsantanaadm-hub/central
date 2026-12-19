@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-19",
+  "gerado_em": "2026-12-19T16:06:40.488Z",
+  "modelo": "gemini-3.6-flash",
+  "perfis": {
+    "sabia-nao": {
+      "sugestoes": [
+        {
+          "sugestao": "Mudar o horário de publicação de 12h/19h para 08:00 e priorizar postagens aos sábados.",
+          "porque": "O horário de 08h rende 8× o normal (enquanto 10h rende 0,2×) e o sábado rende 1,6× o normal (terça rende apenas 0,4×)."
+        },
+        {
+          "sugestao": "Concentrar a postagem de novos vídeos no TikTok e YouTube, pausando o envio para o Facebook.",
+          "porque": "O TikTok gerou 2596 views (+31%) e o YouTube 2361 views (+127%), enquanto o Facebook teve 0 visualizações em 11 posts."
+        },
+        {
+          "sugestao": "Focar em ganchos e temas sobre fatos impressionantes do reino animal e da natureza.",
+          "porque": "O post 'A mordida mais forte de um animal vivo!' alcançou 36,8× no YouTube e 14,9× no Instagram, enquanto 'As Cataratas do Niágara já congelaram?' deu 29,2× no YouTube."
+        }
+      ]
+    },
+    "giro-60": {
+      "sugestoes": [
+        {
+          "sugestao": "Focar a distribuição de vídeos no YouTube e pausar a produção para Facebook, TikTok e Instagram.",
+          "porque": "O YouTube registrou 846 visualizações nos últimos 7 dias, enquanto Facebook e TikTok ficaram com 0 visualizações e Instagram teve apenas 1."
+        },
+        {
+          "sugestao": "Publicar os giros principais nos sábados e rever postagens às quartas-feiras.",
+          "porque": "O sábado rende 2,2× o normal do perfil, enquanto as quartas-feiras rendem apenas 0,3× o normal."
+        },
+        {
+          "sugestao": "Dar prioridade a manchetes sobre alertas climáticos e desastres naturais no início do giro.",
+          "porque": "O vídeo 'Alerta vermelho de tempestade no Rio Grande do Sul' performou 1,5× acima do normal no YouTube, superando pautas como 'Desenrola 3.0', que ficou em 0×."
+        }
+      ]
+    },
+    "varzeiro": {
+      "sugestoes": [
+        {
+          "sugestao": "Alterar o horário de postagem de 12:30 para 14:00 e focar os vídeos aos domingos.",
+          "porque": "O horário de 14h rende 3,1× o normal (contra 0,2× às 23h) e o domingo rende 6,5× o normal (terça rende 0,4×)."
+        },
+        {
+          "sugestao": "Focar o título e o tema em projeções sobre clubes específicos com tom de resenha.",
+          "porque": "O post 'Palmeiras quatro títulos na temporada 2026' rendeu 4,8× o normal no Instagram e 1,5× no YouTube, enquanto 'Brasileirão: CBF anuncia novo regulamento' teve 0× no Instagram."
+        },
+        {
+          "sugestao": "Publicar conteúdo prioritariamente no YouTube e Instagram, deixando TikTok e Facebook em segundo plano.",
+          "porque": "TikTok e Facebook zeraram em visualizações nos 7 dias, enquanto o YouTube somou 278 views e o Instagram teve o melhor pico individual."
+        }
+      ]
+    },
+    "e-voce": {
+      "sugestoes": [
+        {
+          "sugestao": "Mudar o horário de publicação de 19:00 para 12:00 e dar foco total no domingo.",
+          "porque": "O horário de 12h rende 4,9× o normal (contra 0,2× às 18h) e o domingo rende 2,1× o normal (terça rende 0,2×)."
+        },
+        {
+          "sugestao": "Priorizar dilemas morais e situações cotidianas no título em vez de notícias políticas ou burocráticas.",
+          "porque": "O tema 'O que você faria se achasse um celular caro...' rendeu 8,5× o normal no Insta e 5,4× no YouTube (com 3% de engajamento), enquanto 'Crédito para políticos...' deu 0× no Insta."
+        },
+        {
+          "sugestao": "Concentrar esforços de produção no YouTube e Instagram, reduzindo postagens no Facebook e TikTok.",
+          "porque": "O YouTube obteve 2154 visualizações e o Instagram 1232, enquanto Facebook e TikTok tiveram 0 visualizações nos últimos 7 dias."
+        }
+      ]
+    },
+    "jararaca": {
+      "sugestoes": [
+        {
+          "sugestao": "Concentrar a publicação no horário das 18:00 e priorizar as postagens de quinta-feira.",
+          "porque": "O horário das 18h rende 1,5× o normal (contra 0,9x às 08h) e a quinta-feira rende 1,5× o normal (domingo rende 0,7×)."
+        },
+        {
+          "sugestao": "Usar títulos bem diretos sobre novas regras de impostos ou decisões do Congresso.",
+          "porque": "O vídeo 'Senado aprova nova taxação e eleva impostos' atingiu 1,7× o normal no Instagram, superando vídeos genéricos como 'Explica em 30 s' (0,7×)."
+        },
+        {
+          "sugestao": "Como não há dados de engajamento no resumo e o total de visualizações foi baixo (104 no Insta e 71 no YouTube), observar o desempenho no Instagram e YouTube por mais 7 dias antes de alterar o tom.",
+          "porque": "Os dados da semana mostram queda acentuada (-56% no Insta e -88% no YouTube) e poucas visualizações acumuladas, sendo necessário coletar mais métricas."
+        }
+      ]
+    },
+    "fafito": {
+      "sugestoes": [
+        {
+          "sugestao": "Mudar as postagens principais para as segundas-feiras e testar horários da madrugada (02:00).",
+          "porque": "A segunda-feira rende 6,4× o normal (terça rende 0,7×) e o horário de 02h rende 3,4× o normal."
+        },
+        {
+          "sugestao": "Focar os vídeos em promoções de eletrodomésticos para mitigar o calor (ventiladores e ar-condicionado).",
+          "porque": "Os vídeos 'VENTILADOR PRA SALVAR O CALOR' e 'VENTILADOR FORTE PRA DIAS QUENTES' atingiram 7× e 5,7× o normal no YouTube, respectivamente."
+        },
+        {
+          "sugestao": "Concentrar toda a postagem de vídeos curtos no YouTube e pausar a postagem em vídeo no Facebook, Instagram, TikTok e X.",
+          "porque": "O YouTube gerou 1187 visualizações no período, enquanto as outras 4 redes somadas geraram apenas 7 visualizações (Facebook, Instagram e TikTok quase nulos)."
+        }
+      ]
+    }
+  }
+}
