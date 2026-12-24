@@ -1,0 +1,593 @@
+{
+ "atualizado_em": "2026-12-24T22:33:51.357Z",
+ "fontes": {
+  "ibge": {
+   "ok": false,
+   "erro": "HTTP 403"
+  },
+  "wikipedia": {
+   "ok": true,
+   "lidos": 15
+  },
+  "trends": {
+   "ok": true,
+   "lidos": 10
+  }
+ },
+ "erro_ia": "",
+ "agenda": [],
+ "itens": [
+  {
+   "id": "clint eastwood",
+   "fonte": "wikipedia",
+   "termo": "Clint Eastwood",
+   "volume": 92374,
+   "noticias": [
+    {
+     "titulo": "Clint Eastwood",
+     "link": "https://pt.wikipedia.org/wiki/Clint_Eastwood",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "filmografia de clint eastwood",
+   "fonte": "wikipedia",
+   "termo": "Filmografia de Clint Eastwood",
+   "volume": 15039,
+   "noticias": [
+    {
+     "titulo": "Filmografia de Clint Eastwood",
+     "link": "https://pt.wikipedia.org/wiki/Filmografia_de_Clint_Eastwood",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "scott eastwood",
+   "fonte": "wikipedia",
+   "termo": "Scott Eastwood",
+   "volume": 7050,
+   "noticias": [
+    {
+     "titulo": "Scott Eastwood",
+     "link": "https://pt.wikipedia.org/wiki/Scott_Eastwood",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "natal",
+   "fonte": "wikipedia",
+   "termo": "Natal",
+   "volume": 5881,
+   "noticias": [
+    {
+     "titulo": "Natal",
+     "link": "https://pt.wikipedia.org/wiki/Natal",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "cristiano ronaldo",
+   "fonte": "wikipedia",
+   "termo": "Cristiano Ronaldo",
+   "volume": 5220,
+   "noticias": [
+    {
+     "titulo": "Cristiano Ronaldo",
+     "link": "https://pt.wikipedia.org/wiki/Cristiano_Ronaldo",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "million dollar baby",
+   "fonte": "wikipedia",
+   "termo": "Million Dollar Baby",
+   "volume": 4448,
+   "noticias": [
+    {
+     "titulo": "Million Dollar Baby",
+     "link": "https://pt.wikipedia.org/wiki/Million_Dollar_Baby",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "carlos alberto gomes de jesus",
+   "fonte": "wikipedia",
+   "termo": "Carlos Alberto Gomes de Jesus",
+   "volume": 4367,
+   "noticias": [
+    {
+     "titulo": "Carlos Alberto Gomes de Jesus",
+     "link": "https://pt.wikipedia.org/wiki/Carlos_Alberto_Gomes_de_Jesus",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "unforgiven",
+   "fonte": "wikipedia",
+   "termo": "Unforgiven",
+   "volume": 4328,
+   "noticias": [
+    {
+     "titulo": "Unforgiven",
+     "link": "https://pt.wikipedia.org/wiki/Unforgiven",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "francesca eastwood",
+   "fonte": "wikipedia",
+   "termo": "Francesca Eastwood",
+   "volume": 4270,
+   "noticias": [
+    {
+     "titulo": "Francesca Eastwood",
+     "link": "https://pt.wikipedia.org/wiki/Francesca_Eastwood",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "pornografia",
+   "fonte": "wikipedia",
+   "termo": "Pornografia",
+   "volume": 4068,
+   "noticias": [
+    {
+     "titulo": "Pornografia",
+     "link": "https://pt.wikipedia.org/wiki/Pornografia",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "sondra locke",
+   "fonte": "wikipedia",
+   "termo": "Sondra Locke",
+   "volume": 3993,
+   "noticias": [
+    {
+     "titulo": "Sondra Locke",
+     "link": "https://pt.wikipedia.org/wiki/Sondra_Locke",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "kyle eastwood",
+   "fonte": "wikipedia",
+   "termo": "Kyle Eastwood",
+   "volume": 3761,
+   "noticias": [
+    {
+     "titulo": "Kyle Eastwood",
+     "link": "https://pt.wikipedia.org/wiki/Kyle_Eastwood",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "brasil",
+   "fonte": "wikipedia",
+   "termo": "Brasil",
+   "volume": 3729,
+   "noticias": [
+    {
+     "titulo": "Brasil",
+     "link": "https://pt.wikipedia.org/wiki/Brasil",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "frances fisher",
+   "fonte": "wikipedia",
+   "termo": "Frances Fisher",
+   "volume": 3542,
+   "noticias": [
+    {
+     "titulo": "Frances Fisher",
+     "link": "https://pt.wikipedia.org/wiki/Frances_Fisher",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "natal rio grande do norte",
+   "fonte": "wikipedia",
+   "termo": "Natal (Rio Grande do Norte)",
+   "volume": 3401,
+   "noticias": [
+    {
+     "titulo": "Natal (Rio Grande do Norte)",
+     "link": "https://pt.wikipedia.org/wiki/Natal_(Rio_Grande_do_Norte)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "policia civil do estado de minas gerais",
+   "fonte": "trends",
+   "termo": "polícia civil do estado de minas gerais",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Delegado da Polícia Civil de MG é suspeito de tentar embarcar com cogumelos alucinógenos e ecstasy em aeroporto",
+     "link": "https://g1.globo.com/mg/minas-gerais/noticia/2026/12/24/delegado-da-policia-civil-de-mg-e-suspeito-de-tentar-embarcar-com-cogumelos-alucinogenos-e-ecstasy-em-aeroporto.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Delegado é detido com cogumelos alucinógenos e ecstasy em aeroporto de BH",
+     "link": "https://sbtnews.sbt.com.br/noticia/brasil/delegado-e-detido-com-cogumelos-alucinogenos-e-ecstasy-em-aeroporto-de-bh",
+     "veiculo": "SBT News"
+    },
+    {
+     "titulo": "Delegado da Polícia Civil de MG é preso no Aeroporto de BH com cogumelos alucinógenos e ecstasy",
+     "link": "https://www.cnnbrasil.com.br/nacional/sudeste/mg/delegado-da-policia-civil-de-mg-e-preso-no-aeroporto-de-bh-com-cogumelos-alucinogenos-e-ecstasy/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "kiev",
+   "fonte": "trends",
+   "termo": "kiev",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Ucrânia denuncia mais de 100 violações da Rússia do cessar-fogo; Putin minimiza",
+     "link": "https://g1.globo.com/mundo/noticia/2026/12/24/ucrania-denuncia-violacoes-russia-cessar-fogo.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Rússia e Ucrânia trocam 273 corpos no início da trégua de Natal",
+     "link": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/24/russia-e-ucrania-trocam-273-corpos-no-inicio-da-tregua-de-natal.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Zelensky propõe extensão de cessar-fogo de fim de ano em meio a acusações de violações entre Rússia e Ucrânia",
+     "link": "https://www.cnnbrasil.com.br/internacional/zelensky-propoe-extensao-de-cessar-fogo-de-fim-de-ano-em-meio-a-acusacoes-de-violacoes-entre-russia-e-ucrania/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Rússia e Ucrânia trocam corpos de soldados e discutem extensão do cessar-fogo de Natal.",
+     "gancho": "Rússia e Ucrânia realizaram troca de corpos durante trégua de Natal."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "cachorro",
+   "fonte": "trends",
+   "termo": "cachorro",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Recém-nascida é encontrada dentro de casinha de cachorros em terreno baldio, em Goiás",
+     "link": "https://g1.globo.com/go/goias/noticia/2026/12/23/recem-nascida-e-encontrada-dentro-de-casinha-de-cachorros-em-terreno-baldio-em-goias.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Recém-nascida é encontrada em casinha de cachorro em Goiás",
+     "link": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/23/recem-nascida-e-abandonada-em-casinha-de-cachorro-em-goias.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Recém-nascida é encontrada abandonada dentro de casinha de cachorro em GO",
+     "link": "https://www.metropoles.com/distrito-federal/recem-nascida-e-encontrada-abandonada-dentro-de-casinha-de-cachorro-em-go",
+     "veiculo": "Metrópoles"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "diego alemao",
+   "fonte": "trends",
+   "termo": "diego alemão",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Outro Canal: BBB 27: Diego Alemão assina contrato com a Globo e vai retornar ao reality após 20 anos",
+     "link": "https://f5.folha.uol.com.br/colunistas/outro-canal/2026/12/bbb-27-diego-alemao-assina-contrato-com-a-globo-e-vai-retornar-ao-reality-apos-20-anos.shtml",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'",
+     "link": "https://gshow.globo.com/realities/bbb/bbb-27/noticia/tadeu-schmidt-reage-a-rumores-sobre-elenco-do-bbb-27-gente-que-morreu-em-avenida-brasil.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Casa do BBB 27 terá decoração inspirada em fogo, água, terra e ar",
+     "link": "https://exame.com/pop/1-casa-do-bbb-27-tera-decoracao-inspirada-em-fogo-agua-terra-e-ar/",
+     "veiculo": "Exame"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "s p 500",
+   "fonte": "trends",
+   "termo": "s&p 500",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Bolsas de NY fecham em alta com ‘rali de Natal’ e trégua comercial entre EUA e China",
+     "link": "https://www.estadao.com.br/einvestidor/cenarios-e-mercado/bolsas-de-ny-fecham-em-alta-com-rali-de-natal-e-tregua-comercial-entre-eua-e-china/",
+     "veiculo": "Estadão"
+    },
+    {
+     "titulo": "Com inflação em 3,8% e juros no radar, Wall Street fecha em alta e brent para nos US$ 90,80",
+     "link": "https://www.gazetadopovo.com.br/economia/com-inflacao-em-38-e-juros-no-radar-wall-street-fecha-em-alta-e-brent-para-nos-us-9080/",
+     "veiculo": "Gazeta do Povo"
+    },
+    {
+     "titulo": "S&P 500 caminha para 2ª semana seguida de ganhos com recuperação de ações de IA",
+     "link": "https://www.infomoney.com.br/mercados/wall-street-sp-500-2a-semana-seguida-de-ganhos-com-recuperacao-de-acoes-de-ia/",
+     "veiculo": "InfoMoney"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Bolsas de Nova York fecham em alta com trégua comercial entre Estados Unidos e China.",
+     "gancho": "As bolsas de Nova York fecharam em alta nesta semana."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Bolsas sobem com trégua comercial entre Estados Unidos e China e alta em ações.",
+     "gancho": "Wall Street fecha em alta impulsionada por trégua comercial e inteligência artificial."
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "chuva",
+   "fonte": "trends",
+   "termo": "chuva",
+   "volume": 10000,
+   "noticias": [
+    {
+     "titulo": "Defesa Civil emite alerta severo para chuva forte e risco de granizo após SP bater recorde de calor; ventos interrompem duas linhas de trem",
+     "link": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/24/defesa-civil-emite-alerta-severo-para-chuva-forte-e-risco-de-granizo-apos-sp-bater-recorde-de-calor-pelo-3o-dia-seguido.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "4 regiões de SP entram em estado de atenção; 87 mil imóveis sem luz",
+     "link": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/24/chuva-sao-paulo-vespera-de-natal-2026.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "São Paulo registra novo recorde de calor do ano na véspera de Natal, com 36,9°C",
+     "link": "https://www.r7.com/sao-paulo/sao-paulo-registra-novo-recorde-de-calor-do-ano-na-vespera-de-natal-com-369c-24122026/",
+     "veiculo": "R7"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "musica sertaneja",
+   "fonte": "trends",
+   "termo": "música sertaneja",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Museu Casa de Portinari tem sarau de Natal com música sertaneja de raiz em Brodowski",
+     "link": "https://cbnribeirao.com.br/museu-casa-de-portinari-tem-sarau-de-natal-com-musica-sertaneja-de-raiz-em-brodowski/",
+     "veiculo": "CBN Ribeirão"
+    },
+    {
+     "titulo": "‘Viver Sertanejo’ celebra os laços familiares na última edição de 2026",
+     "link": "https://redeglobo.globo.com/redebahia/noticia/viver-sertanejo-celebra-os-lacos-familiares-na-ultima-edicao-de-2026.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Viver Sertanejo reúne histórias de família na última edição de 2026",
+     "link": "https://redeglobo.globo.com/rpc/noticia/viver-sertanejo-reune-historias-de-familia-na-ultima-edicao-de-2026.ghtml",
+     "veiculo": "Globo"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "fogos de artificio",
+   "fonte": "trends",
+   "termo": "fogos de artifício",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Natal proíbe venda e uso de fogos de artifício com barulho no Réveillon",
+     "link": "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2026/12/24/natal-proibe-venda-e-uso-de-fogos-de-artificio-com-barulho-no-reveillon.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Prefeitura reforça proibição de fogos barulhentos nas festas de fim de ano em Juiz de Fora; multa é de ...",
+     "link": "https://www.acessa.com/cidade/2026/12/346805-prefeitura-reforca-proibicao-de-fogos-barulhentos-nas-festas-de-fim-de-ano-em-juiz-de-fora-multa-e-de-rs-2-mil.html",
+     "veiculo": "Acessa.com"
+    },
+    {
+     "titulo": "Fogos com estampido: PM intensificará fiscalização durante Natal e Réveillon em SC",
+     "link": "https://www.4oito.com.br/noticia/fogos-com-estampido-pm-intensificara-fiscalizacao-durante-natal-e-reveillon-em-sc-90632",
+     "veiculo": "4oito"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Cidades brasileiras intensificam proibições e fiscalizações contra fogos de artifício barulhentos no fim de ano.",
+     "gancho": "Diversas cidades reforçam a proibição de fogos de artifício com barulho."
+    },
+    {
+     "perfil": "e-voce",
+     "pauta": "Proibição de fogos de artifício barulhentos no Réveillon gera debates em várias cidades.",
+     "gancho": "A proibição de fogos barulhentos no Réveillon divide opiniões pelo país."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "hbomax",
+   "fonte": "trends",
+   "termo": "hbomax",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Outro Canal: Após fusão com Paramount, HBO Max vai exibir 41 jogos da Libertadores por ano até 2030",
+     "link": "https://f5.folha.uol.com.br/colunistas/outro-canal/2026/12/apos-fusao-com-paramount-hbo-max-vai-exibir-41-jogos-da-libertadores-por-ano-ate-2030.shtml",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "HBO Max vai transmitir 41 jogos da Libertadores para o Brasil em 2027",
+     "link": "https://www.estadao.com.br/esportes/futebol/hbo-max-vai-transmitir-41-jogos-da-libertadores-para-o-brasil-em-2027/",
+     "veiculo": "Estadão"
+    },
+    {
+     "titulo": "HBO Max transmitirá jogos da Libertadores até 2030",
+     "link": "https://odia.ig.com.br/esporte/2026/12/7334439-hbo-max-transmitira-jogos-da-libertadores-ate-2030.html",
+     "veiculo": "O Dia"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "HBO Max garante direitos de transmissão de quarenta e um jogos da Libertadores por ano.",
+     "gancho": "A plataforma HBO Max fechou acordo para transmitir a Libertadores até 2030."
+    },
+    {
+     "perfil": "varzeiro",
+     "pauta": "HBO Max fecha acordo para transmitir jogos da Libertadores por ano até 2030.",
+     "gancho": "A transmissão da Libertadores vai mudar de casa nos próximos anos."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "sacerdote",
+   "fonte": "trends",
+   "termo": "sacerdote",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "EN VIVO | Seguridad, crimen y narcotráfico en México hoy 24 diciembre: La Familia Michoacana exigía hasta 5 mil pesos semanales a agricultores del Edomex, así estalló el conflicto en Coatepec Harinas",
+     "link": "https://www.infobae.com/mexico/2026/12/24/en-vivo-seguridad-crimen-y-narcotrafico-en-mexico-hoy-24-diciembre-fiscalia-cdmx-investiga-explosion-de-coche-en-san-juan-de-aragon/",
+     "veiculo": "Infobae"
+    },
+    {
+     "titulo": "España extradita a México a un religioso acusado de abuso sexual infantil agravado",
+     "link": "https://es-us.noticias.yahoo.com/espa%C3%B1a-extradita-m%C3%A9xico-religioso-acusado-220640535.html",
+     "veiculo": "Yahoo"
+    },
+    {
+     "titulo": "Extraditan a México a sacerdote de Los Legionarios de Cristo acusado de abuso sexual infantil agravado",
+     "link": "https://oem.com.mx/elsoldemexico/mexico/extraditan-a-mexico-a-sacerdote-de-los-legionarios-de-cristo-acusado-de-abuso-sexual-infantil-agravado-33723187",
+     "veiculo": "El Sol de México"
+    }
+   ],
+   "primeira": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  }
+ ]
+}
