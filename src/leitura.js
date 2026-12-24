@@ -286,6 +286,6 @@ async function lerSaude(repo, token, agora, paradoHoras) {
 }
 
 module.exports = {
-  TIPO_ROBO, DIAS_ATRAS, semEntidades, dataDoId, interpretarMotor, interpretarJararaca, interpretarFafito,
+  TIPO_ROBO, DIAS_ATRAS, semEntidades, limparTitulo, dataDoId, interpretarMotor, interpretarJararaca, interpretarFafito,
   interpretarSaude, lerArquivo, lerCotas, lerExecucoes, lerPautasRecentes, lerRobo, lerSaude,
 };

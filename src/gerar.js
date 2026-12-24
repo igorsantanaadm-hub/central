@@ -119,7 +119,7 @@ function versaoDaPagina(html, extras = []) {
 function codigoDoSite() {
   const raiz = path.join(__dirname, '..');
   const arquivos = fs.readdirSync(__dirname).filter(a => a.endsWith('.js')).map(a => path.join('src', a)).sort()
-    .concat(path.join('functions', 'api', 'vivo.js'));
+    .concat(path.join('functions', 'api', 'vivo.js'), path.join('functions', 'api', 'escritorio.js'));
   const saida = [];
   for (const a of arquivos) {
     try { saida.push(a, fs.readFileSync(path.join(raiz, a))); } catch { /* arquivo não existe: ignora */ }
