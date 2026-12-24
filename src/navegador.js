@@ -216,6 +216,17 @@
   try { redeGuardada = localStorage.getItem(CHAVE_MREDE) || 'todas'; } catch (e) { /* fica em Todas */ }
   if (botoesMRede.length) mostrarMRede(redeGuardada);
 
+  // ---------------------------------------------------------- aba Assuntos: copiar o /pauta (24/12/2026)
+  document.querySelectorAll('#assuntos button[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      function avisar(t) { b.textContent = t; setTimeout(function () { b.textContent = 'copiar'; }, 2000); }
+      try {
+        navigator.clipboard.writeText(b.getAttribute('data-copiar'))
+          .then(function () { avisar('copiado ✓'); }, function () { avisar('segure o texto'); });
+      } catch (e) { avisar('segure o texto'); /* navegador sem copiar: dá para selecionar o texto ao lado */ }
+    });
+  });
+
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));
   botoes.forEach(function (b) {

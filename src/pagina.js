@@ -12,14 +12,15 @@ const { abaAgendados } = require('./aba-agendados');
 const { abaRobos } = require('./aba-robos');
 const { abaMetricas } = require('./aba-metricas');
 const { abaQualidade } = require('./aba-qualidade');
+const { abaAssuntos } = require('./aba-assuntos');
 
 // Endereço para editar um arquivo de dados/ no site do GitHub (abre direto no lápis)
 const REPO_CENTRAL = 'igorsantanaadm-hub/central';
 const linkEditar = (arquivo) => 'https://github.com/' + REPO_CENTRAL + '/edit/main/dados/' + arquivo;
 
-// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026; Métricas em 04/12/2026.
+// Abas, na ordem do CLAUDE.md. (Robôs entra na Etapa 5.) Agendados entrou em 02/12/2026; Métricas em 04/12/2026; Assuntos em 24/12/2026.
 const ABAS = [
-  ['hoje', 'Hoje'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['metricas', 'Métricas'], ['agenda', 'Agenda'],
+  ['hoje', 'Hoje'], ['assuntos', '🔥 Assuntos'], ['agendados', 'Agendados'], ['contas', 'Contas'], ['perfis', 'Perfis'], ['robos', 'Robôs'], ['metricas', 'Métricas'], ['agenda', 'Agenda'],
   ['qualidade', 'Qualidade'],
   // Seguir e Aprendizados ficam escondidas (pedido do Igor em 05/12/2026): os arquivos continuam em dados/
 
@@ -243,6 +244,7 @@ function montarPagina(dados, data, agoraTexto, robos = null, metricas = null) {
     '<nav class="abas">' + ABAS.map(([id, nome]) => '<a href="#' + id + '">' + nome + '</a>').join('') + '</nav></header>\n' +
     '<main>\n' +
     abaHoje(h) + '\n' +
+    abaAssuntos(dados, dados.assuntos || null, new Date().toISOString()) + '\n' +
     abaAgendados(dados, robos, data) + '\n' +
     abaContas(dados) + '\n' +
     abaPerfis(dados, perfilDoDia) + '\n' +

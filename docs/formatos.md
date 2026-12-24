@@ -260,3 +260,16 @@ O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_
 - Resposta: `{ ok, lido_em, rodando, agentes: { <id>: { estado: trabalhando|livre, tarefa, etapa, etapas, progresso, url, falha: {texto,url,quando}|null, seguir, hist: [{texto,quando,falha}] } }, entregas: [{quem,texto,quando,falha}], esperando: [{id,titulo,formato}], quadro: {espera,agendado,no_ar}, dias, avisos }`. Público: nada de segredo.
 - IDs dos agentes: `coordenacao`, `pesquisa`, `roteiro`, `arte`, `narracao`, `edicao`, `publicacao`, `metricas`.
 - `progresso` = passos do workflow já terminados ÷ total de passos (não é tempo).
+
+---
+
+## `assuntos/base.json` — assuntos quentes (gravado pelo workflow assuntos.yml, não editar)
+```json
+{ "atualizado_em": "…", "fontes": { "trends": { "ok": true, "lidos": 10 } }, "erro_ia": "",
+  "agenda": [{ "data": "2026-12-29", "titulo": "…" }],
+  "itens": [{ "id": "indice de calor", "fonte": "trends", "termo": "índice de calor", "volume": 10000,
+    "noticias": [{ "titulo": "…", "link": "…", "veiculo": "G1" }], "primeira": "…", "ultima": "…",
+    "situacao": "ideia", "nota": 8, "validade": "dias", "canais": [{ "perfil": "giro-60", "pauta": "…", "gancho": "…" }] }] }
+```
+- `situacao`: `novo` (falta o Gemini separar), `ideia` (tem canal), `descartado` (não serve; não é perguntado de novo).
+- `validade`, contada da última vez em que apareceu: `horas` = 1 dia, `dias` = 3 dias, `semanas` = 14 dias. Vencido some da página; depois de 30 dias sai do arquivo.
