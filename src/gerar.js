@@ -18,6 +18,7 @@ const { lerCache, lerCacheMetricas, PASTA_PREVIAS } = require('./robos');
 const { dadosParaVivo } = require('./vivo');
 const crypto = require('node:crypto');
 const { lerUltimaAnalise } = require('./analise-ia');
+const assuntosQuentes = require('./assuntos');
 
 const PASTA_SITE = path.join(__dirname, '..', 'site');
 
@@ -91,12 +92,15 @@ function copiarApp(destino) {
 // robos: undefined = lê cache/robos.json (se existir); null = sem agendados.
 // metricas: undefined = lê cache/metricas.json (se existir); null = sem métricas.
 // analiseIA: undefined = lê a última de analises/; null = sem sugestões do Gemini.
-function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos, metricas, analiseIA } = {}) {
+// assuntos: undefined = lê assuntos/base.json; null = sem assuntos quentes.
+function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTextoSP(), robos, metricas, analiseIA, assuntos } = {}) {
   const erros = validarTudo(pasta);
   if (erros.length) return { ok: false, erros, html: '' };
   const dados = carregarDados(pasta);
   // sugestões do Gemini (analises/, workflow analise.yml): não fazem parte de dados/, por isso entram aqui
   dados.analiseIA = analiseIA === undefined ? lerUltimaAnalise() : analiseIA;
+  // assuntos quentes (assuntos/, workflow assuntos.yml): idem
+  dados.assuntos = assuntos === undefined ? assuntosQuentes.lerBase() : assuntos;
   const lidos = robos === undefined ? lerCache() : robos;
   const numeros = metricas === undefined ? lerCacheMetricas() : metricas;
   const html = montarPagina(dados, data, agoraTexto, lidos, numeros);

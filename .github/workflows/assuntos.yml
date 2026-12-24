@@ -1,0 +1,99 @@
+# 🔥 ASSUNTOS QUENTES — o que as pessoas estão procurando, separado por canal (aprovado pelo Igor em 24/12/2026).
+# Roda sozinho 3 vezes por dia, 30 min antes do Painel (5h47, 11h47 e 17h47 de Brasília), ou em "Run workflow".
+# Ordem: testes → ler as fontes grátis e separar por canal com o Gemini → guardar em assuntos/base.json.
+# Não chama o Painel: ele já roda logo depois e publica a aba 🔥 Assuntos. Rodou à mão? Rode o Painel em seguida.
+#
+# Segredos usados: GEMINI_API_KEY (Google AI Studio, grátis), TELEGRAM_TOKEN, TELEGRAM_CHAT_ID.
+# Gasto: ~1 min de Actions por rodada e no máximo 1 pergunta ao Gemini por rodada.
+
+name: Assuntos quentes
+
+on:
+  schedule:
+    # UTC → Brasília: 8h47 = 5h47 · 14h47 = 11h47 · 20h47 = 17h47
+    - cron: '47 8,14,20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: assuntos
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # gravar assuntos/base.json neste repositório (só na central, nunca nos robôs)
+
+jobs:
+  assuntos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o repositório
+        id: baixar
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node 22
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        id: instalar
+        run: npm ci
+
+      - name: Testes
+        id: testes
+        run: npm test
+
+      - name: Ler as fontes e separar por canal
+        id: assuntos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node src/assuntos.js
+
+      - name: Guardar os assuntos no repositório
+        id: guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assuntos/
+          if git diff --cached --quiet; then
+            echo "Nada novo para guardar."
+          else
+            git commit -m "Assuntos quentes ($(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M))"
+            # 20/12/2026: até 4 tentativas (outro robô pode ter salvo no meio; a rede do GitHub às vezes cai no push)
+            for i in 1 2 3 4; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            echo "::error::não consegui guardar os assuntos depois de 4 tentativas"
+            exit 1
+          fi
+
+      - name: Avisar no Telegram (Gemini não respondeu)
+        # os assuntos ficam guardados e a próxima rodada tenta de novo; avisa só na rodada da manhã ou rodando à mão
+        if: steps.assuntos.outputs.sem_ia == 'sim'
+        continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$(TZ=America/Sao_Paulo date +%H)" -lt 10 ]; then
+            node src/avisar.js "separar os assuntos por canal" "os assuntos quentes foram lidos, mas o Gemini não respondeu: ficaram sem canal até a próxima rodada."
+          fi
+
+      - name: Avisar no Telegram (algo falhou)
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PASSO: >-
+            ${{ steps.baixar.outcome == 'failure' && 'baixar o repositório'
+            || steps.node.outcome == 'failure' && 'preparar o Node'
+            || steps.instalar.outcome == 'failure' && 'instalar dependências'
+            || steps.testes.outcome == 'failure' && 'testes'
+            || steps.assuntos.outcome == 'failure' && 'ler as fontes'
+            || steps.guardar.outcome == 'failure' && 'guardar os assuntos'
+            || 'desconhecido' }}
+        run: node src/avisar.js "$PASSO" "a leitura dos assuntos quentes falhou. A aba Assuntos continua com a leitura anterior."

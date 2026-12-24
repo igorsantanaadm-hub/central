@@ -283,3 +283,8 @@ table.metricas .antes { font-size: .68rem; color: var(--suave); white-space: now
 /* ---------- aba Qualidade = análise da semana (10/12/2026) ---------- */
 ol.sugestoes { margin: 0; padding-left: 1.2rem; }
 ol.sugestoes li { margin-bottom: .45rem; }
+
+/* ---------- aba Assuntos ---------- */
+.comando { display: flex; gap: .5rem; align-items: center; margin: .4rem 0; }
+.comando code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: .4rem .55rem; font-size: .85rem; }
+.comando button { flex: none; font: inherit; font-size: .85rem; padding: .45rem .8rem; border: 0; border-radius: 8px; background: var(--destaque); color: var(--destaque-texto); cursor: pointer; }
