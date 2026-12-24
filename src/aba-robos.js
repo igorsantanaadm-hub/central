@@ -79,7 +79,8 @@ function cartaoRobo(dados, perfil, saude, data, info) {
 }
 
 function abaRobos(dados, robos, data) {
-  const cab = '<div class="cab-aba"><h1>Robôs</h1><div><a class="editar" href="https://github.com/igorsantanaadm-hub/central/edit/main/dados/config.yml" target="_blank" rel="noopener">✏️ editar config.yml</a></div></div>';
+  const cab = '<div class="cab-aba"><h1>Robôs</h1><div><a class="editar" href="https://github.com/igorsantanaadm-hub/central/edit/main/dados/config.yml" target="_blank" rel="noopener">✏️ editar config.yml</a></div></div>' +
+    '<p style="margin:0 0 .8rem"><a href="escritorio.html">🏢 Abrir o escritório do Jararaca (ao vivo)</a></p>';
   if (!robos) {
     return '<section class="aba" id="robos">' + cab +
       '<div class="aviso amarelo">Os robôs ainda não foram lidos. Isso acontece quando falta o segredo GH_LEITURA ou quando a leitura falhou (o aviso chega no Telegram).</div></section>';

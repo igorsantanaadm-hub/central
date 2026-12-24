@@ -255,3 +255,8 @@ Alertas da central: cota esgotada nas últimas 24 h ou `falhas_seguidas` ≥ 2 =
 O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_em }`), que a central lê enquanto ele existir.
 
 `config.yml → vigia` (na central): por perfil, `estoque_horas` (perfil que agenda com antecedência: 🔴 se os vídeos agendados acabam em menos que isso, 🟠 em menos que o dobro) ou `sem_post_horas` (perfil do dia a dia: 🔴 se nenhum post saiu nesse tempo).
+
+## Escritório do Jararaca (`/api/escritorio`, não é arquivo)
+- Resposta: `{ ok, lido_em, rodando, agentes: { <id>: { estado: trabalhando|livre, tarefa, etapa, etapas, progresso, url, falha: {texto,url,quando}|null, seguir, hist: [{texto,quando,falha}] } }, entregas: [{quem,texto,quando,falha}], esperando: [{id,titulo,formato}], quadro: {espera,agendado,no_ar}, dias, avisos }`. Público: nada de segredo.
+- IDs dos agentes: `coordenacao`, `pesquisa`, `roteiro`, `arte`, `narracao`, `edicao`, `publicacao`, `metricas`.
+- `progresso` = passos do workflow já terminados ÷ total de passos (não é tempo).
