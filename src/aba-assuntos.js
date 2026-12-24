@@ -39,10 +39,13 @@ function abaAssuntos(dados, base, agora) {
   if (base.erro_ia) avisos.push('O Gemini não respondeu na última leitura: os assuntos novos estão no fim, ainda sem canal.');
   if (Date.parse(agora) - Date.parse(base.atualizado_em) > 26 * 3600000) avisos.push('A última leitura tem mais de um dia.');
 
-  const canais = CANAIS.map((id, i) => {
+  let abriu = false;   // começa aberto só o primeiro canal que tem assunto
+  const canais = CANAIS.map((id) => {
     const lista = valendo.filter(x => x.situacao === 'ideia').map(x => [x, x.canais.find(c => c.perfil === id)]).filter(([, c]) => c)
       .sort(([a], [b]) => b.nota - a.nota || (b.volume || 0) - (a.volume || 0)).slice(0, POR_CANAL);
-    return '<details class="cartao perfil"' + (i === 0 ? ' open' : '') + '><summary>' + avatar(dados, id) + '<b>' + esc(nomePerfil(dados, id)) + '</b>' +
+    const abrir = !abriu && lista.length > 0;
+    if (abrir) abriu = true;
+    return '<details class="cartao perfil"' + (abrir ? ' open' : '') + '><summary>' + avatar(dados, id) + '<b>' + esc(nomePerfil(dados, id)) + '</b>' +
       ' <span class="miudo">· ' + (lista.length || 'nenhum') + (lista.length > 1 ? ' assuntos' : ' assunto') + '</span></summary><div class="corpo">' +
       (lista.length ? '<ul class="lista">' + lista.map(([x, c]) => itemCanal(x, c)).join('') + '</ul>' : '<p class="miudo">Nada em alta que combine com este canal agora.</p>') + '</div></details>';
   }).join('');
