@@ -1,10 +1,6 @@
 {
- "atualizado_em": "2026-12-24T22:33:51.357Z",
+ "atualizado_em": "2026-12-25T15:59:20.240Z",
  "fontes": {
-  "ibge": {
-   "ok": false,
-   "erro": "HTTP 403"
-  },
   "wikipedia": {
    "ok": true,
    "lidos": 15
@@ -12,10 +8,27 @@
   "trends": {
    "ok": true,
    "lidos": 10
+  },
+  "ibge": {
+   "ok": true,
+   "lidos": 1
   }
  },
  "erro_ia": "",
- "agenda": [],
+ "agenda": [
+  {
+   "data": "2026-12-29",
+   "titulo": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal"
+  },
+  {
+   "data": "2027-01-06",
+   "titulo": "Índice de Preços ao Produtor - Indústrias Extrativas e de Transformação"
+  },
+  {
+   "data": "2027-01-07",
+   "titulo": "Pesquisa Industrial Mensal: Produção Física - Brasil"
+  }
+ ],
  "itens": [
   {
    "id": "clint eastwood",
@@ -30,7 +43,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -47,7 +60,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -64,7 +77,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -72,7 +85,7 @@
    "id": "natal",
    "fonte": "wikipedia",
    "termo": "Natal",
-   "volume": 5881,
+   "volume": 7481,
    "noticias": [
     {
      "titulo": "Natal",
@@ -81,7 +94,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -98,7 +111,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -183,7 +196,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -234,7 +247,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -268,7 +281,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-24T22:33:51.357Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -586,6 +599,444 @@
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
    "ultima": "2026-12-24T22:33:51.357Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "roberto carlos",
+   "fonte": "wikipedia",
+   "termo": "Roberto Carlos",
+   "volume": 7004,
+   "noticias": [
+    {
+     "titulo": "Roberto Carlos",
+     "link": "https://pt.wikipedia.org/wiki/Roberto_Carlos",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "macaulay culkin",
+   "fonte": "wikipedia",
+   "termo": "Macaulay Culkin",
+   "volume": 4653,
+   "noticias": [
+    {
+     "titulo": "Macaulay Culkin",
+     "link": "https://pt.wikipedia.org/wiki/Macaulay_Culkin",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "maria bethania",
+   "fonte": "wikipedia",
+   "termo": "Maria Bethânia",
+   "volume": 2422,
+   "noticias": [
+    {
+     "titulo": "Maria Bethânia",
+     "link": "https://pt.wikipedia.org/wiki/Maria_Beth%C3%A2nia",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "lista de filmes de maior bilheteria",
+   "fonte": "wikipedia",
+   "termo": "Lista de filmes de maior bilheteria",
+   "volume": 2379,
+   "noticias": [
+    {
+     "titulo": "Lista de filmes de maior bilheteria",
+     "link": "https://pt.wikipedia.org/wiki/Lista_de_filmes_de_maior_bilheteria",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "avengers doomsday",
+   "fonte": "wikipedia",
+   "termo": "Avengers: Doomsday",
+   "volume": 2288,
+   "noticias": [
+    {
+     "titulo": "Avengers: Doomsday",
+     "link": "https://pt.wikipedia.org/wiki/Avengers%3A_Doomsday",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "home alone",
+   "fonte": "wikipedia",
+   "termo": "Home Alone",
+   "volume": 2226,
+   "noticias": [
+    {
+     "titulo": "Home Alone",
+     "link": "https://pt.wikipedia.org/wiki/Home_Alone",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "kanu",
+   "fonte": "wikipedia",
+   "termo": "Kanu",
+   "volume": 2172,
+   "noticias": [
+    {
+     "titulo": "Kanu",
+     "link": "https://pt.wikipedia.org/wiki/Kanu",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "barragem",
+   "fonte": "trends",
+   "termo": "barragem",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Famílias passam natal sem água após impacto de enchentes no abastecimento em MS",
+     "link": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/25/familias-passam-natal-sem-agua-apos-impacto-de-enchentes-no-abastecimento-em-ms.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Prefeito associa rompimento de barragem ao agravamento das inundações",
+     "link": "https://www.campograndenews.com.br/brasil/cidades/prefeito-associa-rompimento-de-barragem-ao-agravamento-das-inundacoes",
+     "veiculo": "Campo Grande News"
+    },
+    {
+     "titulo": "DNIT libera trânsito de veículos pequenos e vans na ponte sobre o rio Dourados, na BR-463/MS",
+     "link": "https://www.gov.br/dnit/pt-br/central-de-conteudos/noticias-alerta-de-servicos/dnit-libera-transito-de-veiculos-pequenos-e-vans-na-ponte-sobre-o-rio-dourados-na-br-463-ms",
+     "veiculo": "www.gov.br"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Rompimento de barragem afeta abastecimento de água e causa enchentes em Mato Grosso do Sul",
+     "gancho": "Rompimento de barragem deixa famílias sem água no Mato Grosso do Sul"
+    }
+   ],
+   "nota": 6,
+   "validade": "horas"
+  },
+  {
+   "id": "temperatura brasilia",
+   "fonte": "trends",
+   "termo": "temperatura brasilia",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Previsão do tempo hoje para Brasília (DF): Sol com algumas nuvens; não chove",
+     "link": "https://g1.globo.com/df/distrito-federal/previsao-do-tempo/noticia/2026/12/25/previsao-do-tempo-hoje-para-brasilia-df-sol-com-algumas-nuvens-nao-chove.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Com máxima de 34,3°C, DF tem véspera de Natal mais quente em 10 anos",
+     "link": "https://www.metropoles.com/distrito-federal/com-maxima-de-343c-df-tem-vespera-de-natal-mais-quente-em-10-anos",
+     "veiculo": "Metrópoles"
+    },
+    {
+     "titulo": "Calor deve elevar temperaturas a 33°C no DF durante o Natal",
+     "link": "https://noticias.r7.com/brasilia/df-no-ar/video/calor-deve-elevar-temperaturas-a-33c-no-df-durante-o-natal-24122026/",
+     "veiculo": "R7"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "veiculo eletrico",
+   "fonte": "trends",
+   "termo": "veículo elétrico",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Qual é o carro elétrico mais eficiente do Brasil? Veja o top 10 dos nossos testes em 2026",
+     "link": "https://insideevs.uol.com.br/news/820028/ranking-testes-eletricos-eficientes-2026/",
+     "veiculo": "InsideEVs Brasil"
+    },
+    {
+     "titulo": "Quanto o Geely EX2 Pro gasta na tomada de casa para rodar 100 km? Como fazer a conta pela energia medida e pela tarifa residencial",
+     "link": "https://www.folhabv.com.br/comportamento/automotivo/quanto-o-geely-ex2-pro-gasta-na-tomada-de-casa-para-rodar-100-km-como-fazer-a-conta-pela-energia-medida-e-pela-tarifa-residencial/",
+     "veiculo": "Folha BV"
+    },
+    {
+     "titulo": "Conheça o carro elétrico mais econômico do Brasil; veja ranking",
+     "link": "https://dol.com.br/noticias/auto-dicas/971844/conheca-o-carro-eletrico-mais-economico-do-brasil-veja-ranking",
+     "veiculo": "DOL"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "shabab al ahli x al wahda",
+   "fonte": "trends",
+   "termo": "shabab al-ahli x al-wahda",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Shabab Al Ahli vs Al Wahda Bet Builder",
+     "link": "https://www.soccernews.com/shabab-al-ahli-vs-al-wahda-bet-builder/410619/",
+     "veiculo": "Soccer News"
+    },
+    {
+     "titulo": "Shabab Al Ahli Dubai vs Al Wahda: match statistics and data",
+     "link": "https://betmines.com/matches/predictions-shabab-al-ahli-dubai-al-wahda_19889081",
+     "veiculo": "BetMines"
+    },
+    {
+     "titulo": "Today’s match schedule and broadcast channels: Shabab Al Ahli clashes with Al Wahda",
+     "link": "https://www.voiceofemirates.com/en/emirates/2026/12/25/todays-match-schedule-and-broadcast-channels-shabab-al-ahli-clashes-with-al-wahda/",
+     "veiculo": "صوت الإمارات"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tempestade de inverno",
+   "fonte": "trends",
+   "termo": "tempestade de inverno",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Tempestade deixa estragos e cancela mais de 780 voos nos EUA",
+     "link": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/25/tempestade-deixa-estragos-e-cancela-mais-de-780-voos-nos-eua.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Forte tempestade atinge EUA no Natal, provoca inundações, cortes de energia e impacta voos",
+     "link": "https://www.cnnbrasil.com.br/internacional/forte-tempestade-atinge-eua-no-natal-provoca-inundacoes-cortes-de-energia-e-impacta-voos/",
+     "veiculo": "CNN Brasil"
+    },
+    {
+     "titulo": "Tempestades nos EUA atrasam mais de 3 mil voos na véspera de Natal",
+     "link": "https://sbtnews.sbt.com.br/noticia/mundo/tempestades-nos-eua-atrasam-mais-de-3-mil-voos-na-vespera-de-natal",
+     "veiculo": "SBT News"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Forte tempestade de inverno nos Estados Unidos provoca cancelamento de milhares de voos",
+     "gancho": "Tempestade de inverno nos Estados Unidos cancela milhares de voos de Natal"
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "jogador ederson ex flamengo",
+   "fonte": "trends",
+   "termo": "jogador ederson ex flamengo",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Ederson, ex-Fla, encerra quimioterapia contra câncer e ainda fará cirurgia",
+     "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/24/ederson-ex-fla-encerra-quimioterapia-contra-cancer-e-ainda-fara-cirurgia.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Ex-Flamengo celebra fim de quimioterapia durante tratamento contra câncer",
+     "link": "https://www.tnh1.com.br/noticia/nid/ex-flamengo-celebra-fim-de-quimioterapia-durante-tratamento-contra-cancer/",
+     "veiculo": "TNH1"
+    },
+    {
+     "titulo": "Ex-Flamengo Ederson encerra quimioterapia contra recidiva e celebra resultados",
+     "link": "https://www.otempo.com.br/sports/fora-de-campo/2026/12/24/ex-flamengo-ederson-encerra-quimioterapia-contra-recidiva-e-celebra-resultados",
+     "veiculo": "O Tempo"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Ex-jogador Ederson encerra etapa de quimioterapia em tratamento contra o câncer",
+     "gancho": "O ex-jogador Ederson celebrou o fim da quimioterapia contra o câncer"
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "medida provisoria",
+   "fonte": "trends",
+   "termo": "medida provisória",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Justiça nega suspender efeito de MP que reduz prêmios sobre Mega da Virada",
+     "link": "https://www.metropoles.com/colunas/grande-angular/justica-nega-suspender-efeito-de-mp-que-reduz-premios-sobre-mega-da-virada",
+     "veiculo": "Metrópoles"
+    },
+    {
+     "titulo": "Entenda MP que reduz prêmios da Mega da Virada 2026",
+     "link": "https://diariodonordeste.verdesmares.com.br/negocios/entenda-mp-que-reduz-premios-da-mega-da-virada-2026-1.3814241",
+     "veiculo": "Diário do Nordeste"
+    },
+    {
+     "titulo": "Justiça bate o martelo sobre as regras da Mega da Virada",
+     "link": "https://capitalpolitica.com.br/justica-mantem-mp-premios-mega-da-virada/",
+     "veiculo": "Capital Política"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "sorveteria",
+   "fonte": "trends",
+   "termo": "sorveteria",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "As 10 sorveterias favoritas dos seguidores do Mais Goiás em Goiânia",
+     "link": "https://www.maisgoias.com.br/divirta-se/gastronomia/onde-esta-o-melhor-sorvete-de-goiania-veja-as-10-sorveterias-mais-indicadas-pelos-seguidores-do-mais-goias/",
+     "veiculo": "Mais Goiás"
+    },
+    {
+     "titulo": "Filho de Clint Eastwood faz o primeiro pronunciamento após a morte do pai: 'Obrigado por todo amor e carinho'",
+     "link": "https://gshow.globo.com/cultura-pop/famosos/noticia/filho-de-clint-eastwood-faz-o-primeiro-pronunciamento-apos-a-morte-do-pai-obrigado-por-todo-amor-e-carinho.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Clint Eastwood era apaixonado por carros, tinha coleção rara e levou Ford às telas do cinema",
+     "link": "https://www.estadao.com.br/jornal-do-carro/cultura-automotiva/clint-eastwood-era-apaixonado-por-carros-tinha-colecao-rara-e-levou-ford-as-telas-do-cinema/",
+     "veiculo": "Estadão"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "semana santa 2027",
+   "fonte": "trends",
+   "termo": "semana santa 2027",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Cofradías: Los abonos de las sillas y palcos para la Semana Santa 2027 se incrementan un 4%",
+     "link": "https://cadenaser.com/andalucia/2026/12/23/cofradias-los-abonos-de-las-sillas-y-palcos-para-la-semana-santa-2027-se-incrementan-un-4-radio-sevilla/",
+     "veiculo": "Cadena SER"
+    },
+    {
+     "titulo": "Suben los precios de palcos y sillas de la Carrera Oficial para 2027",
+     "link": "https://islapasion.net/suben-los-precios-de-palcos-y-sillas-de-la-carrera-oficial-para-2027/",
+     "veiculo": "ISLA PASIÓN"
+    },
+    {
+     "titulo": "El Consejo de Hermandades de Sevilla sube el precio de los palcos y sillas para la Semana Santa 2027",
+     "link": "https://www.elcorreoweb.es/semana-santa/2026/12/23/sube-precio-sillas-palcos-semana-santa-sevilla-2027-137791819.html",
+     "veiculo": "El Correo de Andalucía"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "futebol feminino",
+   "fonte": "trends",
+   "termo": "futebol feminino",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Inter anuncia Duda Luizelli como gerente de futebol feminino",
+     "link": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/23/inter-anuncia-duda-luizelli-como-gerente-de-futebol-feminino.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Duda Luizelli retorna ao Inter e é a nova Gerente de Futebol Feminino do Clube",
+     "link": "https://www.internacional.com.br/noticias/feminino/duda-luizelli-retorna-ao-inter-e-e-a-nova-gerente-de-futebol-feminino-do-clube",
+     "veiculo": "Sport Club Internacional"
+    },
+    {
+     "titulo": "Inter deve décimo terceiro e férias para jogadoras do time feminino",
+     "link": "https://gauchazh.clicrbs.com.br/esportes/futebol-feminino/noticia/2026/12/inter-deve-decimo-terceiro-e-ferias-para-jogadoras-do-time-feminino-cmy0kg1rq0114012v44pravdh.html",
+     "veiculo": "GZH"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Internacional anuncia nova gerente do futebol feminino em meio a salários atrasados",
+     "gancho": "O Internacional contratou nova gerente enquanto deve salários no futebol feminino"
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "segundo o ibge discute desafios da participacao e da gestao para pessoas com deficiencia",
+   "fonte": "ibge",
+   "termo": "\"Segundo o IBGE\" discute desafios da participação e da gestão para pessoas com deficiência",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "O podcast \"Segundo o IBGE\" lança, nesta quinta-feira (24/12), o quarto episódio da série especial baseada na 2ª edição do informativo Pessoas com Deficiência e as Desigualdades Sociais no Brasil. Dest",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49182-podcast-segundo-o-ibge-discute-desafios-de-mobilidade-moradia-e-deslocamento-das-pessoas-com-deficiencia-2.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-25T15:59:20.240Z",
    "situacao": "descartado",
    "canais": []
   }
