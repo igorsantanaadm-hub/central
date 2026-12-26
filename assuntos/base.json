@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-26T00:36:10.273Z",
+ "atualizado_em": "2026-12-26T15:17:33.671Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 0
+   "lidos": 15
   },
   "trends": {
    "ok": true,
@@ -11,7 +11,7 @@
   },
   "ibge": {
    "ok": true,
-   "lidos": 1
+   "lidos": 0
   }
  },
  "erro_ia": "",
@@ -43,7 +43,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -60,7 +60,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -85,7 +85,7 @@
    "id": "natal",
    "fonte": "wikipedia",
    "termo": "Natal",
-   "volume": 7481,
+   "volume": 7862,
    "noticias": [
     {
      "titulo": "Natal",
@@ -94,7 +94,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -196,7 +196,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -247,7 +247,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -615,7 +615,7 @@
     }
    ],
    "primeira": "2026-12-25T15:59:20.240Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -623,7 +623,7 @@
    "id": "macaulay culkin",
    "fonte": "wikipedia",
    "termo": "Macaulay Culkin",
-   "volume": 4653,
+   "volume": 5723,
    "noticias": [
     {
      "titulo": "Macaulay Culkin",
@@ -632,7 +632,7 @@
     }
    ],
    "primeira": "2026-12-25T15:59:20.240Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1351,6 +1351,420 @@
    ],
    "nota": 7,
    "validade": "horas"
+  },
+  {
+   "id": "roupa nova",
+   "fonte": "wikipedia",
+   "termo": "Roupa Nova",
+   "volume": 6360,
+   "noticias": [
+    {
+     "titulo": "Roupa Nova",
+     "link": "https://pt.wikipedia.org/wiki/Roupa_Nova",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "george michael",
+   "fonte": "wikipedia",
+   "termo": "George Michael",
+   "volume": 5184,
+   "noticias": [
+    {
+     "titulo": "George Michael",
+     "link": "https://pt.wikipedia.org/wiki/George_Michael",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "fabio jr",
+   "fonte": "wikipedia",
+   "termo": "Fábio Jr.",
+   "volume": 4774,
+   "noticias": [
+    {
+     "titulo": "Fábio Jr.",
+     "link": "https://pt.wikipedia.org/wiki/F%C3%A1bio_Jr.",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "paulinho musico",
+   "fonte": "wikipedia",
+   "termo": "Paulinho (músico)",
+   "volume": 3969,
+   "noticias": [
+    {
+     "titulo": "Paulinho (músico)",
+     "link": "https://pt.wikipedia.org/wiki/Paulinho_(m%C3%BAsico)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "dominic mclaughlin",
+   "fonte": "wikipedia",
+   "termo": "Dominic McLaughlin",
+   "volume": 3821,
+   "noticias": [
+    {
+     "titulo": "Dominic McLaughlin",
+     "link": "https://pt.wikipedia.org/wiki/Dominic_McLaughlin",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "papa leao xiv",
+   "fonte": "wikipedia",
+   "termo": "Papa Leão XIV",
+   "volume": 3578,
+   "noticias": [
+    {
+     "titulo": "Papa Leão XIV",
+     "link": "https://pt.wikipedia.org/wiki/Papa_Le%C3%A3o_XIV",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "harry potter serie de televisao",
+   "fonte": "wikipedia",
+   "termo": "Harry Potter (série de televisão)",
+   "volume": 3461,
+   "noticias": [
+    {
+     "titulo": "Harry Potter (série de televisão)",
+     "link": "https://pt.wikipedia.org/wiki/Harry_Potter_(s%C3%A9rie_de_televis%C3%A3o)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "catherine o hara",
+   "fonte": "wikipedia",
+   "termo": "Catherine O'Hara",
+   "volume": 2495,
+   "noticias": [
+    {
+     "titulo": "Catherine O'Hara",
+     "link": "https://pt.wikipedia.org/wiki/Catherine_O'Hara",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tottenham",
+   "fonte": "trends",
+   "termo": "tottenham",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Assistir a Tottenham Hotspur x Bournemouth",
+     "link": "https://www.disneyplus.com/pt-br/browse/entity-1ab8c0d3-b7df-4ec6-b607-c9c6c58f93ec",
+     "veiculo": "Disney+"
+    },
+    {
+     "titulo": "Tottenham x Bournemouth pelo Inglês: veja onde assistir, horário e prováveis escalações",
+     "link": "https://www.gazetaesportiva.com/premier-league-2/tottenham-x-bournemouth-onde-assistir-horario-escalacoes/",
+     "veiculo": "Gazeta Esportiva"
+    },
+    {
+     "titulo": "De Zerbi explica ausência de Marmoush contra o Bournemouth: \"A condição dele não está boa\"",
+     "link": "https://www.goal.com/br/not%C3%ADcias/de-zerbi-explica-ausencia-de-marmoush-contra-o-bournemouth-a-condicao-dele-nao-esta-boa/blt35196d91c7e8a2e1",
+     "veiculo": "Goal.com"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "brentford",
+   "fonte": "trends",
+   "termo": "brentford",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Ipswich vs Brentford Confirmed Lineups",
+     "link": "https://www.whoscored.com/news/XDiFkFOkEE6Uo94bTrI1sg/show/cng112-20261226-ipswich-vs-brentford-confirmed-lineup-1798293435",
+     "veiculo": "WhoScored.com"
+    },
+    {
+     "titulo": "OFFICIAL: African Coach To Manage Premier League Team",
+     "link": "https://www.soccerladuma.co.za/international/english-premier-league/sone-aluko-becomes-first-african-manager-in-premier-league",
+     "veiculo": "Soccer Laduma"
+    },
+    {
+     "titulo": "How to watch Premier League Live Stream, TV Channel and Time for a EPL game on December 26, 2026",
+     "link": "https://steady.page/en/cca51888-8567-46a5-ada6-103c5a481ef4/posts/d8b4b64b-7ce2-4d53-8c7b-00c75185348a",
+     "veiculo": "Steady"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "cachoeira los pagos",
+   "fonte": "trends",
+   "termo": "cachoeira los pagos",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Jovem morre ao cair de barranco durante ataque de enxame de abelhas em cachoeira de MS",
+     "link": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/26/jovem-morre-ao-cair-de-barranco-durante-ataque-de-enxame-de-abelhas-em-cachoeira-de-ms.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Jovem é encontrado morto após desaparecer durante trilha na Cachoeira Los Pagos, em São Gabriel",
+     "link": "https://idest.com.br/policial/jovem-e-encontrado-morto-apos-desaparecer-durante-trilha-na-cachoeira-los-pagos-em-sao-gabriel",
+     "veiculo": "Idest"
+    },
+    {
+     "titulo": "Jovem morre após ataque de abelhas durante trilha na cachoeira Los Pagos, em São Gabriel do Oeste",
+     "link": "https://vejafolha.com.br/noticias/jovem-morre-apos-ataque-de-abelhas-durante-trilha-na-cachoeira-los-pagos-em-sao-gabriel-do-oeste/",
+     "veiculo": "Veja Folha"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tottenham x bournemouth",
+   "fonte": "trends",
+   "termo": "tottenham x bournemouth",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Spurs vs Bournemouth LIVE! Premier League match updates, team news and score",
+     "link": "https://www.skysports.com/football/live-blog/13623743/spurs-vs-bournemouth-live-premier-league-match-updates-team-news-and-score",
+     "veiculo": "Sky Sports"
+    },
+    {
+     "titulo": "Van de Ven and 72.6-mile Tottenham teammate among trio who should be axed vs Bournemouth",
+     "link": "https://www.footballinsider247.com/tottenham-hotspur/van-de-ven-and-726-mile-tottenham-teammate-among-trio-who-should-be-axed-vs-bournemouth",
+     "veiculo": "Football Insider"
+    },
+    {
+     "titulo": "Predicted XI: How Should AFCB Line Up For The Boxing Day Clash At Spurs?",
+     "link": "https://roundtable.io/sports/soccer/premier-league/afc-bournemouth/opinion/predicted-xi-how-should-afcb-line-up-for-the-boxing-day-clash-at-spurs",
+     "veiculo": "roundtable.io"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "mega da virada 2026",
+   "fonte": "trends",
+   "termo": "mega da virada 2026",
+   "volume": 10000,
+   "noticias": [
+    {
+     "titulo": "Quem os torcedores do Santos contratariam caso ganhassem R$ 1 bilhão na Mega da Virada?",
+     "link": "https://g1.globo.com/sp/santos-regiao/video/quem-os-torcedores-do-santos-contratariam-caso-ganhassem-r-1-bilhao-na-mega-da-virada-15364505.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Mega da Virada: Justiça decide analisar MP que reduz prêmio após o sorteio",
+     "link": "https://www.metropoles.com/colunas/dinheiro-e-negocios/mega-da-virada-justica-decide-analisar-mp-que-reduz-premio-apos-o-sorteio",
+     "veiculo": "Metrópoles"
+    },
+    {
+     "titulo": "Mega da Virada 2026: confira prazo para realizar apostas",
+     "link": "https://diariodonordeste.verdesmares.com.br/negocios/mega-da-virada-2026-confira-prazo-para-realizar-apostas-1.3814070",
+     "veiculo": "Diário do Nordeste"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "jornal da globo",
+   "fonte": "trends",
+   "termo": "jornal da globo",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Neymar 'se esconde' em fotos do Natal e levanta suspeitas de novo procedimento",
+     "link": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/26/neymar-se-esconde-em-fotos-do-natal-e-levanta-suspeitas-de-novo-procedimento.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Como foi o Natal das estrelas do Esporte?",
+     "link": "https://www.estadao.com.br/esportes/como-foi-o-natal-das-estrelas-do-esporte/",
+     "veiculo": "Estadão"
+    },
+    {
+     "titulo": "Neymar e Gabigol juntos em família e mais: como foi o Natal de craques do futebol",
+     "link": "https://www.espn.com.br/futebol/artigo/_/id/17675542/neymar-gabigol-familia-como-foi-o-natal-craques-futebol",
+     "veiculo": "ESPN Brasil"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "celtic x motherwell",
+   "fonte": "trends",
+   "termo": "celtic x motherwell",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Técnico ex-Bélgica e Portugal fica perto de assumir comando da seleção dos EUA",
+     "link": "https://www.uol.com.br/esporte/ultimas-noticias/afp/2026/12/18/roberto-martinez-cotado-selecao-eua.htm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Seleção anuncia treinador campeão europeu para comandar ciclo da Copa do Mundo de 2030",
+     "link": "https://www.bnews.com.br/noticias/esporte/selecao-anuncia-treinador-campeao-europeu-para-comandar-ciclo-da-copa-do-mundo-de-2030.html",
+     "veiculo": "Bnews"
+    },
+    {
+     "titulo": "Tim Howard relembra treinos de 30 passes de Roberto Martinez no Everton após espanhol assumir a seleção dos EUA",
+     "link": "https://www.goal.com/br/not%C3%ADcias/tim-howard-relembra-treinos-de-30-passes-de-roberto-martinez-no-everton-apos-espanhol-assumir-a-selecao-dos-eua/blt93f18935d98651be",
+     "veiculo": "Goal.com"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Técnico ex-Bélgica e Portugal fica perto de assumir comando da seleção dos EUA",
+     "gancho": "A seleção dos Estados Unidos pode ter novo comandante em breve!"
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "celtic",
+   "fonte": "trends",
+   "termo": "celtic",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Celtic v Motherwell confirmed lineups and team news",
+     "link": "https://news.bet365.com/en-gb/article/celtic-v-motherwell-confirmed-lineups-and-team-news/2026122321551449971",
+     "veiculo": "news.bet365.com"
+    },
+    {
+     "titulo": "Celtic vs Motherwell Predictions, Bet Builder Tips, Lineups, Odds",
+     "link": "https://www.whoscored.com/articles/thImRnGSzEiTVKtJ3GJnLA/show/cng111-20261226-celtic-vs-motherwell-prediction-1798270991",
+     "veiculo": "WhoScored.com"
+    },
+    {
+     "titulo": "The story of Celtic’s Boxing Day trophy",
+     "link": "https://onefootball.com/en/news/the-story-of-celtics-boxing-day-trophy-44025662",
+     "veiculo": "OneFootball"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "west ham",
+   "fonte": "trends",
+   "termo": "west ham",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "West Ham United v Norwich City confirmed lineups and team news",
+     "link": "https://news.bet365.com/en-gb/article/west-ham-united-v-norwich-city-confirmed-lineups-and-team-news/2026122612142094671",
+     "veiculo": "news.bet365.com"
+    },
+    {
+     "titulo": "Souček | Our fans are like an extra man on the pitch",
+     "link": "https://www.whufc.com/en/news/soucek-or-our-fans-are-like-an-extra-man-on-the-pitch",
+     "veiculo": "West Ham United"
+    },
+    {
+     "titulo": "Scott Parker: West Ham United boss sees a team, not individuals",
+     "link": "https://www.bbc.com/sport/football/articles/cqn442lekkv3o?xtor=AL-72-%5Bpartner%5D-%5Baol.com%5D-%5Bheadline%5D-%5Bsport%5D-%5Bbizdev%5D-%5Bisapi%5D",
+     "veiculo": "BBC"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "wolves",
+   "fonte": "trends",
+   "termo": "wolves",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Wolves v Swansea City Bet Builder: Lopez can help land 12/1 Bet Builder",
+     "link": "https://news.bet365.com/en-gb/article/football-wolves-swansea-city-bet-builder-tips/2026122312461953510",
+     "veiculo": "news.bet365.com"
+    },
+    {
+     "titulo": "Wolverhampton vs Swansea: Lineups, Prediction, Odds & Bet Builder Tip",
+     "link": "https://www.whoscored.com/articles/yWgfcxFVAUuw20KU2Wq4Yg/show/cng111-20261226-wolverhampton-vs-swansea-prediction-1798271638",
+     "veiculo": "WhoScored.com"
+    },
+    {
+     "titulo": "LIVESTREAMs!FREE*Swansea vs Wolves Live Streams On EFL Championship TV",
+     "link": "https://steady.page/en/wolves-vs-swansea/posts/754e5126-8dbc-4ca4-b871-7b60646328c3",
+     "veiculo": "Steady"
+    }
+   ],
+   "primeira": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
   }
  ]
 }
