@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-26",
+  "gerado_em": "2026-12-26T17:01:13.033Z",
+  "modelo": "gemini-3.6-flash",
+  "perfis": {
+    "sabia-nao": {
+      "sugestoes": [
+        {
+          "sugestao": "Alterar o horário de postagem principal das 12:00 para as 08:00.",
+          "porque": "Publicar às 08h rende 5,4x a média normal de visualizações do perfil, enquanto postar às 10h rende apenas 0,3x."
+        },
+        {
+          "sugestao": "Focar em curiosidades sobre geografia do Brasil e reações do corpo humano no Instagram e YouTube.",
+          "porque": "Os vídeos 'O verdadeiro extremo norte do Brasil' alcançou 17,4x o normal no Instagram e 'Por que seus dedos enrugam na água?' teve 12,6x o normal no YouTube."
+        },
+        {
+          "sugestao": "Concentrar as melhores postagens aos domingos e reduzir postagens na terça-feira e no Facebook.",
+          "porque": "Domingo rende 1,2x a média (contra 0,5x na terça-feira) e o Facebook teve 12 posts com 0 visualizações nos últimos 7 dias."
+        }
+      ]
+    },
+    "giro-60": {
+      "sugestoes": [
+        {
+          "sugestao": "Priorizar notícias de impacto financeiro direto no bolso do cidadão e evitar termos puramente econômicos.",
+          "porque": "Vídeos sobre Salário Mínimo (2x o normal) e Imposto de Renda (1,9x o normal e 2,3% de engajamento) foram muito melhor no YouTube do que explicativos sobre Taxa Selic (0,2x) e IPCA-15 (0,1x)."
+        },
+        {
+          "sugestao": "Concentrar o resumo de notícias do fim de semana nas edições de sábado.",
+          "porque": "O desempenho aos sábados rende 2,2x o normal do perfil, enquanto nas quartas-feiras rende apenas 0,3x."
+        },
+        {
+          "sugestao": "Pausar postagens automáticas no Facebook e TikTok para focar a distribuição no YouTube e Instagram.",
+          "porque": "Facebook e TikTok tiveram 0 visualizações em 14 e 10 posts respectivamente, enquanto o Instagram cresceu +26100% e o YouTube subiu +13%."
+        }
+      ]
+    },
+    "varzeiro": {
+      "sugestoes": [
+        {
+          "sugestao": "Mudar o horário de publicação diário da série das 12:30 para as 14:00.",
+          "porque": "Postar às 14h rende 7,6x o normal do perfil, superando significativamente horários da manhã como 08h (0,4x)."
+        },
+        {
+          "sugestao": "Usar ganchos focados em estrelas do futebol (Neymar, Vini Jr) e no 'Fechamento da noite'.",
+          "porque": "Conteúdos de 'Fechamento da noite' deram 6x o normal no Instagram, Neymar deu 3,6x no Instagram e Vini Jr deu 3,5x no YouTube, enquanto matérias de jogos específicos como Tottenham renderam 0x no Instagram e 0,2x no YouTube."
+        },
+        {
+          "sugestao": "Agendar os conteúdos mais fortes para as quintas-feiras e evitar focar esforços nas quartas-feiras.",
+          "porque": "A quinta-feira rende 1,7x a média do perfil, enquanto a quarta-feira cai para 0,2x."
+        }
+      ]
+    },
+    "e-voce": {
+      "sugestoes": [
+        {
+          "sugestao": "Alterar o horário de postagem das 19:00 para as 12:00.",
+          "porque": "O horário das 12h rende 3,5x o normal do perfil, enquanto postar às 18h rende apenas 0,2x."
+        },
+        {
+          "sugestao": "Priorizar dilemas morais do cotidiano em vez de votações formais do Congresso.",
+          "porque": "Pautas cotidianas como 'Achei carteira na rua' (5,6x no YouTube) e 'Pix por engano' (4,3x no YouTube e 4,2x no Instagram) superaram pautas políticas sobre Congresso e reforma tributária (que ficaram entre 0x e 0,1x no Instagram)."
+        },
+        {
+          "sugestao": "Concentrar o debate de maior apelo no sábado e diminuir o ritmo na segunda-feira.",
+          "porque": "Sábado rende 2,1x o normal do perfil em visualizações, enquanto a segunda-feira rende apenas 0,3x."
+        }
+      ]
+    },
+    "jararaca": {
+      "sugestoes": [
+        {
+          "sugestao": "Ajustar o horário da publicação noturna para as 18:00.",
+          "porque": "Publicações às 18h rendem 2,6x o normal, enquanto postar às 12h rende 0,8x."
+        },
+        {
+          "sugestao": "Produzir mais conteúdos no formato 'Mito × Fato' e com o gancho 'Na conta de quem?'.",
+          "porque": "'Na conta de quem? conta de luz' alcançou 8,4x o normal no YouTube e 'Mito × Fato' alcançou 2,1x no YouTube com 1,3% de engajamento."
+        },
+        {
+          "sugestao": "Agendar os vídeos principais para a quinta-feira e monitorar os poucos dados do Instagram e TikTok.",
+          "porque": "Quinta-feira rende 1,4x o normal (contra 0,8x no domingo); como o Instagram teve apenas 2 posts e o TikTok 0 views, faltam dados nestas redes para conclusões mais profundas."
+        }
+      ]
+    },
+    "fafito": {
+      "sugestoes": [
+        {
+          "sugestao": "Inserir uma publicação no horário das 19:00 e focar as melhores ofertas na segunda-feira.",
+          "porque": "O horário das 19h rende 4,6x o normal e a segunda-feira é o melhor dia do perfil, rendendo 6,7x o normal."
+        },
+        {
+          "sugestao": "Nomar o produto ou oferta no título do vídeo em vez de usar apenas 'Link na bio'.",
+          "porque": "Como todos os vídeos foram registrados apenas com o título 'Link na bio', os dados atuais são escassos e impedem saber quais produtos geraram mais interesse (variando de 8,9x a 0,5x no YouTube)."
+        },
+        {
+          "sugestao": "Remanejar o foco do TikTok, Facebook e X para concentrar forças no YouTube e Instagram.",
+          "porque": "TikTok (14 posts), Facebook (14 posts) e X (14 posts) tiveram quase zero visualizações, enquanto o YouTube gerou 1343 visualizações e o Instagram cresceu +4800%."
+        }
+      ]
+    }
+  }
+}
