@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2026-12-27T00:05:36.296Z",
+ "atualizado_em": "2026-12-27T15:40:05.626Z",
  "fontes": {
+  "wikipedia": {
+   "ok": true,
+   "lidos": 15
+  },
   "trends": {
    "ok": true,
    "lidos": 10
-  },
-  "wikipedia": {
-   "ok": true,
-   "lidos": 0
   },
   "ibge": {
    "ok": true,
@@ -43,7 +43,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -94,7 +94,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -187,7 +187,7 @@
    "id": "pornografia",
    "fonte": "wikipedia",
    "termo": "Pornografia",
-   "volume": 4068,
+   "volume": 4178,
    "noticias": [
     {
      "titulo": "Pornografia",
@@ -196,7 +196,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -247,7 +247,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -632,7 +632,7 @@
     }
    ],
    "primeira": "2026-12-25T15:59:20.240Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1356,7 +1356,7 @@
    "id": "roupa nova",
    "fonte": "wikipedia",
    "termo": "Roupa Nova",
-   "volume": 6360,
+   "volume": 6518,
    "noticias": [
     {
      "titulo": "Roupa Nova",
@@ -1365,7 +1365,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1382,7 +1382,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1424,7 +1424,7 @@
    "id": "dominic mclaughlin",
    "fonte": "wikipedia",
    "termo": "Dominic McLaughlin",
-   "volume": 3821,
+   "volume": 6678,
    "noticias": [
     {
      "titulo": "Dominic McLaughlin",
@@ -1433,7 +1433,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1458,7 +1458,7 @@
    "id": "harry potter serie de televisao",
    "fonte": "wikipedia",
    "termo": "Harry Potter (série de televisão)",
-   "volume": 3461,
+   "volume": 4568,
    "noticias": [
     {
      "titulo": "Harry Potter (série de televisão)",
@@ -1467,7 +1467,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-26T15:17:33.671Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2049,6 +2049,410 @@
    ],
    "primeira": "2026-12-27T00:05:36.296Z",
    "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "mc loma",
+   "fonte": "wikipedia",
+   "termo": "MC Loma",
+   "volume": 6710,
+   "noticias": [
+    {
+     "titulo": "MC Loma",
+     "link": "https://pt.wikipedia.org/wiki/MC_Loma",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rogerio marcico",
+   "fonte": "wikipedia",
+   "termo": "Rogério Márcico",
+   "volume": 4947,
+   "noticias": [
+    {
+     "titulo": "Rogério Márcico",
+     "link": "https://pt.wikipedia.org/wiki/Rog%C3%A9rio_M%C3%A1rcico",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "xhamster",
+   "fonte": "wikipedia",
+   "termo": "XHamster",
+   "volume": 4241,
+   "noticias": [
+    {
+     "titulo": "XHamster",
+     "link": "https://pt.wikipedia.org/wiki/XHamster",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "avenida brasil 2",
+   "fonte": "wikipedia",
+   "termo": "Avenida Brasil 2",
+   "volume": 3364,
+   "noticias": [
+    {
+     "titulo": "Avenida Brasil 2",
+     "link": "https://pt.wikipedia.org/wiki/Avenida_Brasil_2",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "kiko is hot",
+   "fonte": "wikipedia",
+   "termo": "Kiko is Hot",
+   "volume": 3077,
+   "noticias": [
+    {
+     "titulo": "Kiko is Hot",
+     "link": "https://pt.wikipedia.org/wiki/Kiko_is_Hot",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "alexandre borges",
+   "fonte": "wikipedia",
+   "termo": "Alexandre Borges",
+   "volume": 3058,
+   "noticias": [
+    {
+     "titulo": "Alexandre Borges",
+     "link": "https://pt.wikipedia.org/wiki/Alexandre_Borges",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "xbox game pass",
+   "fonte": "trends",
+   "termo": "xbox game pass",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Game Pass: limites do Xbox Cloud Gaming e como comprar horas",
+     "link": "https://exame.com/tecnologia/examelab/xbox-na-nuvem-o-que-conferir-antes-de-comprar-horas-ou-assinar-o-game-pass/",
+     "veiculo": "Exame"
+    },
+    {
+     "titulo": "OLOCO! XBOX VAI VOLTAR ATRÁS NO XCLOUD?! E KOJIMA SURPREENDE!",
+     "link": "https://xboxers.com.br/oloco-xbox-vai-voltar-atras-no-xcloud-e-kojima-surpreende/",
+     "veiculo": "Xboxers"
+    },
+    {
+     "titulo": "Game Pass investigado em Itália pelos limites na cloud",
+     "link": "https://www.futurebehind.com/noticias/game-pass-investigado-italia-cloud-gaming/",
+     "veiculo": "Future Behind"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Serviço de jogos em nuvem do Xbox passa a ser investigado na Itália.",
+     "gancho": "O serviço de jogos na nuvem da Microsoft entrou na mira das autoridades."
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "santa clara x estrela amadora",
+   "fonte": "trends",
+   "termo": "santa clara x estrela amadora",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Santa Clara x Estrela Vermelha AO VIVO! Assista ao jogo do Campeonato Português de graça no Youtube da ESPN",
+     "link": "https://www.espn.com.br/futebol/portugues/artigo/_/id/17677369/santa-clara-estrela-vermelha-assista-jogo-do-portugues-no-youtube-da-espn",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Santa Clara X E. Amadora - AO MINUTO",
+     "link": "https://maisfutebol.iol.pt/jogo/aominuto/santa-clara/e-amadora/13838201",
+     "veiculo": "Maisfutebol"
+    },
+    {
+     "titulo": "Pepa destaca \"resiliência\" do Estrela para alcançar os seus objetivos",
+     "link": "https://www.rtp.pt/noticias/futebol-nacional/pepa-destaca-resiliencia-do-estrela-para-alcancar-os-seus-objetivos_d1787836",
+     "veiculo": "RTP"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bebe",
+   "fonte": "trends",
+   "termo": "bebê",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Menina de 1 ano morre após ser atropelada por carro de aplicativo em Chapada dos Guimarães (MT)",
+     "link": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/menina-de-1-ano-morre-apos-ser-atropelada-por-carro-de-aplicativo-em-chapada-dos-guimaraes-mt.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Criança morre após ser atingida por carro de motorista de aplicativo",
+     "link": "https://www.gazetadigital.com.br/editorias/cidades/crianca-morre-apos-ser-atingida-por-carro-de-motorista-de-aplicativo/869182",
+     "veiculo": "Gazeta Digital"
+    },
+    {
+     "titulo": "Criança de 1 ano e 5 meses morre após ser atropelada em frente à residência em Chapada dos Guimarães",
+     "link": "https://www.alochapada.com.br/chapada/crianca-de-1-ano-e-5-meses-morre-apos-ser-atropelada-em-frente-a-residencia-em-chapada-dos-guimaraes/22873",
+     "veiculo": "Alochapada"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "terminal sao mateus",
+   "fonte": "trends",
+   "termo": "terminal são mateus",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Queda de balão provoca incêndio no Terminal São Mateus, na zona leste de SP",
+     "link": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/27/queda-de-balao-provoca-incendio-no-terminal-sao-mateus-na-zona-leste-de-sp.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Balão provoca incêndio em terminal de ônibus em SP",
+     "link": "https://oglobo.globo.com/brasil/noticia/2026/12/27/balao-provoca-incendio-em-terminal-de-onibus-em-sp.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Vídeo: Terminal de ônibus pega fogo após queda de balão na zona Leste de São Paulo",
+     "link": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/video-terminal-de-onibus-pega-fogo-apos-queda-de-balao-na-zona-leste-de-sao-paulo/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Queda de balão causa incêndio no Terminal São Mateus na zona leste de São Paulo.",
+     "gancho": "Um terminal de ônibus em São Paulo foi atingido por fogo após queda de balão."
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "previsao do tempo jundiai",
+   "fonte": "trends",
+   "termo": "previsão do tempo jundiai",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Previsão do tempo hoje para Itupeva (SP): Sol, com nevoeiro ao amanhecer; o céu fica com muitas nuvens à tarde e à noite chove",
+     "link": "https://g1.globo.com/sp/sorocaba-jundiai/previsao-do-tempo/noticia/2026/12/27/previsao-do-tempo-hoje-para-itupeva-sp-sol-com-nevoeiro-ao-amanhecer-o-ceu-fica-com-muitas-nuvens-a-tarde-e-a-noite-chove.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Previsão do tempo hoje para Jarinu (SP): Sol com algumas nuvens; não chove",
+     "link": "https://g1.globo.com/sp/sorocaba-jundiai/previsao-do-tempo/noticia/2026/12/26/previsao-do-tempo-hoje-para-jarinu-sp-sol-com-algumas-nuvens-nao-chove.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Previsão do tempo hoje para Jarinu (SP): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
+     "link": "https://g1.globo.com/sp/sorocaba-jundiai/previsao-do-tempo/noticia/2026/12/25/previsao-do-tempo-hoje-para-jarinu-sp-sol-e-muitas-nuvens-a-tarde-a-noite-ocorrem-pancadas-de-chuva.ghtml",
+     "veiculo": "G1"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "empoli",
+   "fonte": "trends",
+   "termo": "empoli",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Best of ESPN New York (Clips) - NY GameDay Hour 1: Will the Giants win the NFC East?",
+     "link": "https://www.espn.com/radio/play/_/id/50891091",
+     "veiculo": "ESPN"
+    },
+    {
+     "titulo": "Catanzaro vs. Empoli (Dec 27, 2026) Team Stats",
+     "link": "https://www.espn.com/soccer/team-stats/_/gameId/401899477/league/ita.2",
+     "veiculo": "ESPN"
+    },
+    {
+     "titulo": "Coventry vs. Chelsea (Dec 27, 2026) Team Stats",
+     "link": "https://www.espn.com/soccer/team-stats/_/gameId/401878736/league/eng.1",
+     "veiculo": "ESPN"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "al nassr x al wasl",
+   "fonte": "trends",
+   "termo": "al-nassr x al wasl",
+   "volume": 20000,
+   "noticias": [
+    {
+     "titulo": "Amazonense do Al Wasl projeta duelo com CR7 e brinca: \"Que não marque contra a gente\"",
+     "link": "https://ge.globo.com/am/noticia/2026/12/26/amazonense-do-al-wasl-projeta-duelo-com-cr7-e-brinca-que-nao-marque-contra-a-gente.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Com 992 gols, Cristiano Ronaldo tem ótimo retrospecto contra o Al-Wasl",
+     "link": "https://www.metropoles.com/esportes/com-992-gols-cristiano-ronaldo-tem-otimo-retrospecto-contra-o-al-wasl",
+     "veiculo": "Metrópoles"
+    },
+    {
+     "titulo": "Al-Nassr x Al Wasl: horário e onde assistir neste domingo",
+     "link": "https://ofluminense.com.br/al-nassr-al-wasl-champions-asia-27-dezembro-2026-onde-assistir/",
+     "veiculo": "O Fluminense"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Amazonense do Al Wasl brinca sobre enfrentar Cristiano Ronaldo na partida de hoje.",
+     "gancho": "Olha o que o brasileiro falou antes de encarar o robozão!"
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "previsao do tempo rj",
+   "fonte": "trends",
+   "termo": "previsão do tempo rj",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Rio tem 4º dia seguido de calor nível 5 com máxima de 41°C e falta de luz",
+     "link": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/26/rio-4-dia-calor-nivel-5-41c-falta-de-luz.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Rio enfrenta neste domingo o quinto dia em alerta máximo de calor",
+     "link": "https://valor.globo.com/brasil/noticia/2026/12/27/rio-enfrenta-neste-domingo-o-quinto-dia-em-alerta-mximo-de-calor.ghtml",
+     "veiculo": "Valor Econômico"
+    },
+    {
+     "titulo": "Com temperatura elevada, Rio entra no quarto dia com nível de Calor 5",
+     "link": "https://www.infomoney.com.br/mercados/com-temperatura-elevada-rio-entra-no-quarto-dia-com-nivel-de-calor-5/",
+     "veiculo": "InfoMoney"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "especializacao",
+   "fonte": "trends",
+   "termo": "especialização",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "UnB abre inscrições para especialização gratuita 2027",
+     "link": "https://infoeducacao.com.br/unb-abre-inscricoes-para-especializacao-gratuita-2027/",
+     "veiculo": "InfoEducação"
+    },
+    {
+     "titulo": "Instituto Federal abre 135 vagas em 5 cursos gratuitos de especialização",
+     "link": "https://www.pebsp.com/instituto-federal-abre-135-vagas-em-5-cursos-gratuitos-de-especializacao-dcs/",
+     "veiculo": "PEBSP"
+    },
+    {
+     "titulo": "Especialização gratuita em Educação, Desenvolvimento Territorial e Sustentabilidade abre inscrições",
+     "link": "https://infoeducacao.com.br/especializacao-gratuita-em-educacao-desenvolvimento-territorial-e-sustentabilidade-abre-inscricoes/",
+     "veiculo": "InfoEducação"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Explicar como funcionam cursos de especialização gratuitos em instituições públicas de ensino.",
+     "gancho": "Você sabia que dá para fazer pós-graduação de graça no Brasil?"
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "estevao willian",
+   "fonte": "trends",
+   "termo": "estêvão willian",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Chelsea reach decision on selling Estevao to Arsenal for £90m in January",
+     "link": "https://www.football365.com/news/arsenal-chelsea-estevao-january-transfer-decision-reached",
+     "veiculo": "Football365"
+    },
+    {
+     "titulo": "Arsenal Target Estevao as Chelsea Set £90m Asking Price",
+     "link": "https://beritajejaring.co.id/en/arsenal-targets-estevao-chelsea",
+     "veiculo": "BeritaJejaring.co.id"
+    },
+    {
+     "titulo": "Chelsea have already signed a more exciting talent than Estevao",
+     "link": "https://www.footballfancast.com/chelsea-have-already-signed-a-more-exciting-talent-than-estevao/",
+     "veiculo": "Football FanCast"
+    }
+   ],
+   "primeira": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-27T15:40:05.626Z",
    "situacao": "descartado",
    "canais": []
   }
