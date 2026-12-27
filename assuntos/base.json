@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2026-12-26T15:17:33.671Z",
+ "atualizado_em": "2026-12-27T00:05:36.296Z",
  "fontes": {
-  "wikipedia": {
-   "ok": true,
-   "lidos": 15
-  },
   "trends": {
    "ok": true,
    "lidos": 10
+  },
+  "wikipedia": {
+   "ok": true,
+   "lidos": 0
   },
   "ibge": {
    "ok": true,
@@ -1763,6 +1763,292 @@
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
    "ultima": "2026-12-26T15:17:33.671Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "clima para amanha",
+   "fonte": "trends",
+   "termo": "clima para amanhã",
+   "volume": 500000,
+   "noticias": [
+    {
+     "titulo": "Previsão do tempo hoje para Manaus (AM): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+     "link": "https://g1.globo.com/am/amazonas/previsao-do-tempo/noticia/2026/12/24/previsao-do-tempo-hoje-para-manaus-am-ceu-nublado-com-possibilidade-de-garoa-de-manha-a-tarde-o-sol-aparece-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Clima para amanhã em Manaus: domingo tem pancadas de chuva pela manhã e início da tarde",
+     "link": "https://novo2026.portaldoholanda.com.br/manaus/clima-para-amanha-em-manaus-domingo-tem-pancadas-de-chuva-pela-manha-e-inicio-da-tarde",
+     "veiculo": "Portal do Holanda"
+    },
+    {
+     "titulo": "Previsão do tempo em Manaus hoje: veja como fica o clima nesta sexta-feira",
+     "link": "https://www.terra.com.br/noticias/previsao-do-tempo/previsao-do-tempo-em-manaus-hoje-veja-como-fica-o-clima-nesta-sexta-feira,f59f4796b2cc2648906a6634161e60cdevoxn4s8.html",
+     "veiculo": "Terra"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "weather tomorrow",
+   "fonte": "trends",
+   "termo": "weather tomorrow",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Vietnam Morning Monitor: Danish man caught running red light, Hanoi temperatures to drop to 9°C on Christmas night",
+     "link": "https://news.tuoitre.vn/vietnam-morning-monitor-danish-man-caught-running-red-light-hanoi-temperatures-to-drop-to-9c-on-christmas-night-103261223211535571.htm",
+     "veiculo": "Tuoi Tre News | The News Gateway to Vietnam"
+    },
+    {
+     "titulo": "Weather forecast for tonight and tomorrow (December 27, 2026): Northern Vietnam will experience intense cold, while Central Vietnam will have scattered showers.",
+     "link": "https://www.vietnam.vn/en/du-bao-thoi-tiet-dem-nay-va-ngay-mai-27-12-2026-bac-bo-ret-dam-trung-bo-mua-rao-rai-rac",
+     "veiculo": "Vietnam.vn"
+    },
+    {
+     "titulo": "Northern Vietnam experiences peak cold weather.",
+     "link": "https://www.vietnam.vn/en/mien-bac-ret-dinh-diem",
+     "veiculo": "Vietnam.vn"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "kevin feige",
+   "fonte": "trends",
+   "termo": "kevin feige",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Kevin Feige’s ‘Doomsday’ Plan to Cure Marvel Fatigue: Blow It Up and Start Over",
+     "link": "https://www.wsj.com/business/media/kevin-feiges-doomsday-plan-to-cure-marvel-fatigue-blow-it-up-and-start-over-5170548d",
+     "veiculo": "WSJ"
+    },
+    {
+     "titulo": "Kevin Feige Says Avengers: Secret Wars Will Be the 'End of the Multiverse Saga' in the MCU",
+     "link": "https://www.ign.com/articles/avengers-secret-wars-will-be-the-end-of-the-multiverse-saga-says-marvel-studios-president-kevin-feige",
+     "veiculo": "IGN"
+    },
+    {
+     "titulo": "MCU Is Returning to a Single Universe — So What Happens to America Chavez? Marvel’s Multiverse Hero Could Lose the Power That Defines Her",
+     "link": "https://www.toy-people.com/en/?p=118138",
+     "veiculo": "玩具人 TOY PEOPLE"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Explique a origem do multiverso nos quadrinhos e como ele surgiu.",
+     "gancho": "Como a ideia de universos paralelos virou uma febre mundial?"
+    }
+   ],
+   "nota": 8,
+   "validade": "semanas"
+  },
+  {
+   "id": "defesa civil do estado de santa catarina",
+   "fonte": "trends",
+   "termo": "defesa civil do estado de santa catarina",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Atualização: Temporais com fortes rajadas de vento no sábado (26) e chuva pontualmente intensa no domingo (27)",
+     "link": "https://defesacivil.sc.gov.br/atualizacao-temporais-com-fortes-rajadas-de-vento-no-sabado-26-e-chuva-pontualmente-intensa-no-domingo-27/",
+     "veiculo": "Defesa Civil - SC"
+    },
+    {
+     "titulo": "Após onda de calor de mais de 40ºC, tempestade com ventos de até 100 km/h e granizo atinge SC e mais quatro estados",
+     "link": "https://www.nsctotal.com.br/tempo/apos-onda-de-calor-de-mais-de-40oc-tempestade-com-ventos-de-ate-100-km-h-e-granizo-atinge-sc-e-mais-quatro-estados",
+     "veiculo": "NSC Total"
+    },
+    {
+     "titulo": "Fortes rajadas de vento deixam mais de 27 mil unidades sem energia no Sul de SC",
+     "link": "https://engeplus.com.br/noticia/fortes-rajadas-de-vento-deixam-mais-de-27-mil-unidades-sem-energia-no-sul-de-sc",
+     "veiculo": "Portal Engeplus"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "magic x raptors",
+   "fonte": "trends",
+   "termo": "magic x raptors",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Raptors vs. Magic Predictions, Player Props & Best Bets",
+     "link": "https://news.bet365.com/en-us/article/nba-raptors-magic-predictions-player-props-best-bets/2026122613163763865",
+     "veiculo": "bet365"
+    },
+    {
+     "titulo": "Raptors vs Magic LIVE, Score Updates, Stats and NBA Play-by-Play",
+     "link": "https://www.vavel.com/en-us/nba/2026/12/26/1285173-raptors-vs-magic-live-score-updates-stats-and-nba-regular-season-play-by-play.html",
+     "veiculo": "VAVEL.com"
+    },
+    {
+     "titulo": "Orlando Magic vs. Toronto Raptors: Game Preview",
+     "link": "https://orlandomagic.com/news/orlando-magic-toronto-raptors-game-preview-injury-report-20261226",
+     "veiculo": "NBA.com"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "renata sorrah",
+   "fonte": "trends",
+   "termo": "renata sorrah",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Nazaré confusa? Filha expõe Renata Sorrah em dúvida sobre presente: 'Não é caro'",
+     "link": "https://noticiasdatv.uol.com.br/noticia/celebridades/nazare-confusa-filha-expoe-renata-sorrah-em-duvida-sobre-presente-nao-e-caro-161337",
+     "veiculo": "Notícias da TV"
+    },
+    {
+     "titulo": "Filha de Renata Sorrah divulga áudio da mãe pedindo ajuda",
+     "link": "https://revistaquem.globo.com/video/filha-de-renata-sorrah-divulga-audio-da-mae-pedindo-ajuda-15360534.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Renata Sorrah diverte a web ao pedir ajuda com presente de amigo oculto",
+     "link": "https://odia.ig.com.br/diversao/celebridades/2026/12/7334543-renata-sorrah-diverte-a-web-ao-pedir-ajuda-com-presente-de-amigo-oculto.html",
+     "veiculo": "O Dia"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "paulo borrachinha",
+   "fonte": "trends",
+   "termo": "paulo borrachinha",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Paulo Borrachinha aceita desafio de amigo de Adesanya por duelo no UFC: 'Mande o contrato'",
+     "link": "https://www.espn.com.br/mma/ufc/artigo/_/id/17678616/paulo-borrachinha-aceita-desafio-de-amigo-de-adesanya-por-duelo-no-ufc-mande-o-contrato",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Amigo de Adesanya sobe o tom e desafia Borrachinha: \"Vou te mandar para a PFL\"",
+     "link": "https://www.uol.com.br/esporte/ultimas-noticias/ag-fight/2026/12/26/amigo-de-adesanya-sobe-o-tom-e-desafia-borrachinha-vou-te-mandar-para-a-pfl.htm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Top 3 do UFC chama Borrachinha de 'frouxo' e desafia para combate: 'Quando quiser'",
+     "link": "https://www.itatiaia.com.br/esportes/lutas/ufc/top-3-do-ufc-chama-borrachinha-de-frouxo-e-desafia-para-combate-quando-quiser/",
+     "veiculo": "Rádio Itatiaia"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "robert eggers",
+   "fonte": "trends",
+   "termo": "robert eggers",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Robert Eggers on Why Werwulf's Ending Was Always Going to Be 'Incredibly Bleak and Merciless'",
+     "link": "https://time.com/article/2026/12/25/werwulf-ending-robert-eggers-interview/",
+     "veiculo": "Time Magazine"
+    },
+    {
+     "titulo": "Wolf culling to 'werewolf trials': The real-life history behind gruelling medieval horror film Werwulf",
+     "link": "https://www.bbc.com/culture/article/20261223-wolf-culling-to-werewolf-trials-the-real-life-history-behind-gruelling-medieval-horror-film-werwulf",
+     "veiculo": "BBC"
+    },
+    {
+     "titulo": "Aaron Taylor-Johnson Spent Four Hours Putting on His 'Werwulf' Makeup",
+     "link": "https://variety.com/2026/film/news/aaron-taylor-johnson-werwulf-prosthetic-makeup-team-1236978828/",
+     "veiculo": "Variety"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Explique a história real de julgamentos de lobisomens na Idade Média.",
+     "gancho": "Você sabia que pessoas já foram julgadas de verdade por serem lobisomens?"
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "bengals",
+   "fonte": "trends",
+   "termo": "bengals",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Scouting Report Week 16 2026: Indianapolis Colts",
+     "link": "https://www.bengals.com/news/scouting-report-week-16-2026-indianapolis-colts",
+     "veiculo": "Cincinnati Bengals"
+    },
+    {
+     "titulo": "!Heres Got the ways to watch Canada U20 vs Switzerland U20 Live Free …",
+     "link": "https://steady.page/en/iihf-world-junior-hockey/posts/1deb7e5a-5e3e-4a1b-9083-913829b4e771",
+     "veiculo": "Steady"
+    },
+    {
+     "titulo": "Fanatics Sportsbook Promo Code YAHOO26: Get Up To $1,000 In Bonuses - Start With Bengals at Colts",
+     "link": "https://sports.yahoo.com/betting/promos/article/fanatics-sportsbook-promo-code-yahoo26-get-up-to-1000-in-bonuses---start-with-bengals-at-colts-170000040.html",
+     "veiculo": "Yahoo Sports"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "sheron menezzes",
+   "fonte": "trends",
+   "termo": "sheron menezzes",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Resumo de Por Você: Próximo capítulo da novela, segunda, 28 de dezembro",
+     "link": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-por-voce-proximo-capitulo-da-novela-segunda-28-de-dezembro-161290",
+     "veiculo": "Notícias da TV"
+    },
+    {
+     "titulo": "Resumo ‘Por Você: confira os capítulos de 28 de dezembro a 02 de janeiro",
+     "link": "https://redeglobo.globo.com/redebahia/noticia/resumo-por-voce-confira-os-capitulos-de-28-de-dezembro-a-02-de-janeiro.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "5 acontecimentos que mudam o jogo: Resumo de Por Você de 26/12 a 02/01 (Bela e Vanessa)",
+     "link": "https://www.otempo.com.br/opiniao/andre-romano/2026/12/26/5-acontecimentos-que-mudam-o-jogo-resumo-de-por-voce-de-2612-a-0201-bela-e-vanessa",
+     "veiculo": "O Tempo"
+    }
+   ],
+   "primeira": "2026-12-27T00:05:36.296Z",
+   "ultima": "2026-12-27T00:05:36.296Z",
    "situacao": "descartado",
    "canais": []
   }
