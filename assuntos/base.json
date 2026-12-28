@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-28T00:17:59.527Z",
+ "atualizado_em": "2026-12-28T19:27:03.989Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 0
+   "lidos": 15
   },
   "trends": {
    "ok": true,
@@ -11,7 +11,7 @@
   },
   "ibge": {
    "ok": true,
-   "lidos": 0
+   "lidos": 1
   }
  },
  "erro_ia": "",
@@ -43,7 +43,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -196,7 +196,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -247,7 +247,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -657,7 +657,7 @@
    "id": "lista de filmes de maior bilheteria",
    "fonte": "wikipedia",
    "termo": "Lista de filmes de maior bilheteria",
-   "volume": 2379,
+   "volume": 3166,
    "noticias": [
     {
      "titulo": "Lista de filmes de maior bilheteria",
@@ -665,8 +665,8 @@
      "veiculo": "Wikipédia"
     }
    ],
-   "primeira": "2026-12-25T15:59:20.240Z",
-   "ultima": "2026-12-25T15:59:20.240Z",
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1365,7 +1365,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1433,7 +1433,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1467,7 +1467,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2073,7 +2073,7 @@
    "id": "rogerio marcico",
    "fonte": "wikipedia",
    "termo": "Rogério Márcico",
-   "volume": 4947,
+   "volume": 8864,
    "noticias": [
     {
      "titulo": "Rogério Márcico",
@@ -2082,7 +2082,7 @@
     }
    ],
    "primeira": "2026-12-27T15:40:05.626Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2747,6 +2747,436 @@
    ],
    "primeira": "2026-12-28T00:17:59.527Z",
    "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "freddie mercury",
+   "fonte": "wikipedia",
+   "termo": "Freddie Mercury",
+   "volume": 6890,
+   "noticias": [
+    {
+     "titulo": "Freddie Mercury",
+     "link": "https://pt.wikipedia.org/wiki/Freddie_Mercury",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "hytalo santos",
+   "fonte": "wikipedia",
+   "termo": "Hytalo Santos",
+   "volume": 5539,
+   "noticias": [
+    {
+     "titulo": "Hytalo Santos",
+     "link": "https://pt.wikipedia.org/wiki/Hytalo_Santos",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "titas banda",
+   "fonte": "wikipedia",
+   "termo": "Titãs (banda)",
+   "volume": 4094,
+   "noticias": [
+    {
+     "titulo": "Titãs (banda)",
+     "link": "https://pt.wikipedia.org/wiki/Tit%C3%A3s_(banda)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tony bellotto",
+   "fonte": "wikipedia",
+   "termo": "Tony Bellotto",
+   "volume": 3789,
+   "noticias": [
+    {
+     "titulo": "Tony Bellotto",
+     "link": "https://pt.wikipedia.org/wiki/Tony_Bellotto",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "marcelo fromer",
+   "fonte": "wikipedia",
+   "termo": "Marcelo Fromer",
+   "volume": 3420,
+   "noticias": [
+    {
+     "titulo": "Marcelo Fromer",
+     "link": "https://pt.wikipedia.org/wiki/Marcelo_Fromer",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "andre rieu",
+   "fonte": "wikipedia",
+   "termo": "André Rieu",
+   "volume": 3036,
+   "noticias": [
+    {
+     "titulo": "André Rieu",
+     "link": "https://pt.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "z library",
+   "fonte": "wikipedia",
+   "termo": "Z-Library",
+   "volume": 2902,
+   "noticias": [
+    {
+     "titulo": "Z-Library",
+     "link": "https://pt.wikipedia.org/wiki/Z-Library",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bruna biancardi",
+   "fonte": "trends",
+   "termo": "bruna biancardi",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Bruna Biancardi relata uso de taping para minimizar dores na reta final da gravidez: 'Mariah está muito grande'",
+     "link": "https://gshow.globo.com/comportamento/maternidade/noticia/bruna-biancardi-relata-uso-de-taping-para-minimizar-dores-na-reta-final-da-gravidez-mariah-esta-muito-grande.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Bruna Biancardi fala se 3ª filha nasceu e exibe mala de maternidade",
+     "link": "https://entretenimento.r7.com/bebe-mamae/bruna-biancardi-fala-se-3-filha-nasceu-e-exibe-mala-de-maternidade-27122026/",
+     "veiculo": "R7 Entretenimento"
+    },
+    {
+     "titulo": "Bruna Biancardi abre álbum de fotos e exibe barrigão, ultrassom de Mariah e registros especiais com a família",
+     "link": "https://www.estrelando.com.br/nota/2026/12/27/bruna-biancardi-abre-album-de-fotos-e-exibe-barrigao-ultrassom-de-mariah-e-registros-especiais-com-a-familia-341079",
+     "veiculo": "Estrelando"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "sessao da tarde",
+   "fonte": "trends",
+   "termo": "sessão da tarde",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Sessão da Tarde na TV Globo: veja os filmes da semana de 28 de dezembro a 01 de janeiro de 2027",
+     "link": "https://gshow.globo.com/tv/noticia/sessao-da-tarde-na-tv-globo-veja-os-filmes-da-semana-de-28-de-dezembro-a-01-de-janeiro-de-2027.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Sessão da Tarde hoje: Qual filme a Globo exibe nesta segunda-feira (28/12/2026)",
+     "link": "https://capricho.abril.com.br/entretenimento/sessao-da-tarde-hoje-qual-filme-a-globo-exibe-nesta-segunda-feira-28-12-2026/",
+     "veiculo": "Capricho"
+    },
+    {
+     "titulo": "Sessão da Tarde hoje (28/12): Velozes e Furiosos 6 traz surpresa nos créditos finais que conecta a história a outro filme da franquia",
+     "link": "https://www.adorocinema.com/noticias/filmes/noticia-1000238426/",
+     "veiculo": "AdoroCinema"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "boots southerland",
+   "fonte": "trends",
+   "termo": "boots southerland",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "'Rough-and-tumble' cowboy actor Boots Southerland dies in Moriarty at 80",
+     "link": "https://www.koat.com/article/rough-and-tumble-cowboy-actor-boots-southerland-dies-in-moriarty-at-80/74799427",
+     "veiculo": "KOAT"
+    },
+    {
+     "titulo": "‘Yellowstone’ star died on Christmas Day: ‘Hopped on that saddle for his last ride’",
+     "link": "https://www.pennlive.com/entertainment/2026/12/yellowstone-star-died-on-christmas-day-hopped-on-that-saddle-for-his-last-ride.html",
+     "veiculo": "PennLive.com"
+    },
+    {
+     "titulo": "‘Yellowstone’ Actor Marlin ‘Boots’ Southerland Dies at 80",
+     "link": "https://people.com/yellowstone-actor-marlin-boots-southerland-dies-80-12423917",
+     "veiculo": "People.com"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "el nino e la nina",
+   "fonte": "trends",
+   "termo": "el nino e la nina",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Get Ready for Heat Like Human Civilization Has Never Known",
+     "link": "https://www.theatlantic.com/science/2026/12/el-nino-2027-heat/689931/",
+     "veiculo": "The Atlantic"
+    },
+    {
+     "titulo": "How global heat in 2027 could preview the temperatures expected in 2035",
+     "link": "https://www.washingtonpost.com/climate-environment/interactive/2026/12/23/how-global-heat-2027-could-preview-temperatures-expected-2035/",
+     "veiculo": "The Washington Post"
+    },
+    {
+     "titulo": "It’s likely the nation’s hottest year on record — and the ‘super’ El Niño is only partly to blame",
+     "link": "https://ipmnewsroom.org/its-likely-the-nations-hottest-year-on-record-and-the-super-el-nino-is-only-partly-to-blame/",
+     "veiculo": "IPM Newsroom"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Entenda como o super El Niño pode provocar o ano mais quente registrado",
+     "gancho": "Você sabia que o El Niño pode bater recordes históricos de calor"
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "lucas moura",
+   "fonte": "trends",
+   "termo": "lucas moura",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Negociando renovação no São Paulo, Lucas Moura 'veta' rivais e tem MLS como prioridade em caso de saída",
+     "link": "https://www.espn.com.br/futebol/sao-paulo/artigo/_/id/17682992/sao-paulo-negociando-renovacao-lucas-moura-veta-rivais-tem-mls-como-prioridade-caso-saida",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Joanna: Lucas pediu tempo para avaliar renovação; São Paulo está cauteloso",
+     "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/28/joanna-lucas-pediu-tempo-para-avaliar-renovacao-sao-paulo-esta-cauteloso.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "São Paulo inicia conversas com Lucas por renovação, mas definição fica para janeiro",
+     "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/26/sao-paulo-inicia-conversas-com-lucas-por-renovacao-mas-definicao-fica-para-janeiro.ghtml",
+     "veiculo": "ge"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Lucas Moura negocia renovação no São Paulo e coloca MLS como opção",
+     "gancho": "Lucas Moura pediu tempo para definir se renova com o São Paulo"
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "onda de frio",
+   "fonte": "trends",
+   "termo": "onda de frio",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "O que esperar do El Niño para 2027",
+     "link": "https://super.abril.com.br/web-stories-abril/o-que-esperar-do-el-nino-para-2027/",
+     "veiculo": "Super"
+    },
+    {
+     "titulo": "Defesa Civil prevê janeiro mais quente que a média e com temporais em São Paulo",
+     "link": "https://oglobo.globo.com/blogs/clima-extremo/noticia/2026/12/26/defesa-civil-preve-janeiro-mais-quente-que-a-media-e-com-temporais-em-sao-paulo.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Do calor extremo às enchentes mortais: como o El Niño está castigando a América Latina",
+     "link": "https://jovempan.com.br/brasil/do-calor-extremo-as-enchentes-mortais-como-o-el-nino-esta-castigando-a-america-latina/",
+     "veiculo": "Jovem Pan"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bola de ouro",
+   "fonte": "trends",
+   "termo": "bola de ouro",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Cristiano diz que meta de mil gols será 'ainda melhor' do que Champions e Bola de Ouro",
+     "link": "https://www.espn.com.br/futebol/artigo/_/id/17683121/cristiano-ronaldo-diz-que-meta-de-mil-gols-sera-ainda-melhor-do-que-champions-e-bola-de-ouro-e-revela-como-lida-com-pressao",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Cristiano Ronaldo diz que milésimo gol será mais especial que primeira Bola de Ouro: 'Sonho com isso'",
+     "link": "https://oglobo.globo.com/esportes/noticia/2026/12/28/cristiano-ronaldo-diz-que-milesimo-gol-sera-mais-especial-que-primeira-bola-de-ouro-sonho-com-isso.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Cristiano Ronaldo mostra ansiedade por milésimo gol: ‘Será maior que 1ª Champions e 1ª Bola de Ouro’",
+     "link": "https://www.estadao.com.br/esportes/futebol/cristiano-ronaldo-mostra-ansiedade-por-milesimo-gol-sera-maior-que-1-champions-e-1-bola-de-ouro-npres/",
+     "veiculo": "Estadão"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Cristiano Ronaldo afirma que o milésimo gol supera a Bola de Ouro",
+     "gancho": "Cristiano Ronaldo revelou o sonho que supera a Bola de Ouro"
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "paul walker",
+   "fonte": "trends",
+   "termo": "paul walker",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Vin Diesel Pays Tribute to Paul Walker 13 Years After His Death: ‘I Was Lucky… I Got to Call You My Brother’",
+     "link": "https://www.imdb.com/pt/news/ni66134770/",
+     "veiculo": "IMDb"
+    },
+    {
+     "titulo": "Sessão da Tarde na TV Globo: veja os filmes da semana de 28 de dezembro a 01 de janeiro de 2027",
+     "link": "https://gshow.globo.com/tv/noticia/sessao-da-tarde-na-tv-globo-veja-os-filmes-da-semana-de-28-de-dezembro-a-01-de-janeiro-de-2027.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Sessão da Tarde hoje: Qual filme a Globo exibe nesta segunda-feira (28/12/2026)",
+     "link": "https://capricho.abril.com.br/entretenimento/sessao-da-tarde-hoje-qual-filme-a-globo-exibe-nesta-segunda-feira-28-12-2026/",
+     "veiculo": "Capricho"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "gil vicente x arouca",
+   "fonte": "trends",
+   "termo": "gil vicente x arouca",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Gil Vicente-Arouca: olhos nos três pontos... e na Europa",
+     "link": "https://www.abola.pt/futebol/jogo/gil-vicente-arouca-11216390/liveblog",
+     "veiculo": "A Bola"
+    },
+    {
+     "titulo": "Vítor Severino promete ambição em Barcelos: \"Vamos lá com o objetivo de ganhar\"",
+     "link": "https://cnnportugal.iol.pt/liga/arouca/vitor-severino-promete-ambicao-em-barcelos-vamos-la-com-o-objetivo-de-ganhar",
+     "veiculo": "CNN Portugal"
+    },
+    {
+     "titulo": "Temos de ser proactivos e estar concentrados no nosso jogo",
+     "link": "https://correiodominho.pt/noticias/temos-de-ser-proactivos-e-estar-concentrados-no-nosso-jogo/173091",
+     "veiculo": "Correio do Minho"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "alcaraz",
+   "fonte": "trends",
+   "termo": "alcaraz",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Alcaraz - Musetti: resumen, resultado y estadísticas de las semifinales del Six Kings Slam 2026",
+     "link": "https://www.marca.com/tenis/2026/12/28/6b328a5d06320bee0272922d-directo.html",
+     "veiculo": "MARCA"
+    },
+    {
+     "titulo": "Qué es el Six Kings Slam, el torneo de tenis que paga 6 millones al campeón",
+     "link": "https://www.365scores.com/es/news/que-es-el-six-kings-slam-formato-duelos/",
+     "veiculo": "365Scores"
+    },
+    {
+     "titulo": "Novak Djokovic y Carlos Alcaraz, criticados por la promoción del Six Kings Slam",
+     "link": "https://www.tennisworldes.com/tenis/news/Tenis_Historias/95215/novak-djokovic-y-carlos-alcaraz-criticados-por-la-promocion-del-six-kings-slam/",
+     "veiculo": "Tennis World ES"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ibge disponibiliza agenda semanal com programacoes para os dias 28 12 a 3 de janeiro",
+   "fonte": "ibge",
+   "termo": "IBGE disponibiliza Agenda semanal com programações para os dias 28/12 a 3 de janeiro",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "IBGE disponibiliza semanalmente sua agenda. - Foto: Agência IBGE O Instituto Brasileiro de Geografia e Estatística (IBGE) divulgou hoje (28) a Agenda IBGE para a semana de 28 de dezembro de 2026 a 3 d",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49186-ibge-disponibiliza-agenda-semanal-com-programacoes-para-os-dias-28-12-a-3-de-janeiro.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-28T19:27:03.989Z",
    "situacao": "descartado",
    "canais": []
   }
