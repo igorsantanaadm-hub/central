@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-27T15:40:05.626Z",
+ "atualizado_em": "2026-12-28T00:17:59.527Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 15
+   "lidos": 0
   },
   "trends": {
    "ok": true,
@@ -2453,6 +2453,300 @@
    ],
    "primeira": "2026-12-27T15:40:05.626Z",
    "ultima": "2026-12-27T15:40:05.626Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "passageiro",
+   "fonte": "trends",
+   "termo": "passageiro",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "O passageiro que não embarcou: mistério em Ponta Grossa",
+     "link": "https://www.paranashop.com.br/post/contos-do-paranashop-o-passageiro-que-nao-embarcou",
+     "veiculo": "Paranashop"
+    },
+    {
+     "titulo": "Voo desvia para Portugal antes de cruzar o Atlântico após passageiro morrer a bordo",
+     "link": "https://aeroin.net/voo-desvia-para-portugal-antes-de-cruzar-o-atlantico-apos-passageiro-morrer-a-bordo/",
+     "veiculo": "AEROIN"
+    },
+    {
+     "titulo": "Passageira tira da esteira a mala despachada com a rodinha quebrada e descobre que a companhia tem prazo para consertar ou trocar a bagagem",
+     "link": "https://crusoe.com.br/economia/mala-despachada-rodinha-quebrada-prazo/",
+     "veiculo": "Crusoé"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "luto",
+   "fonte": "trends",
+   "termo": "luto",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Luto: Jogador de 19 anos morre durante o sono",
+     "link": "https://www.noticiasaominuto.com.br/esporte/2439627/luto-jogador-de-19-anos-morre-durante-o-sono",
+     "veiculo": "Notícias ao Minuto Brasil"
+    },
+    {
+     "titulo": "Luto em Itália: jogador de 19 anos morre durante o sono",
+     "link": "https://www.abola.pt/noticias/luto-em-italia-jogador-de-19-anos-morre-durante-o-sono-2026122518513207147",
+     "veiculo": "A Bola"
+    },
+    {
+     "titulo": "Futebol italiano de luto pela morte de jovem jogador: terá morrido durante o sono",
+     "link": "https://www.ojogo.pt/internacional/artigo/futebol-italiano-de-luto-pela-morte-de-jovem-jogador-tera-morrido-durante-o-sono/18162709",
+     "veiculo": "O Jogo"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tinga",
+   "fonte": "trends",
+   "termo": "tinga",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Tinga atualiza arrecadação e avalia estrutura do CT do Inter: \"Aquém da grandeza\"",
+     "link": "https://gauchazh.clicrbs.com.br/esportes/inter/noticia/2026/12/tinga-atualiza-arrecadacao-e-avalia-estrutura-do-ct-do-inter-aquem-da-grandeza-cmy4pi03b01ma012vqs25on75.html",
+     "veiculo": "GZH"
+    },
+    {
+     "titulo": "Tinga revela arrecadação milionária e mantém projeto para reformular CT do Inter",
+     "link": "https://somoscolorados.com/tinga-revela-arrecadacao-milionaria-e-mantem-projeto-para-reformular-ct-do-inter",
+     "veiculo": "Portal Somos Colorados"
+    },
+    {
+     "titulo": "Tinga avalia estrutura do CT do Inter e aponta prioridade para reconstrução do clube",
+     "link": "https://zonamista.com.br/tinga-avalia-estrutura-do-ct-do-inter-e-aponta-prioridade-para-reconstrucao-do-clube/",
+     "veiculo": "Zona Mista"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Tinga revela arrecadacao milionaria para projeto de reconstrucao do CT do Inter",
+     "gancho": "Tinga atualizou a arrecadacao para a reforma do CT do Inter"
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "retrospectiva 2026 globo",
+   "fonte": "trends",
+   "termo": "retrospectiva 2026 globo",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "QUIZ: Aconteceu em 2026 ou não? Teste seus conhecimentos sobre o ano que termina",
+     "link": "https://g1.globo.com/pop-arte/noticia/2026/12/27/quiz-aconteceu-em-2026-ou-nao-teste-seus-conhecimentos-sobre-o-ano-que-termina.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "O futuro é agora: como 2026 antecipou desafios que figuras centrais enfrentarão no ano que vem",
+     "link": "https://veja.abril.com.br/revista-veja/o-futuro-e-agora-como-2026-antecipou-desafios-que-figuras-centrais-enfrentarao-no-ano-que-vem/",
+     "veiculo": "VEJA"
+    },
+    {
+     "titulo": "2026 não vai envelhecer tão cedo – Eugênio Bucci",
+     "link": "https://www.brasil247.com/blog/2026-nao-vai-envelhecer-tao-cedo/",
+     "veiculo": "Brasil 247"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "pistons x trail blazers",
+   "fonte": "trends",
+   "termo": "pistons x trail blazers",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Trail Blazers vs Pistons LIVE, Score Updates, Stats and NBA Play-by-Play (0-0)",
+     "link": "https://www.vavel.com/en-us/nba/2026/12/27/1285251-trail-blazers-vs-pistons-live-score-updates-stats-and-nba-play-by-play.html",
+     "veiculo": "VAVEL.com"
+    },
+    {
+     "titulo": "Portland faces Detroit on 3-game losing streak",
+     "link": "https://www.foxsports.com/articles/nba/portland-faces-detroit-on-3game-losing-streak",
+     "veiculo": "FOX Sports"
+    },
+    {
+     "titulo": "Pistons vs. Trail Blazers Prediction, Odds, Picks, Best Bets for Dec. 27",
+     "link": "https://www.fanduel.com/research/pistons-vs-trail-blazers-prediction-nba-odds-spread-best-bets-for-12-27-2026",
+     "veiculo": "FanDuel"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "banho",
+   "fonte": "trends",
+   "termo": "banho",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Praia lotada exige atenção redobrada para evitar afogamentos",
+     "link": "https://g1.globo.com/ce/ceara/videos-cetv-1-edicao/video/praia-lotada-exige-atencao-redobrada-para-evitar-afogamentos-15364717.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Onde nadar com segurança no verão? Veja orientações da Defesa Civil",
+     "link": "https://sbtnews.sbt.com.br/noticia/brasil/onde-nadar-seguranca-verao-defesa-civil",
+     "veiculo": "SBT News"
+    },
+    {
+     "titulo": "Defesa Civil alerta para riscos de banho em reservatórios e córregos | Diário do Grande ABC - Notícias e informações",
+     "link": "https://www.dgabc.com.br/Noticia/4376506/defesa-civil-alerta-para-riscos-de-banho-em-reservatorios-e-corregos",
+     "veiculo": "Diário do Grande ABC"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Defesa Civil faz alerta sobre riscos de banho em reservatorios e corregos",
+     "gancho": "A Defesa Civil fez um alerta sobre banho em reservatorios no verao"
+    }
+   ],
+   "nota": 6,
+   "validade": "dias"
+  },
+  {
+   "id": "fatima do sul",
+   "fonte": "trends",
+   "termo": "fatima do sul",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Com água baixando, Fátima do Sul alerta para riscos de doenças e acidentes",
+     "link": "https://www.campograndenews.com.br/brasil/cidades/com-agua-baixando-fatima-do-sul-alerta-para-riscos-de-doencas-e-acidentes",
+     "veiculo": "Campo Grande News"
+    },
+    {
+     "titulo": "Prefeitura de Fátima do Sul confirma 76 pessoas desabrigadas",
+     "link": "https://g1.globo.com/ms/mato-grosso-do-sul/ms2/video/prefeitura-de-fatima-do-sul-confirma-76-pessoas-desabrigadas-15354393.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Fátima do Sul decreta emergência na saúde por 180 dias após enchentes",
+     "link": "https://www.capitalnews.com.br/politica-e-poder/executivo/fatima-do-sul-decreta-emergencia-na-saude-por-180-dias-apos-enchentes/452233",
+     "veiculo": "Capital News"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "gado",
+   "fonte": "trends",
+   "termo": "gado",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Morre aos 96 anos Rogério Márcico, dublador do Barney de 'Os Flintstones' e ator de 'O Rei do Gado' e 'Chiquititas'",
+     "link": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/12/26/morre-aos-96-anos-rogerio-marcico-dublador-do-barney-de-os-flintstones-e-ator-de-o-rei-do-gado-e-chiquititas.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Rogério Márcico (1930 - 2026) - Morre Rogério Márcico, ator de 'O Rei do Gado' e 'Chiquititas', aos 96 anos",
+     "link": "https://www1.folha.uol.com.br/ilustrada/2026/12/morre-rogerio-marcico-ator-de-o-rei-do-gado-e-chiquititas-aos-96-anos.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Morre Rogério Márcico, ator de Chiquititas e voz de Barney, dos Flintstones",
+     "link": "https://sbtnews.sbt.com.br/noticia/cultura/morre-rogerio-marcico-ator-de-chiquititas-e-voz-de-barney-aos-96-anos",
+     "veiculo": "SBT News"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "hugo souza",
+   "fonte": "trends",
+   "termo": "hugo souza",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Breno Bidon revela conversa e reage à saída de Yuri Alberto do Corinthians: \"Respeito a decisão\"",
+     "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/27/breno-bidon-revela-conversa-e-reage-a-saida-de-yuri-alberto-do-corinthians-respeito-a-decisao.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Hugo Souza brinca sobre Yuri Alberto no Palmeiras: 'Meto a porrada nele'",
+     "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/27/hugo-souza-brinca-sobre-yuri-alberto-no-palmeiras-meto-a-porrada-nele.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Hugo Souza sobre 'convite' de Carlos Miguel para Yuri Alberto: 'Eu mato ele'",
+     "link": "https://www.espn.com.br/futebol/corinthians/artigo/_/id/17681283/corinthians-hugo-souza-brinca-campanha-carlos-miguel-e-manda-recado-yuri-alberto-mato-se-for-para-palmeiras",
+     "veiculo": "ESPN Brasil"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Hugo Souza brinca em entrevista sobre possivel saida de Yuri Alberto do Corinthians",
+     "gancho": "Hugo Souza respondeu com humor sobre declaracao envolvendo Yuri Alberto"
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "spurs x hawks",
+   "fonte": "trends",
+   "termo": "spurs x hawks",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Spurs x Hawks: horário do jogo de Wembanyama na NBA",
+     "link": "https://ofluminense.com.br/spurs-hawks-nba-wembanyama-27-dezembro-2026/",
+     "veiculo": "O Fluminense"
+    },
+    {
+     "titulo": "Poste francês dos Spurs em dúvida para Atlanta após 41 pontos",
+     "link": "https://www.flashscore.pt/noticias/basquetebol-nba-nba-entorse-num-tornozelo-deixa-wembanyama-em-duvida-para-o-jogo-com-os-hawks/2LU7nDCs/",
+     "veiculo": "Flashscore.pt"
+    },
+    {
+     "titulo": "San Antonio Spurs x Atlanta Hawks: onde assistir, horário e campanha na NBA",
+     "link": "https://www.365scores.com/pt-br/news/magazine/san-antonio-spurs-atlanta-hawks-onde-assistir-horario/",
+     "veiculo": "365Scores"
+    }
+   ],
+   "primeira": "2026-12-28T00:17:59.527Z",
+   "ultima": "2026-12-28T00:17:59.527Z",
    "situacao": "descartado",
    "canais": []
   }
