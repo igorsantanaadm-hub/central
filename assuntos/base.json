@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-29T03:15:09.982Z",
+ "atualizado_em": "2026-12-29T16:47:55.675Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 0
+   "lidos": 15
   },
   "trends": {
    "ok": true,
@@ -11,7 +11,7 @@
   },
   "ibge": {
    "ok": true,
-   "lidos": 1
+   "lidos": 3
   }
  },
  "erro_ia": "",
@@ -55,7 +55,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -199,7 +199,7 @@
    "id": "pornografia",
    "fonte": "wikipedia",
    "termo": "Pornografia",
-   "volume": 4178,
+   "volume": 4586,
    "noticias": [
     {
      "titulo": "Pornografia",
@@ -208,7 +208,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -250,7 +250,7 @@
    "id": "brasil",
    "fonte": "wikipedia",
    "termo": "Brasil",
-   "volume": 3729,
+   "volume": 5102,
    "noticias": [
     {
      "titulo": "Brasil",
@@ -259,7 +259,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -669,7 +669,7 @@
    "id": "lista de filmes de maior bilheteria",
    "fonte": "wikipedia",
    "termo": "Lista de filmes de maior bilheteria",
-   "volume": 3166,
+   "volume": 3445,
    "noticias": [
     {
      "titulo": "Lista de filmes de maior bilheteria",
@@ -678,7 +678,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1445,7 +1445,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2094,7 +2094,7 @@
     }
    ],
    "primeira": "2026-12-27T15:40:05.626Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2792,7 +2792,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2868,7 +2868,7 @@
    "id": "z library",
    "fonte": "wikipedia",
    "termo": "Z-Library",
-   "volume": 2902,
+   "volume": 3342,
    "noticias": [
     {
      "titulo": "Z-Library",
@@ -2877,7 +2877,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3188,7 +3188,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3467,6 +3467,465 @@
    ],
    "primeira": "2026-12-29T03:15:09.982Z",
    "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "cuba",
+   "fonte": "wikipedia",
+   "termo": "Cuba",
+   "volume": 18611,
+   "noticias": [
+    {
+     "titulo": "Cuba",
+     "link": "https://pt.wikipedia.org/wiki/Cuba",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "miguel diaz canel",
+   "fonte": "wikipedia",
+   "termo": "Miguel Díaz-Canel",
+   "volume": 12330,
+   "noticias": [
+    {
+     "titulo": "Miguel Díaz-Canel",
+     "link": "https://pt.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "marco rubio",
+   "fonte": "wikipedia",
+   "termo": "Marco Rubio",
+   "volume": 8552,
+   "noticias": [
+    {
+     "titulo": "Marco Rubio",
+     "link": "https://pt.wikipedia.org/wiki/Marco_Rubio",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "fidel castro",
+   "fonte": "wikipedia",
+   "termo": "Fidel Castro",
+   "volume": 7779,
+   "noticias": [
+    {
+     "titulo": "Fidel Castro",
+     "link": "https://pt.wikipedia.org/wiki/Fidel_Castro",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "raul castro",
+   "fonte": "wikipedia",
+   "termo": "Raúl Castro",
+   "volume": 6489,
+   "noticias": [
+    {
+     "titulo": "Raúl Castro",
+     "link": "https://pt.wikipedia.org/wiki/Ra%C3%BAl_Castro",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "che guevara",
+   "fonte": "wikipedia",
+   "termo": "Che Guevara",
+   "volume": 5950,
+   "noticias": [
+    {
+     "titulo": "Che Guevara",
+     "link": "https://pt.wikipedia.org/wiki/Che_Guevara",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "wagner leonardo",
+   "fonte": "wikipedia",
+   "termo": "Wagner Leonardo",
+   "volume": 3230,
+   "noticias": [
+    {
+     "titulo": "Wagner Leonardo",
+     "link": "https://pt.wikipedia.org/wiki/Wagner_Leonardo",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "luighi",
+   "fonte": "trends",
+   "termo": "luighi",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Palmeiras terá retorno de atacante emprestado após negociação por venda esfriar; veja os bastidores",
+     "link": "https://www.espn.com.br/futebol/palmeiras/artigo/_/id/17684839/palmeiras-retorno-luighi-negociacao-venda-esfriar",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Palmeiras aguarda propostas por Luighi após retorno de empréstimo",
+     "link": "https://www.lance.com.br/palmeiras/palmeiras-aguarda-propostas-por-luighi-apos-retorno-de-emprestimo.html",
+     "veiculo": "LANCE!"
+    },
+    {
+     "titulo": "De volta ao Palmeiras? Luighi tem futuro definido nos Estados Unidos",
+     "link": "https://palmeirasonline.com/2026/12/29/de-volta-ao-palmeiras-luighi-tem-futuro-definido-nos-estados-unidos/",
+     "veiculo": "Palmeiras Online"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Atacante Luighi retorna ao Palmeiras apos negociacao de venda esfriar",
+     "gancho": "O atacante Luighi esta de volta ao Palmeiras."
+    }
+   ],
+   "nota": 6,
+   "validade": "dias"
+  },
+  {
+   "id": "rio atmosferico",
+   "fonte": "trends",
+   "termo": "rio atmosférico",
+   "volume": 200,
+   "noticias": [],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ghost of yotei pc",
+   "fonte": "trends",
+   "termo": "ghost of yotei pc",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Ghost of Yotei ganha versão não oficial para PC com DLSS, Ray Tracing nativo e até 60 FPS",
+     "link": "https://www.tudocelular.com/software/noticias/n270484/ghost-of-yotei-versao-nao-oficial-pc-dlss.html",
+     "veiculo": "TudoCelular.com"
+    },
+    {
+     "titulo": "Ghost of Yōtei: versão PC não oficial consegue correr entre 15 e 30 FPS",
+     "link": "https://news.instant-gaming.com/pt/artigos/23759-ghost-of-yotei-versao-pc-nao-oficial-consegue-correr-entre-15-e-30-fps",
+     "veiculo": "Instant Gaming News"
+    },
+    {
+     "titulo": "Ghost of Yōtei já roda no PC com DLSS e ray tracing",
+     "link": "https://cromossomonerd.com.br/games/ghost-of-yotei-pc-dlss-ray-tracing/",
+     "veiculo": "Cromossomo Nerd"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "caixao",
+   "fonte": "trends",
+   "termo": "caixão",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Quem é Vitória Magnus, jovem levada de caminhão-guincho",
+     "link": "https://ndmais.com.br/obituario/quem-e-vitoria-magnus-jovem-caminhao-pai/",
+     "veiculo": "ND Mais"
+    },
+    {
+     "titulo": "Pai leva caixão da filha de 18 anos em caminhão-guincho da família durante despedida: 'Foi a viagem mais triste que o pai já fez'",
+     "link": "https://www.correio24horas.com.br/brasil/pai-leva-caixao-da-filha-de-18-anos-em-caminhao-guincho-da-familia-durante-despedida-foi-a-viagem-mais-triste-que-o-pai-ja-fez-1226",
+     "veiculo": "Jornal Correio"
+    },
+    {
+     "titulo": "Pai leva caixão da filha em caminhão-guincho em despedida emocionante em Navegantes",
+     "link": "https://hcnoticias.com.br/geral/pai-leva-caixao-da-filha-em-caminhao-guincho-em-despedida-emocionante-em-navegantes-202119",
+     "veiculo": "HC Notícias"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "minha casa minha vida",
+   "fonte": "trends",
+   "termo": "minha casa, minha vida",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Parceria entre Tocantins e União garante mais 176 moradias do ‘Minha Casa, Minha Vida’ na região da ARSO 92 em Palmas",
+     "link": "https://clebertoledo.com.br/politica/parceria-entre-tocantins-e-uniao-garante-mais-176-moradias-do-minha-casa-minha-vida-na-regiao-da-arso-92-em-palmas/",
+     "veiculo": "Cleber Toledo"
+    },
+    {
+     "titulo": "Moradia popular em Palmas: Arso 92 chega a 624 apartamentos e 96 já foram entregues",
+     "link": "https://www.jornaldotocantins.com.br/cidades/moradia-popular-em-palmas-arso-92-chega-a-624-apartamentos-e-96-ja-foram-entregues-1.3496213",
+     "veiculo": "Jornal do Tocantins"
+    },
+    {
+     "titulo": "Ampliada a oferta habitacional em Palmas, com 176 novas moradias na região da ARSO 92",
+     "link": "https://conexaoto.com.br/2026/12/29/ampliada-a-oferta-habitacional-em-palmas-com-176-novas-moradias-na-regiao-da-arso-92",
+     "veiculo": "Conexão Tocantins"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rodovia presidente dutra",
+   "fonte": "trends",
+   "termo": "rodovia presidente dutra",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Homem morre em acidente com carreta na Dutra, na Zona Norte do Rio",
+     "link": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/acidente-na-via-dutra.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Homem morre ao ser atingido por carreta na Dutra, altura da Zona Norte",
+     "link": "https://odia.ig.com.br/rio-de-janeiro/2026/12/7335557-homem-morre-ao-ser-atingido-por-carreta-na-dutra-altura-da-zona-norte.html",
+     "veiculo": "O Dia"
+    },
+    {
+     "titulo": "Acidente com carreta na Dutra deixa uma pessoa morta e causa congestionamento",
+     "link": "https://noticias.r7.com/jr-24h/boletim-jr-24h/video/acidente-com-carreta-na-dutra-deixa-uma-pessoa-morta-e-causa-congestionamento-29122026/",
+     "veiculo": "R7"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "gasolina",
+   "fonte": "trends",
+   "termo": "gasolina",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Governo planeja retirar gradualmente subsídio à gasolina a partir de janeiro",
+     "link": "https://www1.folha.uol.com.br/mercado/2026/12/governo-planeja-retirar-gradualmente-subsidio-a-gasolina-a-partir-de-janeiro.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Imposto zero da gasolina acaba na quinta, e sem novo decreto a cobrança também volta para o etanol",
+     "link": "https://www.otempo.com.br/economia/2026/12/28/imposto-zero-da-gasolina-acaba-na-quinta-e-sem-novo-decreto-a-cobranca-tambem-volta-para",
+     "veiculo": "O Tempo"
+    },
+    {
+     "titulo": "Subvenção do diesel: MP 1.406 destina R$ 15,4 bilhões via ANP",
+     "link": "https://imprensa24h.com.br/subvencao-diesel-15-4-bilhoes-mp-1406-2026/",
+     "veiculo": "Imprensa 24h"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Governo planeja retirar gradualmente o subsidio da gasolina em janeiro",
+     "gancho": "O governo planeja retirar o subsidio da gasolina gradualmente."
+    },
+    {
+     "perfil": "e-voce",
+     "pauta": "Plano para retirar subsidio da gasolina divide opinioes sobre economia e inflacao",
+     "gancho": "O governo quer retirar o subsidio da gasolina. E voce?"
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Governo estuda fim gradual do subsidio da gasolina a partir de janeiro",
+     "gancho": "Vem ai o fim do subsidio da gasolina em janeiro."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "al ain",
+   "fonte": "trends",
+   "termo": "al ain",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Como comprar ingressos para United FC x Al-Ain: preços, data do jogo e vendas de última hora",
+     "link": "https://www.goal.com/br/ingressos-viagens/partida/como-comprar-ingressos-para-united-fc-x-al-ain-precos-data-do-jogo-e-vendas-de-ultima-hora/A~bltb6647096182812cf",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "How to get United FC vs Al-Ain tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
+     "link": "https://www.goal.com/en-ca/tickets-travel/match/united-fc-al-ain-tickets/A~bltb6647096182812cf",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "Tuesday 29th December 2026 Football Match Fixieren",
+     "link": "https://www.thenigerianvoice.com/sports/378672/tuesday-29th-december-2026-football-match-fixieren.html",
+     "veiculo": "Nigerian Voice"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "jau",
+   "fonte": "trends",
+   "termo": "jaú",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Operação Labirinto prende cinco pessoas da mesma família em Jaú",
+     "link": "https://g1.globo.com/sp/bauru-marilia/videos-tem-noticias-1-edicao/video/operacao-labirinto-prende-cinco-pessoas-da-mesma-familia-em-jau-15369926.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "JCNET: Operação prende 5 da mesma família por desvios de R$ 15 milhões",
+     "link": "https://sampi.net.br/bauru/noticias/3028136/regional/2026/12/operacao-prende-5-da-mesma-familia-por-desvios-de-r-15-milhoes",
+     "veiculo": "sampi.net.br"
+    },
+    {
+     "titulo": "OPERAÇÃO LABIRINTO APURA SUSPEITA DE DESVIO DE QUASE R$ 15 MILHÕES ENVOLVENDO CINCO PESSOAS DA MESMA FAMÍLIA EM JAÚ. Vídeo",
+     "link": "https://www.energianaweb.com.br/noticia/operacao-labirinto-apura-suspeita-de-desvio-de-quase-r-15-milhoes-envolvendo-cinco-pessoas-da-mesma-familia-em-jau.-video-/9489",
+     "veiculo": "ENERGIA NA WEB"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rossano maranhao",
+   "fonte": "trends",
+   "termo": "rossano maranhão",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Lula comunica troca no comando do Banco do Brasil e diz querer reorganizar bancos públicos",
+     "link": "https://www1.folha.uol.com.br/mercado/2026/12/lula-comunica-troca-no-banco-do-brasil-e-diz-querer-reorganizar-bancos-publicos.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Ações do Banco do Brasil sobem com expectativa de mudança no comando",
+     "link": "https://g1.globo.com/economia/noticia/2026/12/29/acoes-do-banco-do-brasil-sobem-com-expectativa-de-mudanca-no-comando.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Banco do Brasil (BBAS3): ações sobem mais de 1% com notícia sobre novo CEO",
+     "link": "https://www.infomoney.com.br/mercados/banco-do-brasil-bbas3-desempenho-ceo/",
+     "veiculo": "InfoMoney"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Lula comunica troca no comando do Banco do Brasil e acoes sobem",
+     "gancho": "O governo anunciou mudanca no comando do Banco do Brasil."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Governo comunica mudanca no comando do Banco do Brasil e mercado reage",
+     "gancho": "Teve mudanca anunciada no comando do Banco do Brasil."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "desocupacao cai para 5 0 no trimestre encerrado em novembro a menor taxa da serie historica",
+   "fonte": "ibge",
+   "termo": "Desocupação cai para 5,0% no trimestre encerrado em novembro, a menor taxa da série histórica",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "População ocupada chegou a 103,8 milhões, a maior da série histórica - Foto: Bruno Peres/Agência Brasil A taxa de desocupação caiu para 5,0% no trimestre encerrado em novembro, a menor da série histór",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49192-desocupacao-cai-para-5-0-no-trimestre-encerrado-em-novembro-a-menor-taxa-da-serie-historica.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Desocupacao cai para cinco por cento no trimestre segundo dados do IBGE",
+     "gancho": "A taxa de desocupacao caiu para cinco por cento."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "IBGE divulga que taxa de desocupacao caiu para cinco por cento",
+     "gancho": "A taxa de desocupacao no pais caiu para cinco por cento."
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "taxa de desocupacao e de 5 0 e taxa de subutilizacao e de 12 7 no trimestre encerrado em novembro",
+   "fonte": "ibge",
+   "termo": "Taxa de desocupação é de 5,0% e taxa de subutilização é de 12,7% no trimestre encerrado em novembro",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "A taxa de desocupação (5,0%) no trimestre encerrado em novembro caiu 0,3 p.p. (ponto percentual) frente ao trimestre terminado em agosto (5,3%) e ficou estável ante o trimestre de setembro a novembro ",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-29T16:47:55.675Z",
    "situacao": "descartado",
    "canais": []
   }
