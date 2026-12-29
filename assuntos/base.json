@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-28T19:27:03.989Z",
+ "atualizado_em": "2026-12-29T03:15:09.982Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 15
+   "lidos": 0
   },
   "trends": {
    "ok": true,
@@ -27,6 +27,18 @@
   {
    "data": "2027-01-07",
    "titulo": "Pesquisa Industrial Mensal: Produção Física - Brasil"
+  },
+  {
+   "data": "2027-01-12",
+   "titulo": "Índice Nacional de Preços ao Consumidor"
+  },
+  {
+   "data": "2027-01-12",
+   "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+  },
+  {
+   "data": "2027-01-12",
+   "titulo": "Sistema Nacional de Pesquisa de Custos e Índices da Construção Civil"
   }
  ],
  "itens": [
@@ -3176,7 +3188,285 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-28T19:27:03.989Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "nuggets x timberwolves",
+   "fonte": "trends",
+   "termo": "nuggets x timberwolves",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "O dirigente que fez os Timberwolves se tornarem o maior pesadelo dos Nuggets e o que assistir no Disney+",
+     "link": "https://www.espn.com.br/disneyplus/artigo/_/id/17675980/dirigente-fez-timberwolves-tornarem-maior-pesadelo-nuggets-que-assistir-disneyplus",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Nuggets x Timberwolves: horário e onde assistir à NBA ao vivo",
+     "link": "https://revistaoeste.com/esporte/nuggets-timberwolves-onde-assistir-28-12-2026/",
+     "veiculo": "Revista Oeste"
+    },
+    {
+     "titulo": "Denver Nuggets x Minnesota Timberwolves: palpite e prévia, NBA, 29 de dez. de 2026",
+     "link": "https://theplayoffs.news/palpites/nba-denver-nuggets-x-minnesota-timberwolves-palpite-29-12-2026/",
+     "veiculo": "The Playoffs"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "brandon williams",
+   "fonte": "trends",
+   "termo": "brandon williams",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Every player from California to play for the Golden State Warriors - Brandon Williams",
+     "link": "https://www.sacbee.com/sports/article318769298.html",
+     "veiculo": "Sacramento Bee"
+    },
+    {
+     "titulo": "Mark Wade Played 11 Games for the Warriors",
+     "link": "https://cwibc.co.id/en/mark-wade-warriors-california",
+     "veiculo": "cwibc.co.id"
+    },
+    {
+     "titulo": "Mark Wade’s 11-Game Golden State Warriors Stint Ended in 1988",
+     "link": "https://gadget.qoo10.co.id/en/news/mark-wade-11-game-golden-state-warriors-stint-1988/",
+     "veiculo": "gadget.qoo10.co.id"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "devin booker",
+   "fonte": "trends",
+   "termo": "devin booker",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Warriors vs Suns LIVE, Score Updates, Stats and NBA Play-by-Play (33-36)",
+     "link": "https://www.vavel.com/en-us/nba/2026/12/28/1285310-warriors-vs-suns-live-score-nba.html",
+     "veiculo": "VAVEL.com"
+    },
+    {
+     "titulo": "Golden State plays Phoenix for conference showdown",
+     "link": "https://www.foxsports.com/articles/nba/golden-state-plays-phoenix-for-conference-showdown",
+     "veiculo": "FOX Sports"
+    },
+    {
+     "titulo": "Experts Love These Prop Bets for Suns vs Warriors",
+     "link": "https://www.si.com/nba/suns/onsi/experts-love-these-prop-bets-phoenix-suns-golden-state-warriors",
+     "veiculo": "Sports Illustrated"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "novela quem ama cuida",
+   "fonte": "trends",
+   "termo": "novela quem ama cuida",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Resumo da semana de Quem Ama Cuida de 4 a 9 de janeiro: Pilar descobre que Otoniel esteve no prédio de Arthur",
+     "link": "https://gshow.globo.com/novelas/quem-ama-cuida/resumo/20270104-a-20270110-06dd02c2964c4d558e055ba3845a7b48.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Resumo de Quem Ama Cuida: Próximo capítulo da novela, terça, 29 de dezembro",
+     "link": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-quem-ama-cuida-proximo-capitulo-da-novela-terca-29-de-dezembro-161288",
+     "veiculo": "Notícias da TV"
+    },
+    {
+     "titulo": "Nicolau consola Brigitte: confira resumo de Quem Ama Cuida nesta segunda-feira, 28/12",
+     "link": "https://veja.abril.com.br/cultura/nicolau-consola-brigitte-confira-resumo-de-quem-ama-cuida-nesta-segunda-feira-28-12/",
+     "veiculo": "VEJA"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ana de armas",
+   "fonte": "trends",
+   "termo": "ana de armas",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "5 R-Rated Ana De Armas Movies That Are 10/10 Masterpieces",
+     "link": "https://www.cbr.com/best-r-rated-ana-de-armas-movies-list/",
+     "veiculo": "Comic Book Resources"
+    },
+    {
+     "titulo": "Ana de Armas and Keanu Reeves’ R-Rated 99-Minute Erotic Thriller Is Free to Stream",
+     "link": "https://www.polygon.com/ana-de-armas-keanu-reeves-movies-knock-knock-free-stream-pluto-tv-december-2026/",
+     "veiculo": "Polygon.com"
+    },
+    {
+     "titulo": "Knock Knock Streams Free on Pluto TV",
+     "link": "https://beritajejaring.co.id/en/knock-knock-free-pluto-streaming",
+     "veiculo": "BeritaJejaring.co.id"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "afogamento",
+   "fonte": "trends",
+   "termo": "afogamento",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Crianças de 3 e 2 anos morrem afogadas em intervalo de uma hora em Florianópolis",
+     "link": "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/28/criancas-morrem-afogadas-unico-dia-florianopolis.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Menino de 3 anos morre afogado em piscina de casa em SC durante feriadão de Natal",
+     "link": "https://ndmais.com.br/seguranca/menino-de-3-anos-morre-afogado-apos-cair-em-piscina-de-casa-em-indaial/",
+     "veiculo": "ND Mais"
+    },
+    {
+     "titulo": "Morte de bebê de 2 anos é o quarto caso de afogamento registrado em SC em menos de uma semana",
+     "link": "https://www.nsctotal.com.br/cotidiano/morte-de-bebe-de-2-anos-e-o-quarto-caso-de-afogamento-registrado-em-sc-em-menos-de-uma-semana",
+     "veiculo": "NSC Total"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "james bond",
+   "fonte": "trends",
+   "termo": "james bond",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Aaron Taylor-Johnson Says There’s No ‘Animosity’ Between Him and Robert Pattinson After James Bond Casting",
+     "link": "https://people.com/aaron-taylor-johnson-comments-on-robert-pattinson-james-bond-casting-12424682",
+     "veiculo": "People.com"
+    },
+    {
+     "titulo": "Aaron Taylor-Johnson says there’s ‘no animosity’ with Robert Pattinson after James Bond casting",
+     "link": "https://ew.com/aaron-taylor-johnson-says-no-animosity-with-robert-pattinson-after-james-bond-casting-12424419",
+     "veiculo": "Entertainment Weekly"
+    },
+    {
+     "titulo": "Marvel Star Addresses Losing James Bond Role to Robert Pattinson",
+     "link": "https://www.cbr.com/aaron-taylor-johnson-losing-james-bond-robert-pattinson/",
+     "veiculo": "Comic Book Resources"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "chrystian barletta",
+   "fonte": "trends",
+   "termo": "chrystian barletta",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Alvo do São Paulo, Chrystian Barletta tem venda encaminhada pelo Sport para outro clube",
+     "link": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17683745/alvo-sao-paulo-chrystian-barletta-tem-venda-encaminhada-sport-para-houston-dynamo",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Sport confirma sondagem do São Paulo por Barletta e explica por que negócio travou",
+     "link": "https://ge.globo.com/pe/futebol/noticia/2026/12/23/sport-confirma-sondagem-do-sao-paulo-por-barletta-e-explica-por-que-negocio-travou.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Sport negocia venda de Barletta para o Houston Dynamo, da MLS",
+     "link": "https://www.folhape.com.br/esportes/sport-negocia-venda-de-barletta-para-o-houston-dynamo-da-mls/531972/",
+     "veiculo": "Folha PE"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Sport negocia a venda de Chrystian Barletta para o Houston Dynamo da MLS",
+     "gancho": "O Sport negocia a venda de Chrystian Barletta para a MLS."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "br 290",
+   "fonte": "trends",
+   "termo": "br-290",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Motorista de Porsche morre após carro aquaplanar e sair da pista na BR-290, em Gravataí",
+     "link": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/28/motorista-porsche-morre-carro-br-290-porto-alegre.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Homem de 52 anos MORRE após aquaplanar e sair da pista na Freeway | Plantão Gaúcha",
+     "link": "https://gauchazh.clicrbs.com.br/video/homem-de-52-anos-morre-apos-aquaplanar-e-sair-da-pista-na-freeway-plantao-gaucha-cmy7tfu01000f01cgjhlbdqgo.html",
+     "veiculo": "GZH"
+    },
+    {
+     "titulo": "Carro de luxo aquaplana, sai da pista e motorista morre na Freeway",
+     "link": "https://litoralnarede.com.br/carro-de-luxo-aquaplana-sai-da-pista-e-motorista-morre-na-freeway/",
+     "veiculo": "Litoral na Rede"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "boston celtics",
+   "fonte": "trends",
+   "termo": "boston celtics",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "NHL: Edmonton Oilers at Washington Capitals",
+     "link": "https://www.reutersconnect.com/item/nhl-edmonton-oilers-at-washington-capitals/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVVTQVRPREFZMzA2NzQyMDQ",
+     "veiculo": "Reuters Connect"
+    },
+    {
+     "titulo": "NFL playoff race: Rams put their season on the line in Seattle on Christmas Day",
+     "link": "https://www.theguardian.com/sport/2026/dec/25/nfl-playoff-race-rams-seahawks-broncos-chiefs-dolphins",
+     "veiculo": "The Guardian"
+    },
+    {
+     "titulo": "What to watch for when Seahawks face Rams, plus Bob Condotta’s prediction",
+     "link": "https://www.seattletimes.com/sports/seahawks/seahawks-vs-rams-what-to-watch-prediction-for-week-16-christmas-game/",
+     "veiculo": "The Seattle Times"
+    }
+   ],
+   "primeira": "2026-12-29T03:15:09.982Z",
+   "ultima": "2026-12-29T03:15:09.982Z",
    "situacao": "descartado",
    "canais": []
   }
