@@ -11,6 +11,7 @@
 //   { perfil: { ok, erro, coleta, redes, ultima_coleta, posts: [post], seguidores: [{ dia, rede, n }] } }
 //   post = { id, rede, titulo, publicado (ISO), link, visualizacoes, alcance, curtidas, comentarios,
 //            compartilhamentos, salvamentos }   (número ausente = null)
+//          + formato e tema, quando o robô grava (Fafito não grava)
 
 const L = require('./leitura');
 
@@ -84,6 +85,10 @@ function interpretarJsonl(texto) {
     const p = porPost.get(chave) || { id, rede, titulo: '', publicado: null, link: '' };
     if (x.titulo) p.titulo = L.semEntidades(x.titulo);
     if (!p.publicado && horas !== null && horas >= 0) p.publicado = menosHoras(x.data, horas);
+    // formato e tema do post, com o nome que cada robô usa (radar de formatos, 30/12/2026)
+    const formato = x.modelo || x.formato || x.edicao, tema = x.editoria || x.categoria;
+    if (formato) p.formato = String(formato);
+    if (tema) p.tema = String(tema);
     if (x.link || x.permalink) p.link = x.link || x.permalink;
     Object.assign(p, numerosDaLinha(x));
     porPost.set(chave, p);
