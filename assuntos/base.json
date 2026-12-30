@@ -1,25 +1,21 @@
 {
- "atualizado_em": "2026-12-30T01:38:25.892Z",
+ "atualizado_em": "2026-12-30T16:33:41.420Z",
  "fontes": {
+  "wikipedia": {
+   "ok": true,
+   "lidos": 15
+  },
   "trends": {
    "ok": true,
    "lidos": 10
   },
-  "wikipedia": {
-   "ok": true,
-   "lidos": 0
-  },
   "ibge": {
    "ok": true,
-   "lidos": 3
+   "lidos": 2
   }
  },
  "erro_ia": "",
  "agenda": [
-  {
-   "data": "2026-12-29",
-   "titulo": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal"
-  },
   {
    "data": "2027-01-06",
    "titulo": "Índice de Preços ao Produtor - Indústrias Extrativas e de Transformação"
@@ -39,6 +35,10 @@
   {
    "data": "2027-01-12",
    "titulo": "Sistema Nacional de Pesquisa de Custos e Índices da Construção Civil"
+  },
+  {
+   "data": "2027-01-13",
+   "titulo": "Pesquisa Mensal de Serviços"
   }
  ],
  "itens": [
@@ -55,7 +55,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -208,7 +208,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -259,7 +259,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -1445,7 +1445,7 @@
     }
    ],
    "primeira": "2026-12-26T15:17:33.671Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2783,7 +2783,7 @@
    "id": "hytalo santos",
    "fonte": "wikipedia",
    "termo": "Hytalo Santos",
-   "volume": 5539,
+   "volume": 6083,
    "noticias": [
     {
      "titulo": "Hytalo Santos",
@@ -2792,7 +2792,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2877,7 +2877,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3483,7 +3483,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3500,7 +3500,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3517,7 +3517,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3525,7 +3525,7 @@
    "id": "fidel castro",
    "fonte": "wikipedia",
    "termo": "Fidel Castro",
-   "volume": 7779,
+   "volume": 9657,
    "noticias": [
     {
      "titulo": "Fidel Castro",
@@ -3534,7 +3534,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3542,7 +3542,7 @@
    "id": "raul castro",
    "fonte": "wikipedia",
    "termo": "Raúl Castro",
-   "volume": 6489,
+   "volume": 6958,
    "noticias": [
     {
      "titulo": "Raúl Castro",
@@ -3551,7 +3551,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3559,7 +3559,7 @@
    "id": "che guevara",
    "fonte": "wikipedia",
    "termo": "Che Guevara",
-   "volume": 5950,
+   "volume": 7832,
    "noticias": [
     {
      "titulo": "Che Guevara",
@@ -3568,7 +3568,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3895,7 +3895,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "ideia",
    "canais": [
     {
@@ -3925,7 +3925,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -4193,6 +4193,372 @@
    ],
    "primeira": "2026-12-30T01:38:25.892Z",
    "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "007 sem tempo para morrer",
+   "fonte": "wikipedia",
+   "termo": "007 - Sem Tempo para Morrer",
+   "volume": 3319,
+   "noticias": [
+    {
+     "titulo": "007 - Sem Tempo para Morrer",
+     "link": "https://pt.wikipedia.org/wiki/007_-_Sem_Tempo_para_Morrer",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "alina fernandez",
+   "fonte": "wikipedia",
+   "termo": "Alina Fernández",
+   "volume": 2824,
+   "noticias": [
+    {
+     "titulo": "Alina Fernández",
+     "link": "https://pt.wikipedia.org/wiki/Alina_Fern%C3%A1ndez",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "fulgencio batista",
+   "fonte": "wikipedia",
+   "termo": "Fulgencio Batista",
+   "volume": 2730,
+   "noticias": [
+    {
+     "titulo": "Fulgencio Batista",
+     "link": "https://pt.wikipedia.org/wiki/Fulgencio_Batista",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "imposto",
+   "fonte": "trends",
+   "termo": "imposto",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "LCI e LCA passam a pagar IR de 5% em 2027; veja o que muda",
+     "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lci-e-lca-passam-pagar-ir-de-5-em-2027-veja-o-que-muda",
+     "veiculo": "Agência Brasil"
+    },
+    {
+     "titulo": "IR de 5% pode elevar risco de crédito de CRIs e CRAs; veja quanto rendem após o imposto",
+     "link": "https://www.estadao.com.br/einvestidor/onde-investir/ir-de-5-pode-elevar-risco-de-credito-de-cris-e-cras-veja-quanto-rendem-apos-o-imposto/",
+     "veiculo": "Estadão"
+    },
+    {
+     "titulo": "LCI, LCA, CRI e CRA começam a cobrar Imposto de Renda nesta sexta-feira. Entenda",
+     "link": "https://valorinveste.globo.com/produtos/renda-fixa/lci-e-lca/noticia/2026/12/29/lci-lca-cri-e-cra-comecam-a-cobrar-imposto-de-renda-nesta-sexta-feira-entenda.ghtml",
+     "veiculo": "Valor Investe"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Investimentos em LCI LCA CRI e CRA passam a cobrar Imposto de Renda",
+     "gancho": "Novas regras de Imposto de Renda começam a valer para investimentos."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Governo passa a cobrar Imposto de Renda sobre aplicações em LCI e LCA",
+     "gancho": "Mais imposto no seu bolso: LCI e LCA perdem a isenção."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "sao silvestre",
+   "fonte": "trends",
+   "termo": "sao silvestre",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Calor faz São Silvestre colocar chuveiros no trajeto; veja novas medidas",
+     "link": "https://www.uol.com.br/esporte/ultimas-noticias/2026/12/30/calor-sao-silvestre-medidas-2026-sao-paulo.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Olho neles: Fábio Jesus e Núbia Oliveira são esperanças brasileiras para fim de jejum na São Silvestre",
+     "link": "https://ge.globo.com/atletismo/noticia/2026/12/30/olho-neles-fabio-jesus-e-nubia-oliveira-sao-esperancas-brasileiras-para-fim-de-jejum-na-sao-silvestre.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Dedo de Prosa: como enfrentar o calorão",
+     "link": "https://www12.senado.leg.br/radio/1/conexao-senado/2026/12/30/dedo-de-prosa-como-enfrentar-o-calorao",
+     "veiculo": "Senado"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "São Silvestre instala chuveiros no percurso da corrida para amenizar forte calor",
+     "gancho": "A organização da São Silvestre colocou chuveiros para os corredores enfrentarem calor."
+    }
+   ],
+   "nota": 6,
+   "validade": "dias"
+  },
+  {
+   "id": "feriado",
+   "fonte": "trends",
+   "termo": "feriado",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Calendário 2027: governo divulga lista de feriados e pontos facultativos; veja datas",
+     "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/calendario-2027-governo-divulga-lista-de-feriados-e-pontos-facultativos-veja-datas.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Feriados de 2027: como emendar folgas e planejar viagens",
+     "link": "https://viagemeturismo.abril.com.br/manual-do-viajante/feriados-de-2027-veja-como-emendar-folgas-e-planejar-viagens/",
+     "veiculo": "Viagem e Turismo"
+    },
+    {
+     "titulo": "Prefeitura divulga calendário de feriados e pontos facultativos de 2027 em Lucas do Rio Verde",
+     "link": "https://lucasdorioverde.mt.gov.br/site/noticias/15406",
+     "veiculo": "Prefeitura de Lucas do Rio Verde"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Governo divulga a lista oficial de feriados e pontos facultativos de 2027",
+     "gancho": "Já saiu o calendário oficial de feriados para planejar suas viagens."
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "thayane smith",
+   "fonte": "trends",
+   "termo": "thayane smith",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Grávida que aguarda resgate no Pico Paraná é mulher que abandonou Betinho quando ele desapareceu na mesma montanha há um ano",
+     "link": "https://g1.globo.com/pr/parana/noticia/2026/12/30/identidade-mulher-resgate-pico-parana.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Mulher grávida passa mal ao subir Pico Paraná e bombeiros são acionados para resgate",
+     "link": "https://cbncuritiba.com.br/materias/mulher-gravida-passa-mal-ao-subir-pico-parana-e-bombeiros-sao-acionados-para-resgate/",
+     "veiculo": "CBN Curitiba"
+    },
+    {
+     "titulo": "Um ano após abandonar amigo: Thayane é a grávida que precisa de resgate no Pico Paraná, diz montanhista",
+     "link": "https://www.bandab.com.br/litoral/um-ano-apos-abandonar-amigo-thayane-e-a-gravida-que-precisa-de-resgate-no-pico-parana-diz-montanhista/",
+     "veiculo": "Banda B"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bombeiro",
+   "fonte": "trends",
+   "termo": "bombeiro",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Rio Paraguai sobe, e cidade paraguaia ordena evacuação imediata",
+     "link": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/30/rio-paraguai-sobe-e-cidade-paraguaia-ordena-evacuacao-imediata.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Chuvas na América do Sul e seca na África: El Niño castiga o Sul Global neste fim de ano",
+     "link": "https://oglobo.globo.com/mundo/noticia/2026/12/29/chuvas-na-america-do-sul-e-seca-na-africa-el-nino-castiga-o-sul-global-neste-fim-de-ano.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Fortes chuvas atingem cidades no Paraguai e no Equador",
+     "link": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/fortes-chuvas-atingem-cidades-no-paraguai-e-no-equador",
+     "veiculo": "Agência Brasil"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "alan patrick",
+   "fonte": "trends",
+   "termo": "alan patrick",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Inter recebe ajuda financeira de Sonda pela quarta vez em pouco mais de 100 dias; veja valor",
+     "link": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/29/inter-recebe-ajuda-financeira-de-sonda-pela-quarta-vez-em-pouco-mais-de-100-dias-veja-valor.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Inter para 2027: quem já saiu, quem deve chegar e quais jogadores têm futuro indefinido",
+     "link": "https://gauchazh.clicrbs.com.br/esportes/inter/noticia/2026/12/inter-para-2027-quem-ja-saiu-quem-deve-chegar-e-quais-jogadores-tem-futuro-indefinido-cmy9926qn00qh015rd3j10ez2.html",
+     "veiculo": "GZH"
+    },
+    {
+     "titulo": "Inter recebe quarto aporte de Delcir Sonda para quitar dívidas atrasadas",
+     "link": "https://www.correiodopovo.com.br/esportes/inter/inter-recebe-quarto-aporte-de-delcir-sonda-para-quitar-dividas-atrasadas-1.1776632",
+     "veiculo": "Correio do Povo"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Internacional recebe novo aporte financeiro de investidor para pagar dívidas atrasadas do clube",
+     "gancho": "O Internacional conseguiu mais um aporte de dinheiro para quitar dívidas velhas."
+    }
+   ],
+   "nota": 6,
+   "validade": "dias"
+  },
+  {
+   "id": "counter strike",
+   "fonte": "trends",
+   "termo": "counter-strike",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "M80 CEO on 90% decline in sticker revenue: \"It's true\"",
+     "link": "https://www.dust2.us/news/81414/m80-ceo-on-90-decline-in-sticker-revenue-its-true",
+     "veiculo": "Dust2.us"
+    },
+    {
+     "titulo": "M80 CEO Confirms CS2 Major Sticker Revenue Drop of 90%",
+     "link": "https://rg.org/news/esports/m80-ceo-confirms-cs2-major-sticker-revenue-90-percent-drop",
+     "veiculo": "RG.org"
+    },
+    {
+     "titulo": "5star eSports VS Lynn Vision live score and match stats",
+     "link": "https://egamersworld.com/counterstrike/match/NkUYeymxHe/5star-esports-vs-lynn-vision--qEmfaNfu",
+     "veiculo": "EGamersWorld"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "boeing 737",
+   "fonte": "trends",
+   "termo": "boeing 737",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Havana isolated as airlines cancel flights – as it happened",
+     "link": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+     "veiculo": "The Guardian"
+    },
+    {
+     "titulo": "Airspace restrictions in place following US strikes on Cuba",
+     "link": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+     "veiculo": "Flightradar24"
+    },
+    {
+     "titulo": "FAA issues warning over Florida as unidentified drones and military hazards raise alarms",
+     "link": "https://www.dailymail.com/sciencetech/article-16401877/airspace-warnings-florida-drones-military-cuba.html",
+     "veiculo": "Daily Mail"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Companhias aéreas cancelam voos para Havana após restrições no espaço aéreo em Cuba",
+     "gancho": "Voos para Cuba foram cancelados após novas restrições no espaço aéreo."
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "naturgy",
+   "fonte": "trends",
+   "termo": "naturgy",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Naturgy impulsa la sustitución de 40 calderas de gasóleo por gas natural en Castilla y León",
+     "link": "https://www.tribunapalencia.com/noticias/472011/naturgy-impulsa-la-sustitucion-de-40-calderas-de-gasoleo-por-gas-natural-en-castilla-y-leon",
+     "veiculo": "Tribuna de Palencia."
+    },
+    {
+     "titulo": "Naturgy sustituye 25 calderas centrales de gasóleo por gas natural en Navarra y beneficia a 1.600 usuarios",
+     "link": "https://www.noticiasdenavarra.com/economia/2026/12/29/naturgy-sustituye-25-calderas-centrales-11900112.html?lang=es",
+     "veiculo": "Noticias de Navarra"
+    },
+    {
+     "titulo": "Unos 1.600 navarros se han beneficiado del cambio de calderas centrales de gasóleo por gas natural",
+     "link": "https://www.diariodenavarra.es/noticias/negocios/dn-management/2026/12/29/1-600-navarros-han-sustituido-calderas-centrales-gasoleo-gas-natural-847548-84.html",
+     "veiculo": "Diario de Navarra"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "galaxy s27",
+   "fonte": "trends",
+   "termo": "galaxy s27",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Top da Samsung pode ter duas câmeras de 200 MP para melhorar zoom",
+     "link": "https://canaltech.com.br/smartphone/top-da-samsung-pode-ter-duas-cameras-de-200-mp-para-melhorar-zoom/",
+     "veiculo": "Canaltech"
+    },
+    {
+     "titulo": "Galaxy S27: data do Unpacked vaza e indica lançamento antecipado da linha",
+     "link": "https://www.tudocelular.com/eventos/noticias/n270569/galaxy-s27-data-lancamento-unpacked-rumor.html",
+     "veiculo": "TudoCelular.com"
+    },
+    {
+     "titulo": "Galaxy S27 Ultra pode perder câmera com zoom óptico de 3x",
+     "link": "https://tecnoblog.net/noticias/galaxy-s27-ultra-pode-perder-camera-com-zoom-optico-de-3x/",
+     "veiculo": "Tecnoblog"
+    }
+   ],
+   "primeira": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-30T16:33:41.420Z",
    "situacao": "descartado",
    "canais": []
   }
