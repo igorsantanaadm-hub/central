@@ -7,22 +7,16 @@
 
 const D = require('./datas');
 const { radar } = require('./radar');
+const { mediana, melhorEPior } = require('./prova');
 
 const DIAS_REGUA = 30;   // posts usados para o normal, os horários e os dias da semana
 const DIAS_MADURO = 2;   // post mais novo que isso ainda não é julgado
 const MIN_POSTS = 4;    // menos que isso numa rede: não dá para saber o normal
 const MIN_VIS = 50;      // engajamento só de posts com pelo menos isso de visualizações
-const MIN_GRUPO = 2;     // horário ou dia da semana precisa de pelo menos 2 posts para entrar na conta
+const MIN_GRUPO = 3;     // horário ou dia da semana precisa de pelo menos 3 posts para entrar na conta
 const VARIACAO = 0.15;   // tendência: mais de 15% de diferença = subindo ou caindo
 
 const ACOES = ['curtidas', 'comentarios', 'compartilhamentos', 'salvamentos'];
-
-function mediana(nums) {
-  const v = nums.slice().sort((a, b) => a - b);
-  if (!v.length) return null;
-  const m = Math.floor(v.length / 2);
-  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
-}
 
 const soma = (posts) => posts.reduce((s, p) => s + p.visualizacoes, 0);
 const dia = (p) => D.diaDoInstante(p.publicado);
@@ -30,21 +24,6 @@ const entre = (posts, de, ate) => posts.filter(p => dia(p) >= de && dia(p) <= at
 
 // Hora cheia de Brasília em que o post saiu (aproximada: alguns robôs gravam "horas no ar", não a hora exata)
 const horaCheia = (p) => D.horaDoInstante(p.publicado).slice(0, 2) + 'h';
-
-// Agrupa posts (com razão) por uma chave e devolve o melhor e o pior grupo (só quando a diferença importa)
-function melhorEPior(posts, chave) {
-  const grupos = new Map();
-  for (const p of posts) {
-    const k = chave(p);
-    if (!grupos.has(k)) grupos.set(k, []);
-    grupos.get(k).push(p.razao);
-  }
-  const lista = [...grupos.entries()].filter(([, v]) => v.length >= MIN_GRUPO)
-    .map(([k, v]) => ({ nome: k, razao: mediana(v), n: v.length }))
-    .sort((a, b) => b.razao - a.razao);
-  if (lista.length < 2 || lista[0].razao - lista[lista.length - 1].razao < 0.3) return null;
-  return { melhor: lista[0], pior: lista[lista.length - 1] };
-}
 
 // Engajamento de um post = (curtidas + comentários + compartilhamentos + salvos) ÷ visualizações
 function engajamento(p) {
@@ -98,8 +77,8 @@ function analisarPerfil(m, data) {
     radar: radar(posts, data),
     foiBem: semana.filter(p => p.razao >= 1.2).sort((a, b) => b.razao - a.razao).slice(0, 3).map(enxuto),
     foiMal: semana.filter(p => p.razao <= 0.8).sort((a, b) => a.razao - b.razao).slice(0, 3).map(enxuto),
-    horarios: melhorEPior(comRazao, horaCheia),
-    dias: melhorEPior(comRazao, p => D.nomeDia(dia(p))),
+    horarios: melhorEPior(comRazao, horaCheia, MIN_GRUPO, p => p.formato),
+    dias: melhorEPior(comRazao, p => D.nomeDia(dia(p)), MIN_GRUPO),
     engajamento: entre(posts, de7, data).filter(p => p.visualizacoes >= MIN_VIS && engajamento(p) !== null)
       .map(p => Object.assign(enxuto(p), { engajamento: engajamento(p) }))
       .sort((a, b) => b.engajamento - a.engajamento).slice(0, 2),
