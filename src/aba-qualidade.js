@@ -32,19 +32,21 @@ function listaPosts(posts, extra) {
   }).join('') + '</ul>';
 }
 
-// Radar de uma rede: contagem, ritmo, formato e tema que rendem mais e menos, e os maiores estouros
-const RITMO = { crescendo: ['cor-verde', '📈 crescendo'], cansando: ['cor-vermelho', '📉 cansando'], 'estável': ['', '➡️ estável'] };
+// "história rende 4× (9 posts); dia rende 0,3× (13 posts). ✅ sinal firme" — outro = o que mudou junto
+function comparacao(nome, c, outro) {
+  const g = (x) => '<b>' + esc(x.nome) + '</b> rende ' + vezes(x.razao) + ' (' + x.n + ' posts)';
+  return nome + ': ' + g(c.melhor) + '; ' + g(c.pior) + '. ' + (c.firme ? '<span class="cor-verde">✅ sinal firme</span>' : '<span class="miudo">🔎 pista</span>') +
+    (c.junto ? '<span class="miudo"> · ' + outro + ' também muda entre os dois: a causa pode ser essa</span>' : '');
+}
+
+// Radar de uma rede: quantos estouros de quantos posts, ritmo, formato e tema que rendem mais e menos
+const RITMO = { crescendo: '<span class="cor-verde">📈 crescendo</span>', cansando: '<span class="cor-vermelho">📉 cansando</span>' };
 function cartaoRadar(f) {
-  const linhas = [];
-  for (const [campo, nome] of [['formato', 'Formato'], ['tema', 'Tema']]) {
-    if (!f[campo]) continue;
-    const g = (x) => '<b>' + esc(x.nome) + '</b> rende ' + vezes(x.razao) + ' (' + x.n + ' posts)';
-    linhas.push(nome + ': ' + g(f[campo].melhor) + '; ' + g(f[campo].pior) + '.');
-  }
-  return '<p style="margin:.4rem 0 .2rem"><b>' + esc(R.REDE_NOME[f.rede] || f.rede) + '</b>: ' + f.estouros + (f.estouros === 1 ? ' estouro' : ' estouros') + ' e ' +
-    f.fracassos + (f.fracassos === 1 ? ' fracasso' : ' fracassos') + ' em ' + f.posts + ' posts' +
-    (f.ritmo ? ' · <span class="' + RITMO[f.ritmo.nome][0] + '">' + RITMO[f.ritmo.nome][1] + '</span> (10 mais novos: ' + vezes(f.ritmo.razao) + ')' : '') +
-    (linhas.length ? '<br>' + linhas.join('<br>') : '') + '</p>' +
+  const linhas = ['<b>' + f.estouros + ' de ' + f.posts + '</b> posts estouraram (' + fmt(Math.ceil(f.corte)) + ' visualizações ou mais; o normal é ' + fmt(Math.round(f.normal)) + ')'];
+  if (f.ritmo) linhas.push('Ritmo: ' + (RITMO[f.ritmo.nome] || esc(f.ritmo.nome)) + ' (10 mais novos: ' + fmt(Math.round(f.ritmo.novos)) + '; 10 anteriores: ' + fmt(Math.round(f.ritmo.antes)) + ')');
+  if (f.formato) linhas.push(comparacao('Formato', f.formato, 'o horário'));
+  if (f.tema) linhas.push(comparacao('Tema', f.tema, 'o formato'));
+  return '<p style="margin:.4rem 0 .2rem"><b>' + esc(R.REDE_NOME[f.rede] || f.rede) + '</b><br>' + linhas.join('<br>') + '</p>' +
     (f.top.length ? listaPosts(f.top, p => '<span class="cor-verde">' + vezes(p.razao) + '</span>') : '');
 }
 
@@ -71,11 +73,11 @@ function cartaoPerfil(dados, id, a, ia, aberto) {
   if (a.foiMal.length) partes.push('<h3>⚠️ Foi mal (abaixo do normal)</h3>' + listaPosts(a.foiMal, p => '<span class="cor-vermelho">' + vezes(p.razao) + '</span>'));
 
   if ((a.radar || []).length) partes.push('<h3>🎯 Radar de formatos</h3>' + a.radar.map(cartaoRadar).join('') +
-    '<p class="miudo" style="margin:.2rem 0 0">Últimos 60 dias, posts com 7 dias ou mais. Estouro = 3× o normal; fracasso = 0,3×.</p>');
+    '<p class="miudo" style="margin:.2rem 0 0">Últimos 60 dias, posts com 7 dias ou mais. Estouro = 3× o normal. 🔎 Pista = poucos posts ou diferença que pode ser sorte: serve para testar, não para mudar.</p>');
 
   const quando = [];
-  if (a.horarios) quando.push('Horário: <b>' + esc(a.horarios.melhor.nome) + '</b> rende ' + vezes(a.horarios.melhor.razao) + ' o normal; ' + esc(a.horarios.pior.nome) + ' rende ' + vezes(a.horarios.pior.razao) + '.');
-  if (a.dias) quando.push('Dia: <b>' + esc(a.dias.melhor.nome) + '</b> rende ' + vezes(a.dias.melhor.razao) + ' o normal; ' + esc(a.dias.pior.nome) + ' rende ' + vezes(a.dias.pior.razao) + '.');
+  if (a.horarios) quando.push(comparacao('Horário', a.horarios, 'o formato'));
+  if (a.dias) quando.push(comparacao('Dia', a.dias));
   if (quando.length) partes.push('<h3>🕐 Quando rende mais</h3><p style="margin:0">' + quando.join('<br>') + '</p><p class="miudo" style="margin:.2rem 0 0">Últimos 30 dias; horário aproximado.</p>');
 
   if (a.engajamento.length) {

@@ -23,6 +23,10 @@ const MAX_TEXTO = 280; // tamanho máximo de cada sugestão e de cada "por quê"
 const x2 = (r) => (Math.round(r * 10) / 10).toLocaleString('pt-BR') + '×';
 const pct = (v) => (v > 0 ? '+' : '') + Math.round(v * 100) + '%';
 
+// "história" rende 4× (9 posts); "dia" rende 0,3× (13 posts) [SINAL FIRME] — outro = o que mudou junto, se mudou
+const comparacao = (c, outro) => [c.melhor, c.pior].map(g => '"' + g.nome + '" rende ' + x2(g.razao) + ' o normal (' + g.n + ' posts)').join('; ') +
+  (c.firme ? ' [SINAL FIRME]' : ' [PISTA]') + (c.junto ? ' [atenção: ' + outro + ' também muda entre os dois, a causa pode ser essa]' : '');
+
 // Resumo em texto de um perfil, para o Gemini. Só números e títulos (nada de segredo: é o mesmo que a página mostra).
 function resumoPerfil(id, ficha, a) {
   const l = ['## ' + (ficha.nome || id) + ' (id: ' + id + ')'];
@@ -42,16 +46,15 @@ function resumoPerfil(id, ficha, a) {
   };
   lista('Foram MELHOR que o normal:', a.foiBem);
   lista('Foram PIOR que o normal:', a.foiMal);
-  if (a.horarios) l.push('Horário: ' + a.horarios.melhor.nome + ' rende ' + x2(a.horarios.melhor.razao) + ' o normal; ' + a.horarios.pior.nome + ' rende ' + x2(a.horarios.pior.razao) + '.');
-  if (a.dias) l.push('Dia da semana: ' + a.dias.melhor.nome + ' rende ' + x2(a.dias.melhor.razao) + ' o normal; ' + a.dias.pior.nome + ' rende ' + x2(a.dias.pior.razao) + '.');
+  if (a.horarios) l.push('Horário: ' + comparacao(a.horarios, 'o formato'));
+  if (a.dias) l.push('Dia da semana: ' + comparacao(a.dias));
   // radar de 60 dias: só os formatos e estouros que se repetem interessam para a próxima semana
   for (const f of a.radar || []) {
     const rede = R.REDE_NOME[f.rede] || f.rede;
-    l.push('Radar de 60 dias, ' + rede + ' (' + f.posts + ' posts): ' + f.estouros + (f.estouros === 1 ? ' estouro' : ' estouros') + ' (3× ou mais) e ' + f.fracassos + (f.fracassos === 1 ? ' fracasso' : ' fracassos') + ' (0,3× ou menos)' +
-      (f.ritmo ? '; os 10 mais novos rendem ' + x2(f.ritmo.razao) + ' o normal (' + f.ritmo.nome + ')' : '') + '.');
-    for (const c of ['formato', 'tema']) {
-      if (f[c]) l.push('- ' + c + ': "' + f[c].melhor.nome + '" rende ' + x2(f[c].melhor.razao) + ' (' + f[c].melhor.n + ' posts); "' + f[c].pior.nome + '" rende ' + x2(f[c].pior.razao) + ' (' + f[c].pior.n + ' posts)');
-    }
+    l.push('Radar de 60 dias, ' + rede + ': ' + f.estouros + ' de ' + f.posts + ' posts passaram de ' + Math.round(f.corte) + ' visualizações (3× o normal, que é ' + Math.round(f.normal) + ')' +
+      (f.ritmo ? '; ritmo: ' + f.ritmo.nome + ' (10 mais novos: ' + Math.round(f.ritmo.novos) + '; 10 anteriores: ' + Math.round(f.ritmo.antes) + ')' : '') + '.');
+    if (f.formato) l.push('- formato: ' + comparacao(f.formato, 'o horário'));
+    if (f.tema) l.push('- tema: ' + comparacao(f.tema, 'o formato'));
     for (const p of f.top) l.push('- estouro: "' + p.titulo + '" (' + x2(p.razao) + ')');
   }
   for (const p of a.engajamento) l.push('Mais engajamento: "' + p.titulo + '" (' + (Math.round(p.engajamento * 1000) / 10).toLocaleString('pt-BR') + '% de curtidas/comentários/compartilhamentos sobre as visualizações)');
@@ -63,6 +66,8 @@ const SISTEMA = 'Você é um analista de redes sociais que ajuda o dono de vári
   'Para CADA perfil do pedido, dê exatamente ' + MAX_SUGESTOES + ' sugestões práticas para a próxima semana, cada uma com uma ação concreta ' +
   '(o que mudar no tema, no título, no gancho, no horário, na duração ou na rede) e o "por quê" apoiado nos números do resumo. ' +
   'Não invente números nem fatos que não estão no resumo. Se os dados forem poucos, diga isso numa das sugestões e sugira o que observar. ' +
+  'Só o que está marcado [SINAL FIRME] pode virar mudança. O que está marcado [PISTA] tem poucos posts: sugira um teste e diga que é teste. ' +
+  'Com "ainda não dá para dizer", não afirme que o canal cresce nem que cai. ' +
   'Respeite o nicho e o tom de cada perfil. Nada de sugestões genéricas como "poste com constância" ou "use hashtags".';
 
 // Monta o pedido. Só entram perfis com números. Devolve { pedido, perfis: [ids] } (perfis vazio = nada para pedir).
