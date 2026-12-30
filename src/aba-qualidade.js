@@ -3,6 +3,7 @@
 //   🤖 Sugestões do Gemini   → 3 por perfil, escritas no sábado (analises/AAAA-MM-DD.json, src/analise-ia.js)
 //   📈 Tendência e redes      → subindo/caindo em 4 semanas; cada rede nos 7 dias contra os 7 anteriores
 //   ✅ Foi bem / ⚠️ Foi mal   → posts da semana mais acima e mais abaixo do normal do perfil
+//   🎯 Radar de formatos      → em 60 dias, o que estoura (3×), o que fracassa e o que está cansando (src/radar.js)
 //   🕐 Horário e dia          → quando o perfil rende mais e menos
 //   💬 Engajamento            → posts que fizeram as pessoas reagir, não só assistir
 // Tudo, menos as sugestões, é conta feita na hora (src/analise.js), sem IA.
@@ -31,6 +32,22 @@ function listaPosts(posts, extra) {
   }).join('') + '</ul>';
 }
 
+// Radar de uma rede: contagem, ritmo, formato e tema que rendem mais e menos, e os maiores estouros
+const RITMO = { crescendo: ['cor-verde', '📈 crescendo'], cansando: ['cor-vermelho', '📉 cansando'], 'estável': ['', '➡️ estável'] };
+function cartaoRadar(f) {
+  const linhas = [];
+  for (const [campo, nome] of [['formato', 'Formato'], ['tema', 'Tema']]) {
+    if (!f[campo]) continue;
+    const g = (x) => '<b>' + esc(x.nome) + '</b> rende ' + vezes(x.razao) + ' (' + x.n + ' posts)';
+    linhas.push(nome + ': ' + g(f[campo].melhor) + '; ' + g(f[campo].pior) + '.');
+  }
+  return '<p style="margin:.4rem 0 .2rem"><b>' + esc(R.REDE_NOME[f.rede] || f.rede) + '</b>: ' + f.estouros + (f.estouros === 1 ? ' estouro' : ' estouros') + ' e ' +
+    f.fracassos + (f.fracassos === 1 ? ' fracasso' : ' fracassos') + ' em ' + f.posts + ' posts' +
+    (f.ritmo ? ' · <span class="' + RITMO[f.ritmo.nome][0] + '">' + RITMO[f.ritmo.nome][1] + '</span> (10 mais novos: ' + vezes(f.ritmo.razao) + ')' : '') +
+    (linhas.length ? '<br>' + linhas.join('<br>') : '') + '</p>' +
+    (f.top.length ? listaPosts(f.top, p => '<span class="cor-verde">' + vezes(p.razao) + '</span>') : '');
+}
+
 // Cartão de um perfil
 function cartaoPerfil(dados, id, a, ia, aberto) {
   const partes = [];
@@ -52,6 +69,9 @@ function cartaoPerfil(dados, id, a, ia, aberto) {
 
   if (a.foiBem.length) partes.push('<h3>✅ Foi bem (acima do normal)</h3>' + listaPosts(a.foiBem, p => '<span class="cor-verde">' + vezes(p.razao) + '</span>'));
   if (a.foiMal.length) partes.push('<h3>⚠️ Foi mal (abaixo do normal)</h3>' + listaPosts(a.foiMal, p => '<span class="cor-vermelho">' + vezes(p.razao) + '</span>'));
+
+  if ((a.radar || []).length) partes.push('<h3>🎯 Radar de formatos</h3>' + a.radar.map(cartaoRadar).join('') +
+    '<p class="miudo" style="margin:.2rem 0 0">Últimos 60 dias, posts com 7 dias ou mais. Estouro = 3× o normal; fracasso = 0,3×.</p>');
 
   const quando = [];
   if (a.horarios) quando.push('Horário: <b>' + esc(a.horarios.melhor.nome) + '</b> rende ' + vezes(a.horarios.melhor.razao) + ' o normal; ' + esc(a.horarios.pior.nome) + ' rende ' + vezes(a.horarios.pior.razao) + '.');

@@ -44,6 +44,16 @@ function resumoPerfil(id, ficha, a) {
   lista('Foram PIOR que o normal:', a.foiMal);
   if (a.horarios) l.push('Horário: ' + a.horarios.melhor.nome + ' rende ' + x2(a.horarios.melhor.razao) + ' o normal; ' + a.horarios.pior.nome + ' rende ' + x2(a.horarios.pior.razao) + '.');
   if (a.dias) l.push('Dia da semana: ' + a.dias.melhor.nome + ' rende ' + x2(a.dias.melhor.razao) + ' o normal; ' + a.dias.pior.nome + ' rende ' + x2(a.dias.pior.razao) + '.');
+  // radar de 60 dias: só os formatos e estouros que se repetem interessam para a próxima semana
+  for (const f of a.radar || []) {
+    const rede = R.REDE_NOME[f.rede] || f.rede;
+    l.push('Radar de 60 dias, ' + rede + ' (' + f.posts + ' posts): ' + f.estouros + (f.estouros === 1 ? ' estouro' : ' estouros') + ' (3× ou mais) e ' + f.fracassos + (f.fracassos === 1 ? ' fracasso' : ' fracassos') + ' (0,3× ou menos)' +
+      (f.ritmo ? '; os 10 mais novos rendem ' + x2(f.ritmo.razao) + ' o normal (' + f.ritmo.nome + ')' : '') + '.');
+    for (const c of ['formato', 'tema']) {
+      if (f[c]) l.push('- ' + c + ': "' + f[c].melhor.nome + '" rende ' + x2(f[c].melhor.razao) + ' (' + f[c].melhor.n + ' posts); "' + f[c].pior.nome + '" rende ' + x2(f[c].pior.razao) + ' (' + f[c].pior.n + ' posts)');
+    }
+    for (const p of f.top) l.push('- estouro: "' + p.titulo + '" (' + x2(p.razao) + ')');
+  }
   for (const p of a.engajamento) l.push('Mais engajamento: "' + p.titulo + '" (' + (Math.round(p.engajamento * 1000) / 10).toLocaleString('pt-BR') + '% de curtidas/comentários/compartilhamentos sobre as visualizações)');
   return l.join('\n');
 }

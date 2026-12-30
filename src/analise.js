@@ -6,6 +6,7 @@
 // "2,0×" = o post teve o dobro do normal; "0,5×" = metade. Assim dá para comparar redes e perfis de tamanhos diferentes.
 
 const D = require('./datas');
+const { radar } = require('./radar');
 
 const DIAS_REGUA = 30;   // posts usados para o normal, os horários e os dias da semana
 const DIAS_MADURO = 2;   // post mais novo que isso ainda não é julgado
@@ -94,6 +95,7 @@ function analisarPerfil(m, data) {
     postsSemana: entre(posts, de7, data).length,
     tendencia: { semanas, variacao, direcao },
     redes,
+    radar: radar(posts, data),
     foiBem: semana.filter(p => p.razao >= 1.2).sort((a, b) => b.razao - a.razao).slice(0, 3).map(enxuto),
     foiMal: semana.filter(p => p.razao <= 0.8).sort((a, b) => a.razao - b.razao).slice(0, 3).map(enxuto),
     horarios: melhorEPior(comRazao, horaCheia),
