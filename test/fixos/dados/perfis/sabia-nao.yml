@@ -18,7 +18,7 @@ regras_conteudo:
   - "Todo fato com 2 fontes independentes ou 1 fonte primária (Wikipedia e redes sociais não contam)"
   - "Gancho de até 3 segundos"
   - "Números por extenso na fala e em algarismos na tela"
-  - "Descrição sempre com as fontes e a frase 'Vídeo feito com IA'"
+  - "Descrição sempre com as fontes e a frase 'Fatos checados antes da publicação.' (sem 'Vídeo feito com IA'; a marcação oficial de IA das plataformas fica ligada)"
   - "Nada é publicado sem aprovação no Telegram"
 proibido:
   - "Marcas registradas, logotipos, pessoas reais ou personagens conhecidos nas imagens"
