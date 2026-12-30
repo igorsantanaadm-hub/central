@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2026-12-29T16:47:55.675Z",
+ "atualizado_em": "2026-12-30T01:38:25.892Z",
  "fontes": {
-  "wikipedia": {
-   "ok": true,
-   "lidos": 15
-  },
   "trends": {
    "ok": true,
    "lidos": 10
+  },
+  "wikipedia": {
+   "ok": true,
+   "lidos": 0
   },
   "ibge": {
    "ok": true,
@@ -3188,7 +3188,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3895,7 +3895,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
    "situacao": "ideia",
    "canais": [
     {
@@ -3925,7 +3925,274 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-29T16:47:55.675Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "alexandr wang",
+   "fonte": "trends",
+   "termo": "alexandr wang",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+     "link": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "veiculo": "The New York Times"
+    },
+    {
+     "titulo": "What did Alexandr Wang mean by 'like Norway'? How Norway shares its oil wealth, and what AI money might copy",
+     "link": "https://www.nacionale.com/en/articles/what-did-alexandr-wang-mean-like-norway-sovereign-wealth-fund-ai-wealth-redistribution",
+     "veiculo": "Nacionale"
+    },
+    {
+     "titulo": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+     "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+     "veiculo": "TechCrunch"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "terreiro de candomble",
+   "fonte": "trends",
+   "termo": "terreiro de candomblé",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Terreiro de Candomblé é invadido e tem imagens destruídas em Guarulhos; 'Não vão derrubar a gente', diz pai de santo",
+     "link": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/29/terreiro-de-candomble-e-invadido-e-tem-imagens-destruidas-em-guarulhos-nao-vao-derrubar-a-gente-diz-pai-de-santo.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "VÍDEO: Terreiro de Candomblé é invadido e tem imagens destruídas na Grande SP",
+     "link": "https://www.diariodocentrodomundo.com.br/terreiro-candomble-invadido-imagens-destruidas-guarulhos/",
+     "veiculo": "Diário do Centro do Mundo"
+    },
+    {
+     "titulo": "Terreiro de Candomblé é invadido e tem imagens destruídas em Guarulhos, na Grande SP",
+     "link": "https://g1.globo.com/sp/sao-paulo/video/terreiro-de-candomble-e-invadido-e-tem-imagens-destruidas-em-guarulhos-na-grande-sp-15370961.ghtml",
+     "veiculo": "G1"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "vanessa giacomo",
+   "fonte": "trends",
+   "termo": "vanessa giácomo",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "De biquíni, Vanessa Giácomo curte folga da novela na companhia da caçula",
+     "link": "https://revistaquem.globo.com/noticias/filhos-dos-famosos/noticia/2026/12/vanessa-giacomo-curte-dia-de-piscina-com-a-filha.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Vanessa Giácomo coloca biquíni e aproveita dia de piscina com a filha caçula",
+     "link": "https://www.otempo.com.br/opiniao/rangel-querino/2026/12/29/vanessa-giacomo-coloca-biquini-e-aproveita-dia-de-piscina-com-a-filha-cacula",
+     "veiculo": "O Tempo"
+    },
+    {
+     "titulo": "Polícia encontra corpo de Zeni e encurrala Pilar no final de Quem Ama Cuida",
+     "link": "https://noticiasdatv.uol.com.br/noticia/novelas/policia-encontra-corpo-de-zeni-e-encurrala-pilar-no-final-de-quem-ama-cuida-161461",
+     "veiculo": "Notícias da TV"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "dia de sorte 1384",
+   "fonte": "trends",
+   "termo": "dia de sorte 1384",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "G1 | Loterias - Dia de Sorte 1383",
+     "link": "https://g1.globo.com/loterias/video/g1-loterias-dia-de-sorte-1383-15368936.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Dia de Sorte: confira o resultado do concurso 1384 sorteado nesta terça-feira (29)",
+     "link": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1384-sorteado-nesta-terca-feira-29/",
+     "veiculo": "InfoMoney"
+    },
+    {
+     "titulo": "Dia de Sorte 1384 tem resultados revelados; veja números e o \"Mês da Sorte\"",
+     "link": "https://gauchazh.clicrbs.com.br/viral/noticia/2026/12/dia-de-sorte-1384-tem-resultados-revelados-veja-numeros-e-o-mes-da-sorte-cmy9efbiz00ow017umj1e7ydp.html",
+     "veiculo": "GZH"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "globo",
+   "fonte": "trends",
+   "termo": "globo",
+   "volume": 5000,
+   "noticias": [
+    {
+     "titulo": "Cecilia Flesch e ex-Globo Rural discutem após crítica a Lula: 'Preguiça de você'",
+     "link": "https://www.uol.com.br/splash/noticias/2026/12/29/cecilia-flesch-e-ex-globo-rural-discutem-apos-critica-a-lula.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Ex-apresentadoras da Globo batem boca após crítica a Lula",
+     "link": "https://veja.abril.com.br/cultura/ex-apresentadoras-da-globo-batem-boca-apos-critica-a-lula/",
+     "veiculo": "VEJA"
+    },
+    {
+     "titulo": "A jornalista Cecilia Flesch trocou farpas com Priscila Brandão, ex-apresentadora do Globo Rural. Tudo começou em um post de Cecilia que criticava falas do presidente Luiz Inácio Lula da Silva (PT) sob",
+     "link": "https://www.instagram.com/p/DhiqyjEIFlE/",
+     "veiculo": "Instagram"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "arnold schwarzenegger",
+   "fonte": "trends",
+   "termo": "arnold schwarzenegger",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Alyssa Milano shares her idea for Commando 2",
+     "link": "https://karlobag.eu/en/entertainment/alyssa-milano-pitches-commando-2-story-arnold-schwarzenegger-could-return-to-sav-ganwx/",
+     "veiculo": "KarloBag.eu"
+    },
+    {
+     "titulo": "Commando 2: Alyssa Milano wants to reunite with Arnold Schwarzenegger and has an idea for the sequel (Exclu...",
+     "link": "https://www.joblo.com/alyssa-milano-commando-2-stories/",
+     "veiculo": "JoBlo"
+    },
+    {
+     "titulo": "Martin Scorsese Pays Tribute to Clint Eastwood: “In the Hands of a Master\"",
+     "link": "https://www.worldofreel.com/blog/2026/12/28/flhx875t9nrx3th2aqzkt4116d48uy",
+     "veiculo": "World of Reel"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "governo",
+   "fonte": "trends",
+   "termo": "governo",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Janaína Figueiredo: Governo Lula endurece com a UE e inicia processo de reciprocidade",
+     "link": "https://noticias.uol.com.br/colunas/janaina-figueiredo/2026/12/29/governo-lula-endurece-com-a-ue-e-decide-iniciar-processo-de-reciprocidade.htm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Brasil aciona Lei da Reciprocidade contra União Europeia",
+     "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-aciona-lei-da-reciprocidade-contra-uniao-europeia",
+     "veiculo": "Agência Brasil"
+    },
+    {
+     "titulo": "Brasil endurece resposta à União Europeia após pressão do agro contra protecionismo",
+     "link": "https://www.cnnbrasil.com.br/blogs/isadora-camargo/agro/brasil-endurece-resposta-a-uniao-europeia-apos-pressao-do-agro-contra-protecionismo/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Governo brasileiro aciona a Lei da Reciprocidade contra medidas da União Europeia.",
+     "gancho": "O Brasil endureceu a resposta e acionou a lei contra a União Europeia."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Governo inicia processo de reciprocidade e endurece atitude contra a União Europeia.",
+     "gancho": "O governo decidiu endurecer o jogo contra os europeus."
+    }
+   ],
+   "nota": 6,
+   "validade": "horas"
+  },
+  {
+   "id": "kit harington",
+   "fonte": "trends",
+   "termo": "kit harington",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Kit Harington: ‘The list of Bond contenders was shockingly white’",
+     "link": "https://www.independent.co.uk/arts-entertainment/tv/features/kit-harington-thrones-potter-tale-of-two-cities-b3100343.html",
+     "veiculo": "The Independent"
+    },
+    {
+     "titulo": "Kit Harington Calls Out James Bond Casting Search as ‘Shockingly White’ but Says Robert Pattinson Is the ‘Right Fit’: ‘There Were a Lot of White Actors on That List’",
+     "link": "https://variety.com/2026/film/news/kit-harington-james-bond-search-white-robert-pattinson-1236985132/",
+     "veiculo": "Variety"
+    },
+    {
+     "titulo": "James Bond's 'Dispiriting' Casting Search Draws Criticism From Kit Harington",
+     "link": "https://www.yahoo.com/entertainment/celebrity/interviews/articles/james-bonds-dispiriting-casting-search-163734885.html",
+     "veiculo": "Yahoo"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "diario oficial do estado de sao paulo",
+   "fonte": "trends",
+   "termo": "diário oficial do estado de são paulo",
+   "volume": 5000,
+   "noticias": [],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "previsao do tempo londrina",
+   "fonte": "trends",
+   "termo": "previsão do tempo londrina",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Londrina registra o dia mais quente de 2026 com máxima de 36,7°C",
+     "link": "https://www.tribunapr.com.br/noticias/parana/londrina-registra-o-dia-mais-quente-de-2026-com-maxima-de-367c/",
+     "veiculo": "Tribuna do Paraná"
+    },
+    {
+     "titulo": "Londrina chega a 35°C nesta terça e quarta com alerta amarelo no Paraná",
+     "link": "https://www.bonde.com.br/bondenews/londrina-chega-a-35c-nesta-terca-e-quarta-e-alerta-amarelo-no-parana",
+     "veiculo": "Bonde"
+    },
+    {
+     "titulo": "Previsão do tempo hoje para Araguaçu (TO): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
+     "link": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2026/12/26/previsao-do-tempo-hoje-para-araguacu-to-sol-e-muitas-nuvens-a-tarde-a-noite-ocorrem-pancadas-de-chuva.ghtml",
+     "veiculo": "G1"
+    }
+   ],
+   "primeira": "2026-12-30T01:38:25.892Z",
+   "ultima": "2026-12-30T01:38:25.892Z",
    "situacao": "descartado",
    "canais": []
   }
