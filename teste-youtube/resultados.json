@@ -1,0 +1,281 @@
+{
+ "inicio": "2026-12-31T02:01:35.097Z",
+ "vistos": {
+  "d21249b12352": "2026-12-31T02:01:35.097Z",
+  "680582b5c58a": "2026-12-31T02:01:35.097Z",
+  "7c8a34cf6821": "2026-12-31T02:01:35.097Z",
+  "2f0e0b5f2a96": "2026-12-31T02:01:35.097Z",
+  "6209ab8c57e3": "2026-12-31T02:01:35.097Z",
+  "f05e32c682d1": "2026-12-31T02:01:35.097Z",
+  "7be7d5e82989": "2026-12-31T02:01:35.097Z",
+  "f1846a3bbb9f": "2026-12-31T02:01:35.097Z",
+  "75fdbd797c33": "2026-12-31T02:01:35.097Z",
+  "f25246515277": "2026-12-31T02:01:35.097Z",
+  "1b4421243ab6": "2026-12-31T02:01:35.097Z",
+  "134d40a18069": "2026-12-31T02:01:35.097Z",
+  "e3902b114626": "2026-12-31T02:01:35.097Z",
+  "bd20c950ae87": "2026-12-31T02:01:35.097Z",
+  "fc20e1f8f131": "2026-12-31T02:01:35.097Z",
+  "00d5bfad018e": "2026-12-31T02:01:35.097Z",
+  "c7db7f59d304": "2026-12-31T02:01:35.097Z",
+  "312cac371ab4": "2026-12-31T02:01:35.097Z",
+  "1f65640fd920": "2026-12-31T02:01:35.097Z",
+  "05bb61707998": "2026-12-31T02:01:35.097Z",
+  "7528b72f4273": "2026-12-31T02:01:35.097Z",
+  "e37eb03e5e7f": "2026-12-31T02:01:35.097Z",
+  "b891b17fac68": "2026-12-31T02:01:35.097Z",
+  "d787cd180c82": "2026-12-31T02:01:35.097Z",
+  "a7d3822963d6": "2026-12-31T02:01:35.097Z",
+  "b85d55da5bf1": "2026-12-31T02:01:35.097Z",
+  "adaa450e02d9": "2026-12-31T02:01:35.097Z",
+  "95fabd0fb832": "2026-12-31T02:01:35.097Z",
+  "d9eb398c1d34": "2026-12-31T02:01:35.097Z",
+  "bb89963c39ec": "2026-12-31T02:01:35.097Z",
+  "41cb8babcb45": "2026-12-31T02:01:35.097Z",
+  "ccc9d833699c": "2026-12-31T02:01:35.097Z",
+  "609576fb09ea": "2026-12-31T02:01:35.097Z",
+  "6704a96270d9": "2026-12-31T02:01:35.097Z",
+  "cea94788f0d3": "2026-12-31T02:01:35.097Z",
+  "ab6c62e97d45": "2026-12-31T02:01:35.097Z",
+  "e5bc7b9ae954": "2026-12-31T02:01:35.097Z",
+  "df69096c8ce7": "2026-12-31T02:01:35.097Z",
+  "bfac1999d92b": "2026-12-31T02:01:35.097Z",
+  "3684920061d3": "2026-12-31T02:01:35.097Z",
+  "d71ba76a1b25": "2026-12-31T02:01:35.097Z",
+  "44d3ff40d66a": "2026-12-31T02:01:35.097Z",
+  "9c228be4b04f": "2026-12-31T02:01:35.097Z",
+  "b932774977c9": "2026-12-31T02:01:35.097Z",
+  "d8670625e205": "2026-12-31T02:01:35.097Z",
+  "74988a15f03b": "2026-12-31T02:01:35.097Z",
+  "3e159777db22": "2026-12-31T02:01:35.097Z",
+  "185aebdf1e17": "2026-12-31T02:01:35.097Z",
+  "f70cf3c06fc3": "2026-12-31T02:01:35.097Z",
+  "0229657fff2e": "2026-12-31T02:01:35.097Z",
+  "a8f6e5b8ea9c": "2026-12-31T02:01:35.097Z",
+  "b50f92f05d84": "2026-12-31T02:01:35.097Z",
+  "755cd35d1db0": "2026-12-31T02:01:35.097Z",
+  "faa7823798de": "2026-12-31T02:01:35.097Z",
+  "29ce6082e4f0": "2026-12-31T02:01:35.097Z"
+ },
+ "leituras": [
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "buscas": 15,
+   "erro_ia": "",
+   "canais": {
+    "sabia-nao": {
+     "achados": 28,
+     "novos": 28,
+     "serviram": 16,
+     "falhas": []
+    },
+    "e-voce": {
+     "achados": 0,
+     "novos": 0,
+     "serviram": 0,
+     "falhas": []
+    },
+    "varzeiro": {
+     "achados": 19,
+     "novos": 19,
+     "serviram": 6,
+     "falhas": []
+    },
+    "giro-60": {
+     "achados": 7,
+     "novos": 7,
+     "serviram": 7,
+     "falhas": []
+    },
+    "jararaca": {
+     "achados": 1,
+     "novos": 1,
+     "serviram": 1,
+     "falhas": []
+    }
+   }
+  }
+ ],
+ "temas": [
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Comportamento de cooperação alimentar entre peixes de espécies diferentes em cativeiro",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Uso de répteis vivos por corujas para controle de pragas no ninho",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Adaptação biológica da aranha-d'água para respirar e viver submersa",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Capacidade de orientação geográfica e navegação de pombos em locais isolados",
+   "nota": 6
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Mecanismo de autotomia caudal utilizado por répteis para escapar de predadores",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Estratégias de reprodução e preservação de ovos do peixe saltador-do-lodo",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Fenômeno óptico de refração de luz responsável pela percepção de cores em penas",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "História e estrutura mecânica dos dirigíveis rígidos do tipo Zeppelin",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Compartimentos secretos para descanso da tripulação em aeronaves comerciais de longo curso",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Princípios de física da eletricidade que explicam o trabalho em cabos energizados",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Impactos e reflexos do maremoto no litoral brasileiro",
+   "nota": 6
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Evolução da estrutura óssea e força muscular da mandíbula humana",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Fases finais do ciclo de vida do Sol e transformação em gigante vermelha",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Transformação de energia magnética em movimento mecânico nos motores elétricos",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "História da criação do primeiro plástico sintético por reações químicas",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "sabia-nao",
+   "tema": "Processos de condensação e movimentação de gotas no interior das nuvens",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Notícia do falecimento precoce do goleiro Diógenes do Santos",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Repercussão da morte do goleiro Diógenes no cenário do futebol brasileiro",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Homenagens após a confirmação da morte do goleiro Diógenes",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Detalhes sobre o trágico falecimento do goleiro Diógenes do Santos",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Análise do gol decisivo marcado por Samuel Lino em partida contra o Palmeiras",
+   "nota": 6
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "varzeiro",
+   "tema": "Resultado e destaques do confronto recente entre São Paulo e Fluminense pelo campeonato",
+   "nota": 6
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Apreensão de imigrantes cubanos residentes no Brasil diante das ações militares norte-americanas",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Declaração presidencial em apoio à reorganização administrativa das instituições financeiras estatais",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Registro de gargalos no tráfego rodoviário rumo ao litoral paulista com longa extensão",
+   "nota": 7
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Naufrágio na região de Búzios com vítimas fatais e desaparecimento de atleta profissional",
+   "nota": 9
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Pedido da diplomacia brasileira para integrar sessão emergencial no Conselho de Segurança da ONU",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Articulação de socorro humanitário a Cuba pelo governo brasileiro sob risco de sanções",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "giro-60",
+   "tema": "Envio de assistência humanitária brasileira a Cuba e receio de desdobramentos diplomáticos americanos",
+   "nota": 8
+  },
+  {
+   "quando": "2026-12-31T02:01:35.097Z",
+   "canal": "jararaca",
+   "tema": "Discussão legislativa sobre o aumento de gastos governamentais e trajetória do endividamento público",
+   "nota": 8
+  }
+ ]
+}
