@@ -31,8 +31,8 @@ const CANAIS = {
   jararaca: { rodadas: [['06:08'], ['14:07'], ['20:07']], posta: ['19:00'], humano: true },
 };
 
-// Primeiro post de cada canal: no aniversário tem bolo na copa. Data errada? Corrija aqui.
-const NASCEU = { 'sabia-nao': '2026-11-21', 'giro-60': '2026-11-25', varzeiro: '2026-12-04', 'e-voce': '2026-12-04', jararaca: '2026-11-15' };
+// Primeiro post de cada canal (datas confirmadas pelo Igor em 31/12/2026): no aniversário tem bolo na copa.
+const NASCEU = { 'sabia-nao': '2026-11-21', 'giro-60': '2026-11-25', varzeiro: '2026-12-04', 'e-voce': '2026-12-04', jararaca: '2026-11-15', fafito: '2026-11-27' };
 
 const HORA = 3600000;
 const HORAS_PARADO = 24;       // sem andar há mais que isto = parado
