@@ -1,16 +1,16 @@
 # 🧪 Teste da busca do YouTube
 
-Leituras: 2. Última: 31/12/2026 às 11h13.
+Leituras: 3. Última: 31/12/2026 às 18h47.
 
 Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fatos.
 
 | Canal | Encontrados | Pouco vistos (fora) | Novos | Assuntos diferentes | Aproveitamento | Chegou a tempo |
 |---|---|---|---|---|---|---|
-| Sabia Não? | 60 | 3 | 36 | 8 | 22% | 1 de 1 |
-| E Você? | 60 | 15 | 27 | 1 | 4% | ainda sem dados |
-| VARzeiro | 57 | 19 | 24 | 1 | 4% | 0 de 1 |
-| Giro 60 | 60 | 46 | 10 | 5 | 50% | 1 de 1 |
-| Jararaca | 60 | 14 | 33 | 5 | 15% | ainda sem dados |
+| Sabia Não? | 90 | 5 | 41 | 10 | 24% | 1 de 1 |
+| E Você? | 90 | 22 | 30 | 1 | 3% | 1 de 1 |
+| VARzeiro | 87 | 28 | 34 | 1 | 3% | 0 de 1 |
+| Giro 60 | 90 | 63 | 19 | 7 | 37% | 2 de 2 |
+| Jararaca | 88 | 19 | 44 | 7 | 16% | 1 de 1 |
 
 "Aproveitamento" = assuntos diferentes ÷ vídeos novos. "Encontrados" e "Pouco vistos" contam de novo o vídeo que volta em outra leitura.
 "Chegou a tempo" = teve leitura até 8 h antes de o robô escolher a pauta.
@@ -26,6 +26,8 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Como um animal consegue comer 30 mil insetos por dia sem ter dentes (31/12)
 - **8** · O significado dos números gravados na parte de baixo das garrafas de plástico (31/12)
 - **8** · A pedra natural capaz de realizar cortes com a mesma precisão de um bisturi (31/12)
+- **8** · Como o corpo humano elimina a maior parte da gordura através da respiração (31/12)
+- **7** · Como a pressão faz uma tampa de caneta afundar e flutuar na garrafa (31/12)
 
 ### E Você?
 - **8** · Redução do FGTS para jovens em primeiro emprego para incentivar contratações (30/12, 2 vídeos)
@@ -34,11 +36,13 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **7** · Morte do goleiro Diógenes aos 25 anos após naufrágio em Búzios (30/12, 4 vídeos)
 
 ### Giro 60
+- **9** · Brasil aplica lei de reciprocidade após restrições comerciais da União Europeia (31/12)
 - **8** · Oferta de ajuda humanitária do Brasil a Cuba após tensão com Estados Unidos (30/12, 2 vídeos)
 - **8** · Pedido do Brasil para participar de reunião de emergência na ONU (30/12)
 - **8** · Naufrágio em Búzios deixa mortos e goleiro do Santos desaparecido (30/12)
 - **8** · Mudanças recentes nas regras para a concessão do auxílio-doença aos trabalhadores (31/12)
 - **8** · Indicação de Rossano Maranhão por Lula para assumir a presidência do Banco do Brasil (31/12)
+- **8** · Coreia do Norte posiciona mísseis intercontinentais e faz novo alerta aos Estados Unidos (31/12)
 
 ### Jararaca
 - **9** · Aprovação do reajuste de 90% no valor do auxílio-moradia destinado aos senadores (31/12, 2 vídeos)
@@ -46,3 +50,5 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Corte de impostos sobre alimentos no Japão para combater a inflação (30/12)
 - **8** · Cobrança de imposto do consumidor se a prestação de serviço for feita sem nota (31/12, 2 vídeos)
 - **8** · Debate sobre o orçamento de 68,7 bilhões de reais voltado para emendas parlamentares (31/12)
+- **8** · Governo decide adiar a cobrança de imposto para depois do Carnaval (31/12)
+- **8** · Os impactos econômicos se o Brasil eliminasse totalmente os impostos sobre a comida (31/12)

@@ -184,7 +184,45 @@
   "f429902183c1": "2026-12-31T14:13:01.873Z",
   "a165162c80d8": "2026-12-31T14:13:01.873Z",
   "12ac31e976b0": "2026-12-31T14:13:01.873Z",
-  "f4c7b31ba15b": "2026-12-31T14:13:01.873Z"
+  "f4c7b31ba15b": "2026-12-31T14:13:01.873Z",
+  "ac77c8e75cc9": "2026-12-31T21:47:36.080Z",
+  "0a8769673a73": "2026-12-31T21:47:36.080Z",
+  "2e5c67266ba4": "2026-12-31T21:47:36.080Z",
+  "2edcc14ab729": "2026-12-31T21:47:36.080Z",
+  "ebb7095af3c7": "2026-12-31T21:47:36.080Z",
+  "925f35ad39e6": "2026-12-31T21:47:36.080Z",
+  "19a469cb3d59": "2026-12-31T21:47:36.080Z",
+  "052d2e1e404d": "2026-12-31T21:47:36.080Z",
+  "e1ee407b9c5c": "2026-12-31T21:47:36.080Z",
+  "5950ecfeefa5": "2026-12-31T21:47:36.080Z",
+  "6b832337dd48": "2026-12-31T21:47:36.080Z",
+  "84b7f7f53a58": "2026-12-31T21:47:36.080Z",
+  "8f4c92680f0e": "2026-12-31T21:47:36.080Z",
+  "4357c9877e44": "2026-12-31T21:47:36.080Z",
+  "e45c980ec9f2": "2026-12-31T21:47:36.080Z",
+  "cf79727ff801": "2026-12-31T21:47:36.080Z",
+  "25c1ef906ce8": "2026-12-31T21:47:36.080Z",
+  "dc1669aa2b43": "2026-12-31T21:47:36.080Z",
+  "3e5092a3dd62": "2026-12-31T21:47:36.080Z",
+  "e41e4b03f5b6": "2026-12-31T21:47:36.080Z",
+  "e948f498084d": "2026-12-31T21:47:36.080Z",
+  "227bb61e3185": "2026-12-31T21:47:36.080Z",
+  "c2ddd9de93c0": "2026-12-31T21:47:36.080Z",
+  "589ce72f7903": "2026-12-31T21:47:36.080Z",
+  "e30a01777453": "2026-12-31T21:47:36.080Z",
+  "391446a0cf75": "2026-12-31T21:47:36.080Z",
+  "48bacd2b0f96": "2026-12-31T21:47:36.080Z",
+  "8af2d56f13c4": "2026-12-31T21:47:36.080Z",
+  "60bfd4d752a3": "2026-12-31T21:47:36.080Z",
+  "c7c214b5b4a0": "2026-12-31T21:47:36.080Z",
+  "7cfe83f4ebe0": "2026-12-31T21:47:36.080Z",
+  "de4b05b9439b": "2026-12-31T21:47:36.080Z",
+  "bd09c2231eeb": "2026-12-31T21:47:36.080Z",
+  "dbaf347fdd13": "2026-12-31T21:47:36.080Z",
+  "9adbe28ec2f8": "2026-12-31T21:47:36.080Z",
+  "0ebf985387c9": "2026-12-31T21:47:36.080Z",
+  "7c9925e81384": "2026-12-31T21:47:36.080Z",
+  "8bbb780b84db": "2026-12-31T21:47:36.080Z"
  },
  "leituras": [
   {
@@ -306,6 +344,49 @@
      "achados": 23,
      "novos": 10,
      "serviram": 3,
+     "falhas": []
+    }
+   }
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "buscas": 15,
+   "erro_ia": "",
+   "canais": {
+    "sabia-nao": {
+     "encontrados": 30,
+     "achados": 28,
+     "novos": 5,
+     "serviram": 2,
+     "falhas": []
+    },
+    "e-voce": {
+     "encontrados": 30,
+     "achados": 23,
+     "novos": 3,
+     "serviram": 0,
+     "falhas": []
+    },
+    "varzeiro": {
+     "encontrados": 30,
+     "achados": 21,
+     "novos": 10,
+     "serviram": 0,
+     "falhas": []
+    },
+    "giro-60": {
+     "encontrados": 30,
+     "achados": 13,
+     "novos": 9,
+     "serviram": 2,
+     "falhas": []
+    },
+    "jararaca": {
+     "encontrados": 28,
+     "achados": 23,
+     "novos": 11,
+     "serviram": 2,
      "falhas": []
     }
    }
@@ -649,6 +730,54 @@
    "quando": "2026-12-31T14:13:01.873Z",
    "canal": "jararaca",
    "tema": "Debate sobre o orçamento de 68,7 bilhões de reais voltado para emendas parlamentares",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "sabia-nao",
+   "tema": "Como o corpo humano elimina a maior parte da gordura através da respiração",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "sabia-nao",
+   "tema": "Como a pressão faz uma tampa de caneta afundar e flutuar na garrafa",
+   "nota": 7,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "giro-60",
+   "tema": "Coreia do Norte posiciona mísseis intercontinentais e faz novo alerta aos Estados Unidos",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "giro-60",
+   "tema": "Brasil aplica lei de reciprocidade após restrições comerciais da União Europeia",
+   "nota": 9,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "jararaca",
+   "tema": "Governo decide adiar a cobrança de imposto para depois do Carnaval",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T21:47:36.080Z",
+   "canal": "jararaca",
+   "tema": "Os impactos econômicos se o Brasil eliminasse totalmente os impostos sobre a comida",
    "nota": 8,
    "videos": 1
   }
