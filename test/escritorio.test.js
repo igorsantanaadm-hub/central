@@ -1,91 +1,126 @@
-// Testes do escritório do Jararaca (src/escritorio.js). Sem chaves e sem internet.
+// Testes do escritório dos cinco canais (src/escritorio.js). Sem chaves e sem internet.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const E = require('../src/escritorio');
+const L = require('../src/leitura');
 
-const AGORA = '2026-12-24T18:00:00Z'; // 15h de Brasília
+const AGORA = '2026-12-30T18:00:00Z'; // quarta, 15h de Brasília
 const hist = (...l) => l.map(([ts, acao]) => ({ ts, acao }));
-const PAUTAS = [
-  { id: 'J261224-1', status: 'pendente', criado: '2026-12-24T17:12:00Z', formato: 'reel_narrado', pauta: { titulo_curto: 'P&atilde;o caro' }, historico: hist(['2026-12-24T17:12:00Z', 'criado']) },
-  { id: 'J261223-1', status: 'aprovado', criado: '2026-12-23T17:12:00Z', formato: 'reel_narrado', agendado: '2026-12-24T22:00:00Z', pauta: { titulo_curto: 'Imposto do sal' },
-    historico: hist(['2026-12-23T17:12:00Z', 'criado'], ['2026-12-23T18:00:00Z', 'aprovado'], ['2026-12-23T18:00:02Z', 'vídeo pedido ao render remoto (x)']) },
-];
 const run = (id, name, status, conclusion, created_at) => ({ id, name, status, conclusion, created_at, updated_at: created_at, html_url: 'https://github.com/x/' + id });
-const passos = (feitos, atual, faltam) => [{ status: 'in_progress', steps: [
+const passos = (feitos, atual, faltam = []) => [{ status: 'in_progress', steps: [
   ...feitos.map(name => ({ name, status: 'completed' })), { name: atual, status: 'in_progress' }, ...faltam.map(name => ({ name, status: 'queued' }))] }];
+// pauta dos robôs "motor" (Sabia, Giro, VARzeiro, E Você?) e do Jararaca
+const M = (id, status, ts, x = {}) => ({ id, status, criada_em: ts, roteiro: { titulo: 'Título ' + id + ' | Giro 60', cenas: [] }, historico: hist([ts, 'criada']), ...x });
+const J = (id, status, ts, x = {}) => ({ id, status, criado: ts, formato: 'reel_narrado', pauta: { titulo_curto: 'P&atilde;o ' + id }, historico: hist([ts, 'criado']), ...x });
+const motor = (perfil, pautas, videos = [], x = {}) => E.montarCanal(perfil, { pautas, posts: L.interpretarMotor(perfil, videos.map(v => JSON.stringify(v)).join('\n'), pautas, AGORA), agora: AGORA, ...x });
+const jara = (pautas, x = {}) => E.montarCanal('jararaca', { pautas, posts: L.interpretarJararaca(pautas, AGORA), agora: AGORA, ...x });
+const tipos = (c, agora = AGORA) => E.montarEscritorio({ canais: [c], agora }).alertas.map(a => a.tipo);
 
-test('escritório: nada rodando, todos livres, com o próximo horário e o que já entregaram', () => {
-  const r = E.montarEscritorio({ pautas: PAUTAS, agora: AGORA });
-  assert.deepStrictEqual(Object.keys(r.agentes), E.AGENTES);
-  assert.ok(Object.values(r.agentes).every(a => a.estado === 'livre'));
-  assert.strictEqual(r.rodando, false);
-  assert.strictEqual(r.agentes.roteiro.hist[0].texto, 'Pauta pronta: Pão caro', 'título sem &atilde;');
-  assert.strictEqual(r.agentes.roteiro.seguir, 'Hoje às 20:07, especial ou reserva', 'a rodada das 14h07 já passou');
-  assert.strictEqual(r.agentes.publicacao.seguir, 'Post hoje às 19:00: Imposto do sal');
-  assert.deepStrictEqual(r.esperando.map(p => p.id), ['J261224-1']);
-  assert.deepStrictEqual(r.quadro, { espera: 1, agendado: 1, no_ar: 0 });
-  assert.strictEqual(E.montarEscritorio({ agora: '2026-12-25T02:00:00Z' }).agentes.metricas.seguir, 'Amanhã às 22:21, números das redes');
+test('escritório: cada status vai para a etapa certa da linha', () => {
+  const c = motor('varzeiro', [M('V261230-1', 'aguardando', '2026-12-30T14:00:00Z'), M('V261230-2', 'aprovada', '2026-12-30T14:00:00Z'), M('V261230-3', 'com_video', '2026-12-30T14:00:00Z'),
+    M('V261230-4', 'video_aprovado', '2026-12-30T14:00:00Z'), M('V261230-5', 'descartada', '2026-12-30T14:00:00Z'), M('V261230-6', 'guardada', '2026-12-30T14:00:00Z')]);
+  assert.deepStrictEqual(c.linha.map(v => [v.id.slice(-1), v.etapa, v.estado]).sort(), [['1', 1, 'normal'], ['2', 2, 'normal'], ['3', 3, 'normal'], ['4', 4, 'normal']]);
+  assert.strictEqual(c.linha[0].titulo.includes('|'), false, 'título sem o nome do canal');
+  assert.strictEqual(c.proxima, 'hoje, 16:43');
 });
 
-test('escritório: o passo que está rodando diz quem trabalha', () => {
-  const montar = (r, job) => E.montarEscritorio({ pautas: PAUTAS, runs: [r], jobs: { [r.id]: job }, agora: AGORA }).agentes;
-  const diario = run(1, 'Jararaca Diário', 'in_progress', null, AGORA);
-  let a = montar(diario, passos(['Baixar o código', 'Preparar o Node', 'Instalar dependências'], 'Rodar o robô', ['Salvar memória e pautas']));
-  assert.ok(a.pesquisa.estado === 'trabalhando' && a.roteiro.estado === 'trabalhando' && a.coordenacao.estado === 'livre');
-  assert.deepStrictEqual([a.roteiro.etapa, a.roteiro.etapas, a.roteiro.progresso], [4, 5, 60]);
-  a = montar(diario, passos(['Baixar o código'], 'Preparar o Node', ['Rodar o robô']));
-  assert.ok(a.coordenacao.estado === 'trabalhando' && a.pesquisa.estado === 'livre', 'preparo é da Coordenação');
-  a = montar(run(2, 'Pauta sob encomenda', 'in_progress', null, AGORA), passos(['Montar a pauta'], 'Mandar no Telegram', []));
-  assert.strictEqual(a.publicacao.estado, 'trabalhando');
-  a = montar(run(3, 'Jararaca Diário', 'queued', null, AGORA), undefined);
-  assert.ok(a.coordenacao.tarefa.startsWith('Na fila do GitHub'));
-  a = montar(run(4, 'Workflow que não conheço', 'in_progress', null, AGORA), passos([], 'Qualquer', []));
-  assert.ok(a.coordenacao.tarefa.includes('Workflow que não conheço'), 'workflow novo não quebra a página');
+test('escritório: só no Jararaca a pauta pendente espera o ok do Igor, mesmo velha', () => {
+  const c = jara([J('J261220-1', 'pendente', '2026-12-20T17:00:00Z')]);
+  assert.deepStrictEqual([c.linha[0].estado, c.linha[0].etapa, c.linha[0].titulo], ['espera', 1, 'Pão J261220-1']);
+  assert.strictEqual(E.montarEscritorio({ canais: [c], agora: AGORA }).resumo.espera, 1);
+  assert.strictEqual(motor('giro-60', [M('G261230-1', 'aguardando', '2026-12-30T14:00:00Z')]).linha[0].estado, 'normal');
 });
 
-test('escritório: o Render mostra o título da pauta que espera vídeo; falha recente aparece', () => {
-  const r = E.montarEscritorio({ pautas: PAUTAS, agora: AGORA,
-    runsMidia: [run(5, 'Render', 'in_progress', null, '2026-12-23T18:00:10Z')], jobs: { 5: passos(['Conferir o pedido'], 'Montar o vídeo', []) },
-    runs: [run(6, 'Jararaca Métricas', 'completed', 'failure', '2026-12-24T01:21:00Z')] });
-  for (const id of ['edicao', 'narracao', 'arte']) assert.strictEqual(r.agentes[id].tarefa, 'Vídeo: Imposto do sal');
-  // Render à mão, sem pedido por perto: não chuta o título (o vídeo longo nunca anota "vídeo gerado")
-  const manual = E.montarEscritorio({ pautas: PAUTAS, agora: AGORA, runsMidia: [run(5, 'Render', 'in_progress', null, AGORA)], jobs: { 5: passos([], 'Montar o vídeo', []) } });
-  assert.strictEqual(manual.agentes.edicao.tarefa, 'Vídeo: voz, cenas e montagem');
-  assert.strictEqual(r.agentes.metricas.falha.texto, 'Falhou: Jararaca Métricas');
-  assert.ok(r.rodando);
+test('escritório: 24 h sem andar = parado, com o prazo vencido; depois de 7 dias some', () => {
+  const c = motor('varzeiro', [M('V261229-2', 'com_video', '2026-12-29T14:00:00Z', { vence_em: '2026-12-30T05:00:00Z' }), M('V261219-3', 'com_video', '2026-12-19T14:00:00Z')],
+    [{ video_id: 'V261230-1', rede: 'youtube', status: 'publicado', data: '2026-12-30T15:30:00Z', titulo: 'x' }]);
+  assert.deepStrictEqual(c.linha.map(v => [v.id, v.estado]), [['V261229-2', 'parado']]);
+  const r = E.montarEscritorio({ canais: [c], agora: AGORA });
+  assert.deepStrictEqual(r.alertas.map(a => a.texto), ['Parado há 28 h. Vídeo pronto, falta a conferência, e o prazo já passou.']);
+  assert.strictEqual(r.resumo.parados, 1);
 });
 
-test('escritório: lê pela API (GitHub de mentira); mídia fora do ar vira aviso; nada privado sai', async () => {
-  const J = '/repos/igorsantanaadm-hub/Jararaca';
-  const respostas = {
-    [J + '/contents/pautas']: [{ name: 'J261224-1.json' }, { name: 'J261101-1.json' }, { name: 'J261102-1.json' }, { name: 'J261222-1-arte' }],
-    [J + '/contents/pautas/J261224-1.json']: { ...PAUTAS[0], telegram: { message_ids: ['SEGREDO'] }, checagem: 'SEGREDO' },
-    [J + '/contents/pautas/J261102-1.json']: { ...PAUTAS[0], id: 'J261102-1' },
-    [J + '/actions/runs?per_page=40']: { workflow_runs: [run(1, 'Jararaca Cliques', 'in_progress', null, AGORA)] },
-    [J + '/actions/runs/1/jobs']: { jobs: passos([], 'Ler e processar os cliques', []) },
-  };
-  const antes = global.fetch, pedidos = [];
+test('escritório: o registro de vídeos corrige a pauta velha guardada pelo Painel', () => {
+  const abertas = [E.resumir(M('G261227-1', 'com_video', '2026-12-30T10:00:00Z')), E.resumir(M('G261227-2', 'aprovada', '2026-12-30T10:00:00Z')), E.resumir(M('G261227-3', 'video_aprovado', '2026-12-30T10:00:00Z', { reserva: true, vence_em: '2027-02-01T00:00:00Z' }))];
+  const c = motor('giro-60', [], [
+    { video_id: 'G261227-1', rede: 'youtube', status: 'publicado', data: '2026-12-30T11:00:00Z', titulo: 'a' },
+    { video_id: 'G261227-2', rede: 'tiktok', status: 'agendado', publica_em: '2026-12-30T21:30:00Z', data: AGORA, titulo: 'b' }], { abertas });
+  assert.deepStrictEqual(c.linha, []);
+  assert.deepStrictEqual(c.agenda.map(a => a.id), ['G261227-2'], 'agendado aparece uma vez só');
+  assert.deepStrictEqual(c.ar.map(a => a.id), ['G261227-1']);
+  assert.deepStrictEqual(c.reserva.map(a => a.id), ['G261227-3']);
+});
+
+test('escritório: texto que envelhece é avisado; "hoje em dia" e pauta de hoje não', () => {
+  const r = (fala) => E.palavraQueEnvelhece({ conteudo: { roteiro: [{ fala }], linha_motivo: 'hoje' } });
+  assert.deepStrictEqual([r('Hoje o item tem alíquota zero'), r('Hoje em dia é assim'), r('Sai nesta semana.'), r('Só fatos')], ['hoje', '', 'nesta semana', '']);
+  const texto = { conteudo: { roteiro: [{ fala: 'Hoje é zero' }] } };
+  const post = J('J261229-9', 'publicado', '2026-12-29T22:00:00Z');
+  assert.ok(tipos(jara([post, J('J261224-54', 'pendente', '2026-12-25T01:58:00Z', texto)])).includes('texto'));
+  assert.ok(!tipos(jara([post, J('J261230-1', 'pendente', '2026-12-30T17:00:00Z', texto)])).includes('texto'));
+});
+
+test('escritório: buraco de hoje e agenda de amanhã, sem alarme falso para quem faz o vídeo no dia', () => {
+  assert.deepStrictEqual(tipos(motor('giro-60', [])), ['buraco'], '7h30 passou e nada saiu');
+  assert.deepStrictEqual(tipos(motor('giro-60', [], [{ video_id: 'G261230-1', rede: 'youtube', status: 'publicado', data: '2026-12-30T10:31:00Z' }])), [], '18h30 ainda não chegou');
+  assert.deepStrictEqual(tipos(jara([])), [], 'Jararaca só posta às 19h');
+  const amanha = (c) => E.montarEscritorio({ canais: [c], agora: AGORA }).amanha[0];
+  assert.strictEqual(amanha(motor('giro-60', [])).buraco, false);
+  assert.strictEqual(amanha(motor('sabia-nao', [])).buraco, true);
+  assert.strictEqual(amanha(jara([])).buraco, true);
+  const ok = amanha(jara([J('J261230-51', 'aprovado', AGORA, { agendado: '2026-12-31T22:00:00Z' })]));
+  assert.deepStrictEqual([ok.buraco, ok.marcados[0].hora], [false, '19:00']);
+});
+
+test('escritório: o que roda agora diz quem trabalha; falha recente aparece', () => {
+  const p = [M('E261230-1', 'aprovada', '2026-12-30T17:00:00Z')];
+  let c = motor('e-voce', p, [], { runs: [run(1, 'Produzir vídeo', 'in_progress', null, AGORA), run(2, 'Pautas da edição', 'completed', 'failure', '2026-12-30T12:00:00Z')], jobs: { 1: passos(['a', 'b', 'c'], 'Produzir o vídeo', ['d']) } });
+  assert.deepStrictEqual([c.trabalho[0].k, c.trabalho[0].tarefa, c.trabalho[0].etapa, c.trabalho[0].etapas, c.trabalho[0].progresso], [2, 'Produzindo vídeo: Título E261230-1', 4, 5, 60]);
+  assert.strictEqual(c.linha[0].rodando, true);
+  assert.deepStrictEqual([c.falhas[0].k, c.falhas[0].texto], [0, 'Falhou: Pautas da edição']);
+  c = motor('e-voce', [...p, M('E261230-2', 'aprovada', '2026-12-30T17:00:00Z')], [], { runs: [run(1, 'Produzir vídeo', 'in_progress', null, AGORA)], jobs: { 1: passos([], 'Produzir o vídeo') } });
+  assert.strictEqual(c.trabalho[0].tarefa, 'Produzindo vídeo', 'duas candidatas: não chuta o título');
+  c = motor('e-voce', [], [], { runs: [run(3, 'Workflow que não conheço', 'queued', null, AGORA)] });
+  assert.strictEqual(c.trabalho[0].tarefa, 'Na fila do GitHub: Workflow que não conheço');
+});
+
+test('escritório: lê pela API (GitHub de mentira), cabe no teto da Cloudflare e nada privado sai', async () => {
+  const perfis = { 'sabia-nao': 'S', 'giro-60': 'G', varzeiro: 'V', 'e-voce': 'E', jararaca: 'J' };
+  const base = { dados: { config: { robos: Object.keys(perfis).map(perfil => ({ perfil, repo: 'x/' + perfil })) } }, robos: { robos: {
+    jararaca: { posts: [], abertas: [E.resumir(J('J261201-1', 'pendente', '2026-12-01T17:00:00Z'))] } } } };
+  const antes = global.fetch; let pedidos = [], fora = [];
   global.fetch = async (url) => {
-    const c = url.replace('https://api.github.com', ''); pedidos.push(c);
-    return c in respostas ? { ok: true, status: 200, json: async () => respostas[c], text: async () => JSON.stringify(respostas[c]) } : { ok: false, status: 500 };
+    const [, perfil, c] = /repos\/(?:x|igorsantanaadm-hub)\/([^/]+)\/(.*)/.exec(url); pedidos.push(perfil + '/' + c);
+    if (fora.includes(perfil) || perfil === 'jararaca-midia') return { ok: false, status: 500 };
+    const l = perfis[perfil], id = /pautas\/(.*)\.json/.exec(c);
+    const d = c === 'contents/pautas' ? [...Array(30)].map((_, i) => ({ name: l + '2612' + (30 - (i / 10 | 0)) + '-' + (i % 10 + 1) + '.json' })).concat({ name: l + '261201-1.json' }, { name: l + '261222-1-arte' })
+      : id ? { ...(l === 'J' ? J(id[1], 'pendente', AGORA) : M(id[1], 'aprovada', AGORA)), telegram: 'SEGREDO', video: { file_id: 'SEGREDO' } }
+        : c.includes('/jobs') ? { jobs: passos([], 'Produzir o vídeo') }
+          : c.startsWith('actions') ? { workflow_runs: [1, 2, 3].map(i => run(i, 'Produzir vídeo', 'in_progress', null, AGORA)) } : '';
+    const t = typeof d === 'string' ? d : JSON.stringify(d);
+    return { ok: true, status: 200, json: async () => JSON.parse(t), text: async () => t };
   };
   try {
-    const base = { robos: { robos: { jararaca: { posts: [{ id: 'J261102-1', estado: 'esperando' }, { id: 'J261101-1', estado: 'no_ar' }] } } } };
-    const r = await E.lerEscritorio(base, 'token-falso', AGORA);
-    assert.strictEqual(r.agentes.publicacao.estado, 'trabalhando');
-    assert.deepStrictEqual(r.esperando.map(p => p.id).sort(), ['J261102-1', 'J261224-1'], 'pauta velha que o painel viu esperando também entra');
-    assert.ok(!pedidos.some(p => p.includes('J261101-1')), 'pauta velha já publicada não é lida');
-    assert.strictEqual(r.avisos.length, 1);
+    let r = await E.lerEscritorio(base, 'token-falso', AGORA);
+    assert.ok(pedidos.length + 3 <= 50, 'pedidos: ' + pedidos.length + ' + vivo.json e cache');
+    assert.deepStrictEqual(r.canais.map(c => c.id), Object.keys(perfis));
+    assert.ok(r.canais[4].linha.some(v => v.id === 'J261201-1'), 'pauta velha guardada pelo Painel continua na mesa');
+    assert.strictEqual(r.avisos.length, 1, 'mídia fora do ar vira aviso');
     assert.ok(!/SEGREDO|token-falso/.test(JSON.stringify(r)));
-    await assert.rejects(() => { delete respostas[J + '/contents/pautas']; return E.lerEscritorio(null, 'x', AGORA); }, /500/, 'sem as pautas: erro, nunca dado inventado');
+    fora = ['giro-60'];
+    r = await E.lerEscritorio(base, 'x', AGORA);
+    assert.deepStrictEqual(r.alertas.filter(a => a.canal === 'giro-60').map(a => a.tipo), ['leitura'], 'robô fora do ar: avisa, sem inventar buraco');
+    fora = Object.keys(perfis);
+    await assert.rejects(() => E.lerEscritorio(base, 'x', AGORA), /500/, 'nenhum robô respondeu: erro, nunca dado inventado');
+    await assert.rejects(() => E.lerEscritorio(null, 'x', AGORA), /config/);
   } finally { global.fetch = antes; }
 });
 
-test('escritório: a página existe, tem os 8 agentes e não dispara nada no robô', () => {
+test('escritório: a página tem os cinco canais e não dispara nada nos robôs', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'app', 'escritorio.html'), 'utf8');
-  for (const id of E.AGENTES) assert.ok(html.includes("{id:'" + id + "'"), id);
+  for (const id of Object.keys(E.CANAIS)) assert.ok(html.includes("{id:'" + id + "'"), id);
   assert.ok(html.includes('noindex'));
   assert.ok(!/dispatches|method:\s*'POST'/.test(html));
 });

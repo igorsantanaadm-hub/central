@@ -13,6 +13,7 @@ const yaml = require('js-yaml');
 const D = require('./datas');
 const L = require('./leitura');
 const { DIAS_ATRAS } = L;
+const { lerAbertas } = require('./escritorio');
 
 const PASTA_CACHE = path.join(__dirname, '..', 'cache');
 const ARQUIVO_CACHE = path.join(PASTA_CACHE, 'robos.json');
@@ -100,7 +101,9 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
       const posts = (await L.lerRobo(perfil, repo, token, hoje)).posts.filter(p => p.quando && D.diaDoInstante(p.quando) >= desde);
       if (previas) await buscarPrevias(perfil, repo, posts, token, hoje);
       else posts.forEach(p => delete p.fonte_previa);
-      resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas };
+      // Escritório (31/12/2026): pautas ainda abertas, resumidas. Se falhar, o escritório só perde as mais velhas.
+      const abertas = await lerAbertas(perfil, repo, token, hoje).catch(e => { console.log('⚠️ ' + perfil + ' (pautas abertas): ' + e.message); return null; });
+      resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas, abertas };
     } catch (e) {
       resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude, cotas };
     }

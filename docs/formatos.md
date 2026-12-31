@@ -256,10 +256,13 @@ O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_
 
 `config.yml → vigia` (na central): por perfil, `estoque_horas` (perfil que agenda com antecedência: 🔴 se os vídeos agendados acabam em menos que isso, 🟠 em menos que o dobro) ou `sem_post_horas` (perfil do dia a dia: 🔴 se nenhum post saiu nesse tempo).
 
-## Escritório do Jararaca (`/api/escritorio`, não é arquivo)
-- Resposta: `{ ok, lido_em, rodando, agentes: { <id>: { estado: trabalhando|livre, tarefa, etapa, etapas, progresso, url, falha: {texto,url,quando}|null, seguir, hist: [{texto,quando,falha}] } }, entregas: [{quem,texto,quando,falha}], esperando: [{id,titulo,formato}], quadro: {espera,agendado,no_ar}, dias, avisos }`. Público: nada de segredo.
-- IDs dos agentes: `coordenacao`, `pesquisa`, `roteiro`, `arte`, `narracao`, `edicao`, `publicacao`, `metricas`.
-- `progresso` = passos do workflow já terminados ÷ total de passos (não é tempo).
+## Escritório dos canais (`/api/escritorio`, não é arquivo)
+- Resposta: `{ ok, lido_em, rodando, canais, alertas, amanha, resumo: {no_ar, espera, parados, falhas}, nomes, avisos }`. Público: nada de segredo.
+- `canais[]`: `{ id, humano, erro, linha: [{id, titulo, etapa, estado, rodando, desde, criado, vence, palavra, reserva, falta}], agenda: [{id,titulo,quando}], ar: [{id,titulo,quando,hoje,url}], reserva, trabalho: [{k,tarefa,etapa,etapas,progresso,url}], falhas, hist: {0,1,2}, proxima, busca }`.
+- `etapa`: 0 pauta, 1 revisão, 2 produção, 3 conferência, 4 agenda. `estado`: `normal`, `parado` (24 h sem andar), `falha`, `espera` (falta o ok do Igor, só no Jararaca). `k`: 0 redação, 1 revisão, 2 produção.
+- `alertas[].tipo`: `parado`, `falha`, `validade`, `texto` (diz "hoje", "amanhã"… e foi escrito em outro dia), `buraco` (passou 2 h do horário e o post não saiu), `leitura`.
+- `amanha[].buraco` só vale para quem agenda antes (Sabia Não?) ou depende do Igor (Jararaca); os outros fazem o vídeo no próprio dia.
+- `vivo.json → robos.<perfil>.abertas`: pautas ainda abertas dos últimos 45 dias, resumidas (`resumir` em `src/escritorio.js`), gravadas pelo Painel.
 
 ---
 
