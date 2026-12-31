@@ -263,6 +263,9 @@ O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_
 - `alertas[].tipo`: `parado`, `falha`, `validade`, `texto` (diz "hoje", "amanhã"… e foi escrito em outro dia), `buraco` (passou 2 h do horário e o post não saiu), `leitura`.
 - `amanha[].buraco` só vale para quem agenda antes (Sabia Não?) ou depende do Igor (Jararaca); os outros fazem o vídeo no próprio dia.
 - `vivo.json → numeros`: telões do escritório (`src/numeros.js`): `{ de, ate, coleta, views: { perfil: número ou null }, ofertas }`. `ofertas` = ofertas diferentes que o Fafito postou nos 7 dias (`channels/*/posts_log.json`).
+- `numeros.metas`: `config.yml → metas_views_semana`. `numeros.tops.<perfil>`: vídeo mais visto de todos os tempos, somando as redes: `{ id, titulo, views, capa }` (`capa` = `capas/<id>.jpg`, feita por `src/capas.js`; vazio = o quadro mostra o logo).
+- `sem_erro`: placar da sala Servidores: `{ dias, robos: { perfil: { dias, nome, quando, url } } }`. Junta `vivo.json → robos.<perfil>.ultimo_erro` (histórico inteiro, lido pelo Painel) com as execuções lidas na hora. `dias: null` = não deu para saber.
+- `canais[].bot`: bot do Telegram do canal, para os botões Aprovar e Descartar da mesa (abrem a conversa com `/pauta aprovar J…` escrito).
 - `vivo.json → robos.<perfil>.abertas`: pautas ainda abertas dos últimos 45 dias, resumidas (`resumir` em `src/escritorio.js`), gravadas pelo Painel.
 
 ---

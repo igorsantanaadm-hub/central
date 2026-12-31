@@ -132,7 +132,7 @@ test('telões: views na semana = posts dos últimos 7 dias; sem número fica nul
   const p = (publicado, visualizacoes) => ({ publicado, visualizacoes });
   const m = { perfis: { varzeiro: { ultima_coleta: '2026-12-30T09:00:00Z', posts: [p('2026-12-24T12:00:00Z', 10), p('2026-12-30T12:00:00Z', 5), p('2026-12-30T12:00:00Z', null), p('2026-12-24T02:00:00Z', 900)] }, jararaca: { posts: [p('2026-12-30T12:00:00Z', null)] } } };
   const r = N.numerosDaSemana(m, { robos: { fafito: { ofertas: 492 } } }, '2026-12-30');
-  assert.deepStrictEqual(r, { de: '2026-12-24', ate: '2026-12-30', coleta: '2026-12-30T09:00:00Z', views: { varzeiro: 15, jararaca: null }, ofertas: 492 });
+  assert.deepStrictEqual(r, { de: '2026-12-24', ate: '2026-12-30', coleta: '2026-12-30T09:00:00Z', views: { varzeiro: 15, jararaca: null }, ofertas: 492, metas: {}, tops: {} });
   assert.strictEqual(N.numerosDaSemana(null, null, '2026-12-30').ofertas, null);
 });
 
@@ -160,4 +160,46 @@ test('escritório: a TV da copa usa o código do vídeo no YouTube', () => {
 test('escritório: o código da página não tem erro de escrita', () => {
   const html = fs.readFileSync(path.join(__dirname, '../src/app/escritorio.html'), 'utf8');
   assert.doesNotThrow(() => new Function(html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'))));
+});
+
+// ------------------------------------------------------------------ meta, quadros, placar e aprovar pela mesa (31/12/2026)
+test('quadros: o mais visto de todos os tempos soma as redes; Fafito fica fora; capa só se o arquivo existe', () => {
+  const p = (id, visualizacoes, titulo = '') => ({ id, visualizacoes, titulo });
+  const m = { perfis: { 'giro-60': { posts: [p('G261128-1', 400, 'Vila'), p('G261128-1', 256), p('G261218-2', 607, 'Pix'), p('G261219-1', null)] }, varzeiro: { posts: [p('V261210-1', 0)] }, fafito: { posts: [p('abc', 999)] } } };
+  const r = N.numerosDaSemana(m, null, '2026-12-30', { metas: { 'giro-60': 1000 }, capas: ['G261128-1.jpg'] });
+  assert.deepStrictEqual(r.tops, { 'giro-60': { id: 'G261128-1', titulo: 'Vila', views: 656, capa: 'capas/G261128-1.jpg' } });
+  assert.strictEqual(r.metas['giro-60'], 1000);
+  assert.strictEqual(N.numerosDaSemana(m, null, '2026-12-30').tops['giro-60'].capa, '');
+});
+
+test('quadros: a capa só sai do vídeo da própria pauta', () => {
+  const { fonteDoVideo, ehJpg } = require('../src/capas'), url = 'https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261227-1/reel.mp4';
+  assert.deepStrictEqual(fonteDoVideo({ publicacao: { imagens: [url] } }), { url });
+  assert.deepStrictEqual(fonteDoVideo({ video: { file_id: 'x', tamanho_mb: 5 } }), { file_id: 'x' });
+  assert.strictEqual(fonteDoVideo({ video: { file_id: 'x', tamanho_mb: 25 } }), null);
+  assert.strictEqual(fonteDoVideo({ arte: { video_url: 'https://outro.site/v.mp4' } }), null);
+  assert.strictEqual(fonteDoVideo(null), null);
+  assert.strictEqual(ehJpg(Buffer.from('<!doctype html>'.repeat(100))), false);
+});
+
+test('placar: dias sem erro pelo calendário de Brasília; teste não conta; sem leitura fica sem número', () => {
+  const erro = (quando, nome = 'Diário') => ({ created_at: quando, name: nome, conclusion: 'failure', html_url: 'u' });
+  const L = require('../src/leitura'), agora = '2026-12-31T12:00:00Z', todos = Object.fromEntries(Object.keys(E.NASCEU).map(c => [c, { ultimo_erro: { quando: '' }, runs: [] }]));
+  assert.strictEqual(L.ultimaFalha([erro('2026-12-31T10:00:00Z', 'Jararaca Reel (teste)'), erro('2026-12-30T10:00:00Z', 'Testar voz'), { ...erro('2026-12-31T11:00:00Z'), conclusion: 'cancelled' }]), null);
+  // 01h58 UTC do dia 31 ainda é dia 30 em Brasília
+  let r = E.semErro({ ...todos, jararaca: { ultimo_erro: { quando: '2026-12-31T01:58:00Z', nome: 'Cliques' }, runs: [] } }, agora);
+  assert.strictEqual(r.dias, 1);
+  assert.strictEqual(r.robos.jararaca.nome, 'Cliques');
+  assert.strictEqual(r.robos.varzeiro.dias, 27, 'nunca errou: conta desde o nascimento');
+  r = E.semErro({ ...todos, 'e-voce': { ultimo_erro: { quando: '2026-12-01T10:00:00Z' }, runs: [erro('2026-12-31T10:00:00Z')] } }, agora);
+  assert.strictEqual(r.dias, 0, 'o erro lido agora vale mais que o do Painel');
+  r = E.semErro({ ...todos, fafito: {} }, agora);
+  assert.strictEqual(r.dias, null);
+  assert.strictEqual(r.robos.fafito.dias, null);
+});
+
+test('aprovar pela mesa: a página só abre o Telegram com o texto que o robô do Jararaca entende', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'app', 'escritorio.html'), 'utf8');
+  assert.ok(html.includes("'https://t.me/'+c.d.bot+'?text='+encodeURIComponent('/pauta '+verbo.toLowerCase()+' '+v.id)"));
+  assert.ok(html.includes("noTelegram(c,v,'Aprovar'") && html.includes("noTelegram(c,v,'Descartar'"));
 });

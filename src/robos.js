@@ -105,6 +105,7 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
     const saude = await L.lerSaude(repo, token, resultado.lido_em, config.parado_apos_horas);
     // cotas que o robô anota (vigia de riscos, 10/12/2026); nunca dá erro
     const cotas = await L.lerCotas(repo, token);
+    const ultimo_erro = await L.lerUltimoErro(repo, token);   // placar "dias sem erro" do escritório; nunca dá erro
     try {
       // guarda só o que interessa ao calendário (últimos dias e futuro)
       const desde = D.somarDias(hoje, -DIAS_ATRAS);
@@ -113,10 +114,10 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
       else posts.forEach(p => delete p.fonte_previa);
       // Escritório (31/12/2026): pautas ainda abertas, resumidas. Se falhar, o escritório só perde as mais velhas.
       const abertas = await lerAbertas(perfil, repo, token, hoje).catch(e => { console.log('⚠️ ' + perfil + ' (pautas abertas): ' + e.message); return null; });
-      resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas, abertas };
+      resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas, abertas, ultimo_erro };
       if (perfil === 'fafito') resultado.robos[perfil].ofertas = await lerOfertas(repo, token, hoje);
     } catch (e) {
-      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude, cotas };
+      resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude, cotas, ultimo_erro };
     }
   }));
   return resultado;
@@ -174,5 +175,5 @@ if (require.main === module) {
 module.exports = {
   interpretarSaude: L.interpretarSaude, interpretarMotor: L.interpretarMotor, interpretarJararaca: L.interpretarJararaca,
   interpretarFafito: L.interpretarFafito, semEntidades: L.semEntidades,
-  buscarPrevias, PASTA_PREVIAS, PREVIA_MAX_BYTES, lerTodos, lerCache, ARQUIVO_CACHE, lerCacheMetricas, ARQUIVO_METRICAS,
+  baixarDoTelegram, buscarPrevias, PASTA_PREVIAS, PREVIA_MAX_BYTES, lerTodos, lerCache, ARQUIVO_CACHE, lerCacheMetricas, ARQUIVO_METRICAS,
 };

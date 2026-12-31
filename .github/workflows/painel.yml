@@ -89,6 +89,21 @@ jobs:
           TELEGRAM_TOKEN_EVOCE: ${{ secrets.TELEGRAM_TOKEN_EVOCE }}
         run: node src/robos.js
 
+      - name: Capas dos vídeos mais vistos (quadros do Escritório)
+        id: capas
+        continue-on-error: true   # sem capa, o quadro mostra o logo do canal
+        timeout-minutes: 4
+        env:
+          GH_LEITURA: ${{ secrets.GH_LEITURA }}
+          TELEGRAM_TOKEN_SABIA: ${{ secrets.TELEGRAM_TOKEN_SABIA }}
+          TELEGRAM_TOKEN_GIRO: ${{ secrets.TELEGRAM_TOKEN_GIRO }}
+          TELEGRAM_TOKEN_VARZEIRO: ${{ secrets.TELEGRAM_TOKEN_VARZEIRO }}
+          TELEGRAM_TOKEN_EVOCE: ${{ secrets.TELEGRAM_TOKEN_EVOCE }}
+        run: |
+          # ffmpeg (grátis) tira um quadro do vídeo; instala só se a máquina do GitHub não tiver
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null; }
+          node src/capas.js
+
       - name: Gerar a página
         id: gerar
         run: npm run gerar

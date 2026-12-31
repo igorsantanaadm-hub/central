@@ -13,6 +13,7 @@ const yaml = require('js-yaml');
 const R = require('./regras');
 const D = require('./datas');
 const { numerosDaSemana } = require('./numeros');
+const { PASTA_CAPAS } = require('./capas');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
 const { lerCache, lerCacheMetricas, PASTA_PREVIAS } = require('./robos');
@@ -107,7 +108,7 @@ function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTe
   const html = montarPagina(dados, data, agoraTexto, lidos, numeros);
   // (e os números da semana, para os telões do escritório)
   // vivo.json: o que a função da Cloudflare precisa para montar as abas Agendados e Robôs ao vivo
-  const vivo = { dados: dadosParaVivo(dados), robos: lidos, numeros: numerosDaSemana(numeros, lidos, data) };
+  const vivo = { dados: dadosParaVivo(dados), robos: lidos, numeros: numerosDaSemana(numeros, lidos, data, { metas: (dados.config || {}).metas_views_semana, capas: fs.existsSync(PASTA_CAPAS) ? fs.readdirSync(PASTA_CAPAS) : [] }) };
   return { ok: true, erros: [], html, vivo, versao: versaoDaPagina(html) };
 }
 
@@ -154,6 +155,7 @@ if (require.main === module) {
   fs.writeFileSync(path.join(PASTA_SITE, 'vivo.json'), vivo);
   const extras = copiarPasta(path.join(PASTA_PADRAO, 'logos'), path.join(PASTA_SITE, 'logos'))
     .concat(copiarPasta(PASTA_PREVIAS, path.join(PASTA_SITE, 'previas')))
+    .concat(copiarPasta(PASTA_CAPAS, path.join(PASTA_SITE, 'capas')))
     .concat(copiarApp(PASTA_SITE))
     .concat(['vivo.json', vivo], codigoDoSite());
   fs.writeFileSync(path.join(PASTA_SITE, 'versao.txt'), versaoDaPagina(r.html, extras) + '\n');

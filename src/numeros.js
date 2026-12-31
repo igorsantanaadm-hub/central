@@ -20,8 +20,28 @@ function contarOfertas(logs, hoje) {
   return ids.size;
 }
 
+// O vídeo mais visto de cada canal, de todos os tempos (soma das redes). O Fafito fica fora: os posts dele são ofertas.
+function maisVistos(metricas) {
+  const tops = {};
+  for (const [perfil, x] of Object.entries((metricas && metricas.perfis) || {})) {
+    if (perfil === 'fafito') continue;
+    const porId = new Map();
+    for (const p of (x && x.posts) || []) {
+      if (!/^[A-Z]\d{6}-\d+$/.test(p.id) || !Number.isFinite(p.visualizacoes)) continue;
+      const v = porId.get(p.id) || { id: p.id, titulo: '', views: 0 };
+      v.views += p.visualizacoes;
+      v.titulo = v.titulo || p.titulo || '';
+      porId.set(p.id, v);
+    }
+    const top = [...porId.values()].sort((a, b) => b.views - a.views || a.id.localeCompare(b.id))[0];
+    if (top && top.views > 0) tops[perfil] = top;
+  }
+  return tops;
+}
+
 // metricas = cache/metricas.json · robos = cache/robos.json (qualquer um pode ser null)
-function numerosDaSemana(metricas, robos, hoje) {
+// metas = config.yml → metas_views_semana · capas = nomes dos arquivos de cache/capas
+function numerosDaSemana(metricas, robos, hoje, { metas = {}, capas = [] } = {}) {
   const views = {}, perfis = (metricas && metricas.perfis) || {};
   let coleta = '';
   for (const [perfil, x] of Object.entries(perfis)) {
@@ -29,8 +49,10 @@ function numerosDaSemana(metricas, robos, hoje) {
     views[perfil] = valores.length ? valores.reduce((a, b) => a + b, 0) : null;
     if (x && x.ultima_coleta && x.ultima_coleta > coleta) coleta = x.ultima_coleta;
   }
+  const tops = maisVistos(metricas);
+  for (const t of Object.values(tops)) t.capa = capas.includes(t.id + '.jpg') ? 'capas/' + t.id + '.jpg' : '';
   const fafito = ((robos && robos.robos) || {}).fafito || {};
-  return { de: inicioDaSemana(hoje), ate: hoje, coleta, views, ofertas: Number.isFinite(fafito.ofertas) ? fafito.ofertas : null };
+  return { de: inicioDaSemana(hoje), ate: hoje, coleta, views, ofertas: Number.isFinite(fafito.ofertas) ? fafito.ofertas : null, metas: metas || {}, tops };
 }
 
-module.exports = { contarOfertas, numerosDaSemana };
+module.exports = { contarOfertas, maisVistos, numerosDaSemana };
