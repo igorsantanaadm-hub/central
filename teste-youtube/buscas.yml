@@ -1,0 +1,47 @@
+# 🧪 TESTE DA BUSCA DO YOUTUBE (30/12/2026) — o que cada canal procura no YouTube.
+# Pode editar pelo site do GitHub: lápis ✏️ → mudar → "Commit changes".
+# É só um teste: nenhum robô usa isto ainda. O placar sai em teste-youtube/RESUMO.md.
+
+dias_de_teste: 7               # conta a partir da 1ª leitura; depois disso para sozinho
+leituras_por_dia: 3            # igual ao número de horários do teste-youtube.yml
+minimo_visualizacoes: 20000    # vídeo com menos que isso não entra
+
+# buscas      = o que digitar no YouTube (cada linha gasta 1 das 100 buscas grátis do dia, a cada leitura)
+# dias        = só vídeos publicados nos últimos X dias
+# escolhe_as  = hora em que o robô escolhe a pauta (para saber se o tema chegaria a tempo)
+canais:
+  sabia-nao:
+    dias: 7
+    escolhe_as: ["06:07"]
+    buscas:
+      - curiosidades animais
+      - você sabia ciência
+      - por que acontece curiosidade
+  e-voce:
+    dias: 7
+    escolhe_as: ["16:37"]
+    buscas:
+      - quem está certo nessa situação
+      - direitos do consumidor pode ou não pode
+      - direitos do trabalhador pode ou não pode
+  varzeiro:
+    dias: 2
+    escolhe_as: ["10:37"]
+    buscas:
+      - futebol brasileiro
+      - brasileirão
+      - seleção brasileira libertadores
+  giro-60:
+    dias: 2
+    escolhe_as: ["05:37", "15:37"]
+    buscas:
+      - notícias do brasil hoje
+      - nova regra pix
+      - economia brasil notícia
+  jararaca:
+    dias: 2
+    escolhe_as: ["14:07"]
+    buscas:
+      - imposto governo
+      - congresso votação projeto de lei
+      - gastos públicos

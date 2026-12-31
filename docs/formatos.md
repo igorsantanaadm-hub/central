@@ -273,3 +273,8 @@ O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_
 ```
 - `situacao`: `novo` (falta o Gemini separar), `ideia` (tem canal), `descartado` (não serve; não é perguntado de novo).
 - `validade`, contada da última vez em que apareceu: `horas` = 1 dia, `dias` = 3 dias, `semanas` = 14 dias. Vencido some da página; depois de 30 dias sai do arquivo.
+
+## `teste-youtube/` — teste da busca do YouTube (30/12/2026)
+- `buscas.yml` (pode editar): o que cada canal procura, janela em dias e `escolhe_as` (hora em que o robô escolhe a pauta). Conferido no `npm test`; máximo de 90 buscas por dia.
+- `resultados.json` (não editar): `{ inicio, vistos: { <marca>: quando }, leituras: [{ quando, buscas, erro_ia, canais: { <id>: { achados, novos, serviram, falhas } } }], temas: [{ quando, canal, tema, nota }] }`. `marca` é um código que não volta ao vídeo. **Nunca** gravar título, canal, link ou visualizações do YouTube.
+- `RESUMO.md` (não editar): o placar, refeito a cada leitura.
