@@ -151,7 +151,13 @@ const nomeItem = (i, it, campo) => 'item ' + (i + 1) + (it && it[campo] ? ' (' +
 function validarConfig(d, f) {
   const c = ['config.yml'];
   if (!f.objeto(d, c)) return;
-  f.soCampos(d, ['rodizio', 'parado_apos_horas', 'robos', 'parecidos', 'analise', 'vigia'], c);
+  f.soCampos(d, ['rodizio', 'parado_apos_horas', 'robos', 'parecidos', 'analise', 'vigia', 'metas_views_semana'], c);
+
+  // metas_views_semana (opcional, 31/12/2026): { perfil: views por semana }, barra dos telões do escritório
+  if ('metas_views_semana' in d && f.objeto(d.metas_views_semana, c.concat('metas_views_semana'))) {
+    f.soCampos(d.metas_views_semana, R.PERFIS, c.concat('metas_views_semana'));
+    for (const [p, n] of Object.entries(d.metas_views_semana)) f.inteiro(n, c.concat('metas_views_semana', p), 1);
+  }
 
   // vigia (opcional, 10/12/2026): { perfil: { estoque_horas | sem_post_horas } }
   if ('vigia' in d && f.objeto(d.vigia, c.concat('vigia'))) {

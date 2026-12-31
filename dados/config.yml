@@ -40,6 +40,14 @@ vigia:
   jararaca:  { sem_post_horas: 30 }    # 12h e 19h
   fafito:    { sem_post_horas: 16 }    # 12h15, 18h e 21h
 
+# 🎯 Meta de views por semana de cada canal (barra embaixo do telão, no Escritório). Troque o número quando quiser.
+metas_views_semana:
+  sabia-nao: 1000
+  giro-60:   1000
+  varzeiro:  1000
+  e-voce:    1000
+  jararaca:  1000
+
 parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 
 # Robôs cuja saúde a central acompanha (só leitura). repo = "dono/nome" no GitHub.

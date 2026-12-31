@@ -272,19 +272,34 @@ function amanhaDe(c, agora) {
 // O Fafito não faz vídeo com pauta: aqui só interessa se algum robô dele falhou. Teste rodado à mão não conta.
 function montarFafito(runs, agora) {
   if (!runs) return { lido: false, falhas: [] };
-  const ruins = L.interpretarSaude(runs, agora).workflows.filter(w => w.falhando && !/^testa?r?e?\b/i.test(w.nome));
+  const ruins = L.interpretarSaude(runs, agora).workflows.filter(w => w.falhando && !L.ehTeste(w.nome));
   return { lido: true, falhas: ruins.map(w => ({ texto: 'Falhou: ' + w.nome, url: w.ultima_falha.url, quando: w.ultima_falha.quando })) };
 }
 
+// Placar "dias sem erro" (sala Servidores). painel = último erro do histórico inteiro (lido pelo Painel);
+// runs = execuções lidas agora (pega um erro mais novo). Dias pelo calendário de Brasília: errou hoje = 0.
+// Quem nunca errou conta desde que nasceu. dias null = não deu para saber: o total também fica sem número.
+function semErro(lidos, agora) {
+  const hoje = D.diaDoInstante(agora), robos = {};
+  for (const canal of Object.keys(NASCEU)) {
+    const { ultimo_erro: antes = null, runs = null } = lidos[canal] || {}, novo = L.ultimaFalha(runs);
+    const u = novo && (!antes || !antes.quando || ms(novo.quando) > ms(antes.quando)) ? novo : antes;
+    const desde = !u ? '' : u.quando ? D.diaDoInstante(u.quando) : NASCEU[canal];
+    robos[canal] = { dias: desde ? Math.max(0, Math.round((Date.parse(hoje) - Date.parse(desde)) / 864e5)) : null, nome: u && u.quando ? u.nome : '', quando: u ? u.quando : '', url: u && u.quando ? u.url : '' };
+  }
+  const dias = Object.values(robos).map(r => r.dias);
+  return { dias: dias.includes(null) ? null : Math.min(...dias), robos };
+}
+
 // numeros = numerosDaSemana (vem do Painel) · fafito = montarFafito
-function montarEscritorio({ canais, agora = new Date().toISOString(), avisos = [], numeros = null, fafito = null }) {
+function montarEscritorio({ canais, agora = new Date().toISOString(), avisos = [], numeros = null, fafito = null, sem_erro = null }) {
   const alertas = canais.flatMap(c => alertasDe(c, agora));
   const conta = (f) => canais.reduce((n, c) => n + f(c), 0);
   return {
     ok: true, lido_em: agora, rodando: canais.some(c => c.trabalho.length > 0), canais, alertas, amanha: canais.map(c => amanhaDe(c, agora)),
     resumo: { no_ar: conta(c => c.ar.length), espera: conta(c => c.linha.filter(v => v.estado === 'espera').length),
       parados: conta(c => c.linha.filter(v => v.estado === 'parado').length), falhas: alertas.filter(a => a.tipo === 'falha').length },
-    nomes: NOMES, avisos: avisos.map(semSegredo), numeros, fafito, aniversarios: aniversarios(D.diaDoInstante(agora)),
+    nomes: NOMES, avisos: avisos.map(semSegredo), numeros, fafito, sem_erro, aniversarios: aniversarios(D.diaDoInstante(agora)),
   };
 }
 
@@ -341,8 +356,10 @@ async function lerEscritorio(base, token, agora = new Date().toISOString()) {
   await Promise.all(rodando.map(async ([repo, r]) => {
     try { jobs[r.id] = (await lerJson('/repos/' + repo + '/actions/runs/' + r.id + '/jobs', token)).jobs; } catch { /* sem os passos: mostra só a tarefa */ }
   }));
-  return montarEscritorio({ canais: lidos.map(({ perfil, ...x }) => montarCanal(perfil, { ...x, jobs })), agora, avisos,
-    numeros: (base || {}).numeros || null, fafito: montarFafito(await lerFafito, agora) });
+  const runsFafito = await lerFafito, bots = Object.fromEntries(((((base || {}).dados || {}).config || {}).robos || []).map(r => [r.perfil, r.bot || '']));
+  const erros = Object.fromEntries(Object.keys(NASCEU).map(p => [p, { ultimo_erro: (painel[p] || {}).ultimo_erro, runs: p === 'fafito' ? runsFafito : (lidos.find(x => x.perfil === p) || {}).runs }]));
+  return montarEscritorio({ canais: lidos.map(({ perfil, ...x }) => ({ ...montarCanal(perfil, { ...x, jobs }), bot: bots[perfil] || '' })), agora, avisos, sem_erro: semErro(erros, agora),
+    numeros: (base || {}).numeros || null, fafito: montarFafito(runsFafito, agora) });
 }
 
-module.exports = { CANAIS, WORKFLOWS, NASCEU, aniversarios, montarFafito, resumir, aberta, palavraQueEnvelhece, traduzirAcao, montarCanal, montarEscritorio, lerAbertas, lerEscritorio };
+module.exports = { CANAIS, WORKFLOWS, NASCEU, aniversarios, montarFafito, semErro, resumir, aberta, palavraQueEnvelhece, traduzirAcao, montarCanal, montarEscritorio, lerAbertas, lerEscritorio };

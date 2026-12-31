@@ -276,6 +276,28 @@ async function lerRobo(perfil, repo, token, hoje, dias = DIAS_ATRAS) {
   throw new Error('não sei ler este robô (perfil ' + perfil + ')');
 }
 
+// Placar "dias sem erro" do escritório (31/12/2026). Teste rodado à mão não conta como erro.
+const ehTeste = (nome) => /^testa?r?e?\b|\(teste\)/i.test(String(nome || ''));
+// A falha mais nova de uma lista de execuções: { quando, nome, url } ou null
+function ultimaFalha(runs) {
+  const f = (Array.isArray(runs) ? runs : []).filter(r => r && r.created_at && FALHAS.includes(r.conclusion) && !ehTeste(r.name))
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+  return f ? { quando: f.created_at, nome: f.name || '', url: f.html_url || '' } : null;
+}
+// Procura no histórico inteiro do robô. { quando: '' } = nunca falhou · null = não deu para ler
+async function lerUltimoErro(repo, token) {
+  try {
+    const listas = await Promise.all(FALHAS.map(async s => {
+      const r = await fetch('https://api.github.com/repos/' + repo + '/actions/runs?per_page=30&status=' + s, {
+        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'central-painel', 'X-GitHub-Api-Version': '2022-11-28' },
+        signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error('o GitHub respondeu ' + r.status);
+      return (await r.json()).workflow_runs || [];
+    }));
+    return ultimaFalha(listas.flat()) || { quando: '', nome: '', url: '' };
+  } catch { return null; }
+}
+
 // Saúde de um robô, sem nunca lançar erro (erro vira estado "erro")
 async function lerSaude(repo, token, agora, paradoHoras) {
   try {
@@ -287,5 +309,5 @@ async function lerSaude(repo, token, agora, paradoHoras) {
 
 module.exports = {
   TIPO_ROBO, DIAS_ATRAS, semEntidades, limparTitulo, dataDoId, interpretarMotor, interpretarJararaca, interpretarFafito,
-  interpretarSaude, lerArquivo, lerCotas, lerExecucoes, lerPautasRecentes, lerRobo, lerSaude,
+  ehTeste, ultimaFalha, lerUltimoErro, interpretarSaude, lerArquivo, lerCotas, lerExecucoes, lerPautasRecentes, lerRobo, lerSaude,
 };
