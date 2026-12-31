@@ -153,7 +153,38 @@
   "858adc697c3c": "2026-12-31T02:06:30.758Z",
   "11761e6210a2": "2026-12-31T02:06:30.758Z",
   "7e10a46a1888": "2026-12-31T02:06:30.758Z",
-  "1dfe9041bda6": "2026-12-31T02:06:30.758Z"
+  "1dfe9041bda6": "2026-12-31T02:06:30.758Z",
+  "03b46198940f": "2026-12-31T14:13:01.873Z",
+  "49223a16fe0d": "2026-12-31T14:13:01.873Z",
+  "68babee7fb57": "2026-12-31T14:13:01.873Z",
+  "aa3c1557aa2b": "2026-12-31T14:13:01.873Z",
+  "94f52d6b1e43": "2026-12-31T14:13:01.873Z",
+  "b465d63aeaed": "2026-12-31T14:13:01.873Z",
+  "3e058c632781": "2026-12-31T14:13:01.873Z",
+  "60bfa9a5ce5d": "2026-12-31T14:13:01.873Z",
+  "abed5f38f271": "2026-12-31T14:13:01.873Z",
+  "a50f91cdb99f": "2026-12-31T14:13:01.873Z",
+  "9f72849684c3": "2026-12-31T14:13:01.873Z",
+  "1204424d1570": "2026-12-31T14:13:01.873Z",
+  "9a525162e44a": "2026-12-31T14:13:01.873Z",
+  "b163b33fd072": "2026-12-31T14:13:01.873Z",
+  "d82a8bf62a59": "2026-12-31T14:13:01.873Z",
+  "0666ba09f415": "2026-12-31T14:13:01.873Z",
+  "e05c09c6c5b4": "2026-12-31T14:13:01.873Z",
+  "de2fb4d559b3": "2026-12-31T14:13:01.873Z",
+  "0a989a3e824d": "2026-12-31T14:13:01.873Z",
+  "0fa52faf0a83": "2026-12-31T14:13:01.873Z",
+  "639a5c1c7239": "2026-12-31T14:13:01.873Z",
+  "39698ef3b6e5": "2026-12-31T14:13:01.873Z",
+  "52b9c6ab88b5": "2026-12-31T14:13:01.873Z",
+  "5fb9bd3c55df": "2026-12-31T14:13:01.873Z",
+  "d52e3754f139": "2026-12-31T14:13:01.873Z",
+  "f7eec110f041": "2026-12-31T14:13:01.873Z",
+  "e81462a2a7ed": "2026-12-31T14:13:01.873Z",
+  "f429902183c1": "2026-12-31T14:13:01.873Z",
+  "a165162c80d8": "2026-12-31T14:13:01.873Z",
+  "12ac31e976b0": "2026-12-31T14:13:01.873Z",
+  "f4c7b31ba15b": "2026-12-31T14:13:01.873Z"
  },
  "leituras": [
   {
@@ -232,6 +263,49 @@
      "achados": 23,
      "novos": 23,
      "serviram": 2,
+     "falhas": []
+    }
+   }
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "buscas": 15,
+   "erro_ia": "",
+   "canais": {
+    "sabia-nao": {
+     "encontrados": 30,
+     "achados": 29,
+     "novos": 8,
+     "serviram": 3,
+     "falhas": []
+    },
+    "e-voce": {
+     "encontrados": 30,
+     "achados": 23,
+     "novos": 5,
+     "serviram": 0,
+     "falhas": []
+    },
+    "varzeiro": {
+     "encontrados": 29,
+     "achados": 19,
+     "novos": 5,
+     "serviram": 0,
+     "falhas": []
+    },
+    "giro-60": {
+     "encontrados": 30,
+     "achados": 7,
+     "novos": 3,
+     "serviram": 2,
+     "falhas": []
+    },
+    "jararaca": {
+     "encontrados": 30,
+     "achados": 23,
+     "novos": 10,
+     "serviram": 3,
      "falhas": []
     }
    }
@@ -511,6 +585,70 @@
    "quando": "2026-12-31T02:06:30.758Z",
    "canal": "jararaca",
    "tema": "Corte de impostos sobre alimentos no Japão para combater a inflação",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "sabia-nao",
+   "tema": "Como um animal consegue comer 30 mil insetos por dia sem ter dentes",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "sabia-nao",
+   "tema": "O significado dos números gravados na parte de baixo das garrafas de plástico",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "sabia-nao",
+   "tema": "A pedra natural capaz de realizar cortes com a mesma precisão de um bisturi",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "giro-60",
+   "tema": "Mudanças recentes nas regras para a concessão do auxílio-doença aos trabalhadores",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "giro-60",
+   "tema": "Indicação de Rossano Maranhão por Lula para assumir a presidência do Banco do Brasil",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "jararaca",
+   "tema": "Aprovação do reajuste de 90% no valor do auxílio-moradia destinado aos senadores",
+   "nota": 9,
+   "videos": 2
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "jararaca",
+   "tema": "Cobrança de imposto do consumidor se a prestação de serviço for feita sem nota",
+   "nota": 8,
+   "videos": 2
+  },
+  {
+   "versao": 2,
+   "quando": "2026-12-31T14:13:01.873Z",
+   "canal": "jararaca",
+   "tema": "Debate sobre o orçamento de 68,7 bilhões de reais voltado para emendas parlamentares",
    "nota": 8,
    "videos": 1
   }

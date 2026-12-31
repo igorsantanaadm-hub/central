@@ -1,16 +1,16 @@
 # 🧪 Teste da busca do YouTube
 
-Leituras: 1. Última: 30/12/2026 às 23h06.
+Leituras: 2. Última: 31/12/2026 às 11h13.
 
 Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fatos.
 
 | Canal | Encontrados | Pouco vistos (fora) | Novos | Assuntos diferentes | Aproveitamento | Chegou a tempo |
 |---|---|---|---|---|---|---|
-| Sabia Não? | 30 | 2 | 28 | 5 | 18% | ainda sem dados |
-| E Você? | 30 | 8 | 22 | 1 | 5% | ainda sem dados |
-| VARzeiro | 28 | 9 | 19 | 1 | 5% | ainda sem dados |
-| Giro 60 | 30 | 23 | 7 | 3 | 43% | ainda sem dados |
-| Jararaca | 30 | 7 | 23 | 2 | 9% | ainda sem dados |
+| Sabia Não? | 60 | 3 | 36 | 8 | 22% | 1 de 1 |
+| E Você? | 60 | 15 | 27 | 1 | 4% | ainda sem dados |
+| VARzeiro | 57 | 19 | 24 | 1 | 4% | 0 de 1 |
+| Giro 60 | 60 | 46 | 10 | 5 | 50% | 1 de 1 |
+| Jararaca | 60 | 14 | 33 | 5 | 15% | ainda sem dados |
 
 "Aproveitamento" = assuntos diferentes ÷ vídeos novos. "Encontrados" e "Pouco vistos" contam de novo o vídeo que volta em outra leitura.
 "Chegou a tempo" = teve leitura até 8 h antes de o robô escolher a pauta.
@@ -23,6 +23,9 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Por que as penas da arara azul parecem ter essa cor sem ter pigmento (30/12)
 - **8** · Onde fica e como funciona o quarto secreto de descanso dos pilotos nos aviões (30/12)
 - **8** · O que vai acontecer com o Sol quando o combustível dele acabar (30/12)
+- **8** · Como um animal consegue comer 30 mil insetos por dia sem ter dentes (31/12)
+- **8** · O significado dos números gravados na parte de baixo das garrafas de plástico (31/12)
+- **8** · A pedra natural capaz de realizar cortes com a mesma precisão de um bisturi (31/12)
 
 ### E Você?
 - **8** · Redução do FGTS para jovens em primeiro emprego para incentivar contratações (30/12, 2 vídeos)
@@ -34,7 +37,12 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Oferta de ajuda humanitária do Brasil a Cuba após tensão com Estados Unidos (30/12, 2 vídeos)
 - **8** · Pedido do Brasil para participar de reunião de emergência na ONU (30/12)
 - **8** · Naufrágio em Búzios deixa mortos e goleiro do Santos desaparecido (30/12)
+- **8** · Mudanças recentes nas regras para a concessão do auxílio-doença aos trabalhadores (31/12)
+- **8** · Indicação de Rossano Maranhão por Lula para assumir a presidência do Banco do Brasil (31/12)
 
 ### Jararaca
+- **9** · Aprovação do reajuste de 90% no valor do auxílio-moradia destinado aos senadores (31/12, 2 vídeos)
 - **8** · Pressão do Congresso sobre o aumento dos gastos públicos e dívida do governo (30/12)
 - **8** · Corte de impostos sobre alimentos no Japão para combater a inflação (30/12)
+- **8** · Cobrança de imposto do consumidor se a prestação de serviço for feita sem nota (31/12, 2 vídeos)
+- **8** · Debate sobre o orçamento de 68,7 bilhões de reais voltado para emendas parlamentares (31/12)
