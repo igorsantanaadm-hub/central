@@ -1,17 +1,17 @@
 {
- "atualizado_em": "2026-12-31T01:20:25.557Z",
+ "atualizado_em": "2026-12-31T16:47:16.258Z",
  "fontes": {
+  "wikipedia": {
+   "ok": true,
+   "lidos": 15
+  },
   "trends": {
    "ok": true,
    "lidos": 10
   },
-  "wikipedia": {
-   "ok": true,
-   "lidos": 0
-  },
   "ibge": {
    "ok": true,
-   "lidos": 3
+   "lidos": 2
   }
  },
  "erro_ia": "",
@@ -39,6 +39,14 @@
   {
    "data": "2027-01-13",
    "titulo": "Pesquisa Mensal de Serviços"
+  },
+  {
+   "data": "2027-01-14",
+   "titulo": "Levantamento Sistemático da Produção Agrícola"
+  },
+  {
+   "data": "2027-01-14",
+   "titulo": "Prognóstico da Safra (3º prognóstico)"
   }
  ],
  "itens": [
@@ -208,7 +216,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -259,7 +267,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2102,7 +2110,7 @@
    "id": "xhamster",
    "fonte": "wikipedia",
    "termo": "XHamster",
-   "volume": 4241,
+   "volume": 3125,
    "noticias": [
     {
      "titulo": "XHamster",
@@ -2110,8 +2118,8 @@
      "veiculo": "Wikipédia"
     }
    ],
-   "primeira": "2026-12-27T15:40:05.626Z",
-   "ultima": "2026-12-27T15:40:05.626Z",
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2792,7 +2800,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3483,7 +3491,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3500,7 +3508,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3534,7 +3542,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3551,7 +3559,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3568,7 +3576,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -4892,7 +4900,435 @@
     }
    ],
    "primeira": "2026-12-31T01:20:25.557Z",
-   "ultima": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "diogenes futebolista",
+   "fonte": "wikipedia",
+   "termo": "Diógenes (futebolista)",
+   "volume": 15086,
+   "noticias": [
+    {
+     "titulo": "Diógenes (futebolista)",
+     "link": "https://pt.wikipedia.org/wiki/Di%C3%B3genes_(futebolista)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "diogenes vinicius da silva",
+   "fonte": "wikipedia",
+   "termo": "Diógenes Vinicius da Silva",
+   "volume": 8963,
+   "noticias": [
+    {
+     "titulo": "Diógenes Vinicius da Silva",
+     "link": "https://pt.wikipedia.org/wiki/Di%C3%B3genes_Vinicius_da_Silva",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "marcel van hattem",
+   "fonte": "wikipedia",
+   "termo": "Marcel van Hattem",
+   "volume": 6715,
+   "noticias": [
+    {
+     "titulo": "Marcel van Hattem",
+     "link": "https://pt.wikipedia.org/wiki/Marcel_van_Hattem",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "diogenes de sinope",
+   "fonte": "wikipedia",
+   "termo": "Diógenes de Sinope",
+   "volume": 3948,
+   "noticias": [
+    {
+     "titulo": "Diógenes de Sinope",
+     "link": "https://pt.wikipedia.org/wiki/Di%C3%B3genes_de_Sinope",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Quem foi Diógenes de Sinope e suas atitudes extravagantes na Grécia Antiga",
+     "gancho": "Você conhece o filósofo grego que morava num barril?"
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "santos futebol clube",
+   "fonte": "wikipedia",
+   "termo": "Santos Futebol Clube",
+   "volume": 3301,
+   "noticias": [
+    {
+     "titulo": "Santos Futebol Clube",
+     "link": "https://pt.wikipedia.org/wiki/Santos_Futebol_Clube",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "jorge viana",
+   "fonte": "wikipedia",
+   "termo": "Jorge Viana",
+   "volume": 2754,
+   "noticias": [
+    {
+     "titulo": "Jorge Viana",
+     "link": "https://pt.wikipedia.org/wiki/Jorge_Viana",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rafaella justus",
+   "fonte": "trends",
+   "termo": "rafaella justus",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Vestido de maxipaetê e chinelo branco Havaianas: o look Ammi de Rafa Justus em festa",
+     "link": "https://ffw.com.br/noticias/moda/vestido-de-maxipaete-e-chinelo-branco-havaianas-o-look-ammi-de-rafa-justus-em-festa/",
+     "veiculo": "FFW"
+    },
+    {
+     "titulo": "Após ataques, Rafaella Justus faz pedido inusitado ao mostrar look: 'Desafio a serem legais nos comentários'",
+     "link": "https://revistamarieclaire.globo.com/celebridades/noticia/2026/12/apos-ataques-rafaella-justus-faz-pedido-inusitado-ao-mostrar-look-desafio-a-serem-legais-nos-comentarios.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Rafa Justus encanta em festa com vestido de ‘escamas’ e bolsa Saint Laurent de 15 mil",
+     "link": "https://ffw.com.br/noticias/moda/rafa-justus-encanta-em-festa-com-vestido-de-escamas-e-bolsa-saint-laurent-de-15-mil/",
+     "veiculo": "FFW"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "fogo",
+   "fonte": "trends",
+   "termo": "fogo",
+   "volume": 5000,
+   "noticias": [
+    {
+     "titulo": "Dois jovens empresários morrem após BMW bater de frente com caminhão e pegar fogo na BR-146, em MG",
+     "link": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/31/dois-jovens-empresarios-morrem-apos-bmw-bater-de-frente-com-caminhao-e-pegar-fogo-na-br-146-em-mg.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "MG: 2 jovens morrem carbonizados em batida de BMW com caminhão-tanque",
+     "link": "https://www.em.com.br/gerais/2026/12/7561704-mg-2-jovens-morrem-carbonizados-em-batida-de-bmw-com-caminhao-tanque.html",
+     "veiculo": "Estado de Minas"
+    },
+    {
+     "titulo": "Empresários de Patos de Minas morrem em acidente em rodovia mineira",
+     "link": "https://www.otempo.com.br/cidades/2026/12/31/empresarios-de-patos-de-minas-morrem-em-acidente-em-rodovia-mineira",
+     "veiculo": "O Tempo"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "beats",
+   "fonte": "trends",
+   "termo": "beats",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "How every CFP quarterfinal was won and what comes next",
+     "link": "https://www.espn.com/college-football/story/_/id/50926158/cfp-quarterfinals-connelly-analysis",
+     "veiculo": "ESPN"
+    },
+    {
+     "titulo": "PFF Grades: Miami's ten best players in a 35-18 loss to Utah in the Fiesta Bowl",
+     "link": "https://247sports.com/college/miami/article/pro-football-focus-grades-miamis-ten-best-players-in-a-35-18-loss-to-utah-in-the-fiesta-bowl-295061055/",
+     "veiculo": "247Sports"
+    },
+    {
+     "titulo": "Unbeaten Utah surges past Miami in Fiesta Bowl to prove it belongs on biggest CFP stages",
+     "link": "https://www.nytimes.com/athletic/7896499/2026/12/30/utah-beats-miami-final-score/",
+     "veiculo": "The New York Times"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "al ittihad x al taawon",
+   "fonte": "trends",
+   "termo": "al-ittihad x al taawon",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Jogos de hoje, quinta-feira, 31 de dezembro: onde assistir futebol ao vivo e horários",
+     "link": "https://veja.abril.com.br/esporte/jogos-de-hoje-quinta-feira-31-de-dezembro-onde-assistir-futebol-ao-vivo-e-horarios/",
+     "veiculo": "VEJA"
+    },
+    {
+     "titulo": "Youssef En-Nesyri leva a melhor na disputa com Ilenikhena por decisão do técnico do Al-Ittihad",
+     "link": "https://www.goal.com/br/not%C3%ADcias/youssef-en-nesyri-leva-a-melhor-na-disputa-com-ilenikhena-por-decisao-do-tecnico-do-al-ittihad/bltbe8dce9c8d0c45ba",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "Programação Esportiva para esta quinta, 31 de dezembro de 2026",
+     "link": "https://www.gfesporte.com.br/noticias/outros-esportes/programa-o-esportiva-para-esta-quinta-31-de-dezembro-de-2026/30525/",
+     "veiculo": "GF Esporte"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "spfc",
+   "fonte": "trends",
+   "termo": "spfc",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "São Paulo encaminha rescisão de Arboleda, que deixará clube após 10 anos",
+     "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/31/sao-paulo-encaminha-rescisao-de-arboleda-que-deixara-clube-apos-10-anos.ghtm",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "São Paulo avança em tratativas para rescindir contrato com Arboleda",
+     "link": "https://www.lance.com.br/sao-paulo/sao-paulo-avanca-em-tratativas-para-rescindir-contrato-com-arboleda.html",
+     "veiculo": "LANCE!"
+    },
+    {
+     "titulo": "Arboleda chega a acordo e vai deixar o São Paulo após 9 anos",
+     "link": "https://www.abcdoabc.com.br/arboleda-chega-a-acordo-e-vai-deixar-o-sao-paul/",
+     "veiculo": "Portal ABC do ABC"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "São Paulo encaminha a rescisão contratual do zagueiro Arboleda após nove anos",
+     "gancho": "O zagueiro Arboleda está prestes a deixar o São Paulo."
+    },
+    {
+     "perfil": "varzeiro",
+     "pauta": "Rescisão do contrato do zagueiro Arboleda com o São Paulo após nove anos",
+     "gancho": "Arboleda está de saída do Tricolor após quase dez anos!"
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "carro voador",
+   "fonte": "trends",
+   "termo": "carro voador",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Carro voador chinês faz trajeto de 905 km e bate recorde de autonomia",
+     "link": "https://autoesporte.globo.com/setor-automotivo/inovacao-e-tecnologia-em-automoveis/noticia/2026/12/carro-voador-chines-evtol-catl-trajeto-905-km-recorde-autonomia.ghtml",
+     "veiculo": "Autoesporte"
+    },
+    {
+     "titulo": "Eve Air Mobility realiza voo de transição total inédito do seu eVTOL, com voo sustentado pelas asas",
+     "link": "https://www.revistafatorbrasil.com.br/2026/12/30/eve-air-mobility-realiza-voo-de-transicao-total-inedito-do-seu-evtol-com-voo-sustentado-pelas-asas/",
+     "veiculo": "Fator Brasil"
+    },
+    {
+     "titulo": "Carro voador da Embraer voa a 157 km/h e tem 2.500 encomendas",
+     "link": "https://revistaempreende.com.br/carro-voador-embraer-eve-157-kmh-rotores-desligados/",
+     "veiculo": "Revista Empreende"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Carro voador chinês bate recorde de autonomia com trajeto de 905 quilômetros",
+     "gancho": "Um novo recorde mundial de autonomia foi batido por carros voadores."
+    },
+    {
+     "perfil": "e-voce",
+     "pauta": "O avanço dos carros voadores deve ser liberado ou regulamentado rigorosamente?",
+     "gancho": "Os carros voadores devem ser liberados no tráfego urbano?"
+    },
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Como funcionam os carros voadores eVTOL e a conquista de autonomia",
+     "gancho": "Você sabia que um carro voador já percorreu 900 quilômetros?"
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "previsao do tempo maringa",
+   "fonte": "trends",
+   "termo": "previsão do tempo maringa",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Previsão do tempo hoje para Maringá (PR): Sol com algumas nuvens; não chove",
+     "link": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-maringa-pr-sol-com-algumas-nuvens-nao-chove.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Sensação térmica chega a 40°C em Maringá nesta quarta e há risco de tempestades",
+     "link": "https://www.tribunapr.com.br/noticias/parana/previsao-do-tempo-para-maringa-quarta-feira-com-sol-forte-e-sensacao-termica-de-40c/",
+     "veiculo": "Tribuna do Paraná"
+    },
+    {
+     "titulo": "Calor de 35°C e pancadas de chuva à tarde marcam a última terça (29) em Maringá",
+     "link": "https://maringapost.com.br/2026/12/29/calor-de-35c-e-pancadas-de-chuva-a-tarde-marcam-a-ultima-terca-29-em-maringa/",
+     "veiculo": "Maringá Post"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "samuel lino",
+   "fonte": "trends",
+   "termo": "samuel lino",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Destaque do Flamengo em 2026, Samuel Lino cria instituto em sua cidade natal e inspira crianças",
+     "link": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/30/destaque-do-flamengo-em-2026-samuel-lino-cria-instituto-em-sua-cidade-natal-e-inspira-criancas.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Samuel Lino cria instituto em cidade natal e investe em projeto social com crianças",
+     "link": "https://www.bahianoticias.com.br/esportes/noticia/81586-samuel-lino-cria-instituto-em-cidade-natal-e-investe-em-projeto-social-com-criancas",
+     "veiculo": "Bahia Notícias"
+    },
+    {
+     "titulo": "Samuel Lino cria instituto que atende 380 jovens em São Bernardo",
+     "link": "https://ecosdanoticia.net/2026/12/instituto-samuel-lino-sao-bernardo/",
+     "veiculo": "Ecos da Notícia"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "dulcineia novaes",
+   "fonte": "trends",
+   "termo": "dulcineia novaes",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Dulcineia Novaes deixa jornalismo da RPC e anuncia novidades na emissora",
+     "link": "https://www.bonde.com.br/entretenimento/televisao/dulcineia-novaes-deixa-jornalismo-da-rpc-e-anuncia-novidades-na-emissora",
+     "veiculo": "Bonde"
+    },
+    {
+     "titulo": "Após 45 anos, Dulcinéia Novaes se despede do jornalismo da RPC",
+     "link": "https://xvcuritiba.com.br/apos-45-anos-dulcineia-novaes-se-despede-do-jornalismo-da-rpc/",
+     "veiculo": "XV Curitiba"
+    },
+    {
+     "titulo": "Após 45 anos no jornalismo, Dulcineia Novaes assume novo desafio",
+     "link": "https://www.bemparana.com.br/cultura/apos-45-anos-no-jornalismo-dulcineia-novaes-assume-novo-desafio/",
+     "veiculo": "Bem Paraná"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "golden state warriors x houston rockets",
+   "fonte": "trends",
+   "termo": "golden state warriors x houston rockets",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Rockets vs. Warriors: Odds, Start Time, and How to Watch",
+     "link": "https://news.bet365.com/en-us/article/rockets-vs-warriors-odds-start-time-and-how-to-watch/2026123019023108463",
+     "veiculo": "bet365"
+    },
+    {
+     "titulo": "Rockets Make Kevin Durant Call On Second Night Of Back-To-Back",
+     "link": "https://www.newsbreak.com/dallas-sports-journal-325793972/5099649768162-rockets-make-kevin-durant-call-on-second-night-of-back-to-back",
+     "veiculo": "NewsBreak: Local News & Alerts"
+    },
+    {
+     "titulo": "Rockets Warriors Basketball",
+     "link": "https://www.idahostatejournal.com/sports/national/rockets-warriors-basketball/image_6b93e7d0-5735-55a5-8384-ba6e2a0a545f.html",
+     "veiculo": "Idaho State Journal"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "podcast segundo o ibge analisa como desigualdades sociais e de genero afetam afetividade e maternidade",
+   "fonte": "ibge",
+   "termo": "Podcast \"Segundo o IBGE\" analisa como desigualdades sociais e de gênero afetam afetividade e maternidade",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "Podcast tem como proposta aproximar a sociedade das informações produzidas pelo Instituto. - Arte: Licia Rubinstein O podcast \"Segundo o IBGE\" lança nesta quinta-feira (31/12) o último episódio da sér",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49201-podcast-segundo-o-ibge-analisa-como-desigualdades-sociais-e-de-genero-afetam-a-vida-afetiva-e-a-experiencia-da-maternidade.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-31T16:47:16.258Z",
+   "ultima": "2026-12-31T16:47:16.258Z",
    "situacao": "descartado",
    "canais": []
   }
