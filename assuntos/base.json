@@ -1,17 +1,17 @@
 {
- "atualizado_em": "2026-12-30T16:33:41.420Z",
+ "atualizado_em": "2026-12-31T01:20:25.557Z",
  "fontes": {
-  "wikipedia": {
-   "ok": true,
-   "lidos": 15
-  },
   "trends": {
    "ok": true,
    "lidos": 10
   },
+  "wikipedia": {
+   "ok": true,
+   "lidos": 0
+  },
   "ibge": {
    "ok": true,
-   "lidos": 2
+   "lidos": 3
   }
  },
  "erro_ia": "",
@@ -3895,7 +3895,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
    "situacao": "ideia",
    "canais": [
     {
@@ -3925,7 +3925,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -4559,6 +4559,340 @@
    ],
    "primeira": "2026-12-30T16:33:41.420Z",
    "ultima": "2026-12-30T16:33:41.420Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "terror",
+   "fonte": "trends",
+   "termo": "terror",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "FlyDubai Pilot Faces Trial on Terrorism Charges for Attack in Flight to Tel Aviv",
+     "link": "https://www.nytimes.com/2026/12/30/world/middleeast/flydubai-pilot-israel-terrorism-charges.html",
+     "veiculo": "The New York Times"
+    },
+    {
+     "titulo": "Flydubai co-pilot to stand trial in UAE on hijacking and terrorism charges",
+     "link": "https://www.bbc.com/news/articles/ckwyydy89njyo",
+     "veiculo": "BBC"
+    },
+    {
+     "titulo": "Flydubai co-pilot faces trial after attacking captain with axe in 9/11-style suicide plot",
+     "link": "https://www.nbcnews.com/world/middle-east/flydubai-co-pilot-faces-trial-attacking-captain-axe-911-style-suicide-rcna617033",
+     "veiculo": "NBC News"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "amuzu",
+   "fonte": "trends",
+   "termo": "amuzu",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Grêmio e atacante se aproximam de renovação após nova proposta",
+     "link": "https://gauchazh.clicrbs.com.br/esportes/gremio/noticia/2026/12/gremio-e-atacante-se-aproximam-de-renovacao-apos-nova-proposta-cmxz4ho2x00mo017mt5hsu5yy.html",
+     "veiculo": "GZH"
+    },
+    {
+     "titulo": "Negociações entre Vasco e Amuzu avançam",
+     "link": "https://www.supervasco.com/noticias/negociacoes-entre-vasco-e-amuzu-avancam-462695.html",
+     "veiculo": "SuperVasco"
+    },
+    {
+     "titulo": "Como está a negociação do Grêmio para renovar com Amuzu",
+     "link": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/23/como-esta-a-negociacao-do-gremio-para-renovar-com-amuzu.ghtml",
+     "veiculo": "ge"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Grêmio e Vasco movimentam negociações de mercado pelo atacante Amuzu.",
+     "gancho": "As negociações pelo atacante Amuzu esquentaram no mercado da bola."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "laura cardoso",
+   "fonte": "trends",
+   "termo": "laura cardoso",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Famosos que morreram em 2026: Dolly Parton, Laura Cardoso, Manoel Carlos e mais",
+     "link": "https://www.cnnbrasil.com.br/pop/celebridades/famosos-que-morreram-em-2026-dolly-parton-laura-cardoso-manoel-carlos-e-mais/",
+     "veiculo": "CNN Brasil"
+    },
+    {
+     "titulo": "Famosos baianos que morreram em 2026: relembre artistas, músicos, jornalistas e personalidades que deixaram saudade",
+     "link": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/famosos-baianos-que-morreram-em-2026.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Relembre as despedidas marcantes no esporte, política e entretenimento em 2026",
+     "link": "https://record.r7.com/retrospectiva-2026/video/relembre-as-despedidas-marcantes-no-esporte-politica-e-entretenimento-em-2026-29122026/",
+     "veiculo": "R7"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "lotomania 3017",
+   "fonte": "trends",
+   "termo": "lotomania 3017",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Lotomania: Prêmio acumulado é de R$ 9 milhões; confira números sorteados",
+     "link": "https://noticias.uol.com.br/ultimas-noticias/redacao/2026/12/30/lotomania-concurso-3017-sorteio-30-de-dezembro.htm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Lotomania: confira o resultado do concurso 3017 sorteado nesta quarta-feira (30)",
+     "link": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-3017-sorteado-nesta-quarta-feira-30/",
+     "veiculo": "InfoMoney"
+    },
+    {
+     "titulo": "Lotomania hoje: resultado do concurso 3016 e números sorteados",
+     "link": "https://g1.globo.com/loterias/lotomania/noticia/2026/12/28/lotomania-hoje-resultado-do-concurso-3016-e-numeros-sorteados.ghtml",
+     "veiculo": "G1"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "escudo das americas",
+   "fonte": "trends",
+   "termo": "escudo das américas",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Países do Escudo das Américas pedem que Cuba 'não amplie violência'",
+     "link": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/30/paises-do-escudo-das-americas-pedem-que-cuba-nao-amplie-violencia.ghtm",
+     "veiculo": "UOL Notícias"
+    },
+    {
+     "titulo": "Em teste de lealdade, Trump recebe líderes da América Latina na Flórida após ataques a Cuba dividirem potências mundiais",
+     "link": "https://oglobo.globo.com/mundo/noticia/2026/12/30/em-teste-de-lealdade-trump-recebe-lideres-da-america-latina-na-florida-apos-ataques-a-cuba-dividirem-potencias-mundiais.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Após ataque à Cuba, Trump reúne apoio de aliados latino-americanos",
+     "link": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/apos-ataque-cuba-trump-reune-apoio-de-aliados-latino-americanos",
+     "veiculo": "Agência Brasil"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Líderes latino-americanos se reúnem com Trump após recentes ataques envolvendo Cuba.",
+     "gancho": "Países do Escudo das Américas pediram que Cuba não amplie a violência."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Trump reúne líderes da América Latina na Flórida após ataques dividirem opiniões.",
+     "gancho": "Líderes latino-americanos se reuniram nos Estados Unidos para debater a situação."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "copa sao paulo de futebol junior",
+   "fonte": "trends",
+   "termo": "copa são paulo de futebol júnior",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Copinha Sil 2027",
+     "link": "https://futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33736",
+     "veiculo": "Federação Paulista de Futebol"
+    },
+    {
+     "titulo": "Copinha 2027: RECORD inicia transmissões neste domingo (3) com jogos do Corinthians e Vasco",
+     "link": "https://esportes.r7.com/futebol/copa-sao-paulo/copinha-2027-record-inicia-transmissoes-neste-domingo-3-com-jogos-do-corinthians-e-vasco-30122026/",
+     "veiculo": "R7 Esportes"
+    },
+    {
+     "titulo": "Ao vivo: Vasco x Camaçariense | Rodada 1 | Copa SP de Futebol Júnior",
+     "link": "https://ge.globo.com/sp/mogi-das-cruzes-suzano/futebol/copa-sp-de-futebol-junior/jogo/03-01-2027/vasco-camacariense.ghtml",
+     "veiculo": "ge"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Copa São Paulo de Futebol Júnior inicia jogos da primeira rodada com transmissões.",
+     "gancho": "A tradicional Copinha está de volta com os primeiros jogos da base."
+    }
+   ],
+   "nota": 7,
+   "validade": "dias"
+  },
+  {
+   "id": "supermarket",
+   "fonte": "trends",
+   "termo": "supermarket",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "‘We really needed this’: New supermarket welcoming shoppers in Lehigh County",
+     "link": "https://www.wfmz.com/features/eat-sip-shop/we-really-needed-this-new-supermarket-welcoming-shoppers-in-lehigh-county/article_25f18421-7c0a-4d22-8aea-6bec7cf917ed.html",
+     "veiculo": "WFMZ.com"
+    },
+    {
+     "titulo": "Major supermarket chain closing dozens of stores after 127 years",
+     "link": "https://www.thestreet.com/retail/morrisons-supermarket-chain-operating-127-years-closing-36-stores",
+     "veiculo": "TheStreet"
+    },
+    {
+     "titulo": "Morrisons set to close 36 stores across UK in 2027— Full list of locations",
+     "link": "https://www.the-independent.com/news/uk/home-news/morrisons-uk-january-store-closures-list-b3109930.html",
+     "veiculo": "The Independent"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ministros governo lula",
+   "fonte": "trends",
+   "termo": "ministros governo lula",
+   "volume": 5000,
+   "noticias": [
+    {
+     "titulo": "Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e mais 16 futuros ministros; veja lista",
+     "link": "https://g1.globo.com/politica/noticia/2026/12/30/lula-anuncia-joao-campos-rafael-fonteles-jorge-viana-freixo-e-mais-16-futuros-ministros-veja-lista.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Lula amplia número de ministérios, mas reduz presença de mulheres no quarto mandato",
+     "link": "https://www1.folha.uol.com.br/poder/2026/12/lula-amplia-numero-de-ministerios-mas-reduz-presenca-de-mulheres-no-quarto-mandato.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Lula anuncia mais 21 nomes para compor ministério; veja lista completa",
+     "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-mais-21-nomes-para-compor-ministerio-veja-lista-completa",
+     "veiculo": "Agência Brasil"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Lula anuncia mais 21 novos ministros e amplia o número total de ministérios.",
+     "gancho": "O governo anunciou mais 21 nomes para compor os ministérios."
+    },
+    {
+     "perfil": "e-voce",
+     "pauta": "Lula amplia a quantidade de ministérios no seu governo. Qual a sua opinião?",
+     "gancho": "O presidente anunciou a ampliação do número de ministérios do governo."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Lula amplia a quantidade de ministérios e anuncia 21 novos nomes no governo.",
+     "gancho": "O governo federal anunciou a criação e ampliação de novos ministérios."
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "naiara azevedo",
+   "fonte": "trends",
+   "termo": "naiara azevedo",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Naiara Azevedo se casa com empresário em cerimônia realizada em mansão do casal",
+     "link": "https://revistaquem.globo.com/eventos/casamentos/noticia/2026/12/naiara-azevedo-se-casa-com-empresario-em-cerimonia-realizada-em-mansao-do-casal.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Naiara Azevedo casa com empresário em cerimônia intimista - 30/12/2026 - Celebridades",
+     "link": "https://f5.folha.uol.com.br/celebridades/2026/12/naiara-azevedo-casa-com-empresario-em-cerimonia-intimista.shtml",
+     "veiculo": "UOL"
+    },
+    {
+     "titulo": "Naiara Azevedo escolhe cerimônia reservada para oficializar casamento",
+     "link": "https://www.uai.com.br/app/entretenimento/famosos/2026/12/30/not-famosos,397099/naiara-azevedo-escolhe-cerimonia-reservada-para-oficializar-casamento.shtml",
+     "veiculo": "Portal UAI"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "detroit pistons",
+   "fonte": "trends",
+   "termo": "detroit pistons",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "WATCH Pelicans vs Pistons Live Free Score Updates, Stats and NBA Play-by-Play 2026",
+     "link": "https://steady.page/en/live-updates-2026/posts/c67fddb2-ab15-4af8-8558-c8441c747cec",
+     "veiculo": "Steady"
+    },
+    {
+     "titulo": "Pistons vs Pelicans Discussion: Game Time, TV, Odds, and More",
+     "link": "https://www.detroitbadboys.com/detroit-pistons-game-day/51865/pistons-vs-pelicans-discussion-game-time-tv-odds-and-more",
+     "veiculo": "Detroit Bad Boys"
+    },
+    {
+     "titulo": "NBA Matchups: December 30",
+     "link": "https://establishtherun.com/nba-matchups-december-30-4/",
+     "veiculo": "Establish The Run"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ibge divulga calendario oficial de divulgacoes para 2027",
+   "fonte": "ibge",
+   "termo": "IBGE divulga calendário oficial de divulgações para 2027",
+   "volume": null,
+   "noticias": [
+    {
+     "titulo": "O Instituto Brasileiro de Geografia e Estatística (IBGE) divulgou, nesta quarta-feira (30), o calendário oficial de divulgações para 2027. O documento pode ser acessado aqui. De acordo com o president",
+     "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49203-ibge-divulga-calendario-oficial-de-divulgacoes-para-2027.html",
+     "veiculo": "IBGE"
+    }
+   ],
+   "primeira": "2026-12-31T01:20:25.557Z",
+   "ultima": "2026-12-31T01:20:25.557Z",
    "situacao": "descartado",
    "canais": []
   }
