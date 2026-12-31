@@ -389,7 +389,7 @@ const terno={estilo:'curto',extra:'',roupa:'#23262f',terno:1};
 const paulinho={id:'pau',nome:'Paulinho',sobre:'segurança da sua porta',pele:'#f3cfae',cabelo:'#f3cfae',corBigode:'#4a2c1a',bigode:1,...terno,x:398,y:390,dir:'down',rota:[],passo:0};
 const tonhao={id:'ton',nome:'Tonhão',sobre:'segurança da ronda',pele:'#8a5636',cabelo:'#15100e',...terno,x:60,y:214,dir:'right',rota:[],passo:0,tempo:1};
 const cida={id:'cida',nome:'Dona Cida',sobre:'passa com o café',pele:'#b9794f',cabelo:'#5a5250',estilo:'coque',extra:'',roupa:'#a3382f',avental:1,x:116,y:390,dir:'left',rota:[],passo:0,tempo:3,parada:0,fora:false};
-const iza={id:'iza',nome:'Iza',sobre:'divide a sala com você',pele:'#eab68f',cabelo:'#4a3022',pontas:'#c48a2e',estilo:'longo',extra:'',roupa:'#d2202f',vestido:1,x:343,y:292,lar:[343,292],dir:'down',rota:[],passo:0,tempo:20,ato:'mesa'};
+const iza={id:'iza',nome:'Iza',sobre:'divide a sala com você',pele:'#eab68f',cabelo:'#4a3022',pontas:'#c48a2e',estilo:'longo',extra:'',roupa:'#d2202f',vestido:1,x:343,y:292,lar:[343,292],dir:'down',rota:[],passo:0,tempo:20,ato:'mesa',fora:false};
 const fafito={id:'faf',nome:'Fafito',x:219,y:488,lar:[219,488],dir:'down',rota:[],passo:0,tempo:14,fora:false};
 const caes=[{id:'reu',nome:'Réu',x:285,y:357,cama:[285,357],cor:'#3b4049'},{id:'lucy',nome:'Lucy',x:328,y:357,cama:[328,357],cor:'#39a9e6'},{id:'romario',nome:'Romário',x:242,y:357,cama:[242,357],cor:'#c4271b'}].map(c=>({...c,cao:1,dir:'down',rota:[],passo:0,tempo:rnd(2,6),ato:''}));
 const PASSEIO=[[30,482,'down'],[56,482,'down'],[26,466,'up'],[50,466,'up'],[84,518,'up'],[322,214,'right'],[344,214,'left'],[88,214,'right'],[110,214,'left'],[232,390,'right'],[254,390,'left'],[540,390,'right'],[562,390,'left'],[620,270,'down'],[620,440,'left']];
@@ -476,7 +476,7 @@ function moverCao(c,i,dt){const outros=caes.filter(z=>z!==c);
   const s=Math.random();c.amor=0;
   if(s<.4){c.ato='brinca';c.lider=null;c.tempo=rnd(2,5);c.rota=rota(c,...um([[60,214],[300,214],[560,214],[620,300],[560,390],[220,390],[90,390],[312,334]]));
     outros.slice(Math.random()<.5?0:um([0,1])).forEach((o,n)=>Object.assign(o,{ato:'brinca',lider:c,fila:n+1,tempo:.3,amor:0,rota:rota(o,c.x,c.y)}))}
-  else if(s<.8){const g=[eu,...(iza.rota.length?[]:[iza]),paulinho,...pessoas.filter(p=>!p.fora&&!p.rota.length),...(fafito.fora?[]:[fafito])],d=um(g);c.dono=d;c.ato='vai';c.rota=rota(c,d.x+[-13,13,-25][i],Math.min(d.y+4,d.y+2))}
+  else if(s<.8){const g=[eu,...(iza.fora||iza.rota.length?[]:[iza]),paulinho,...pessoas.filter(p=>!p.fora&&!p.rota.length),...(fafito.fora?[]:[fafito])],d=um(g);c.dono=d;c.ato='vai';c.rota=rota(c,d.x+[-13,13,-25][i],Math.min(d.y+4,d.y+2))}
   else{c.ato='';c.rota=rota(c,...c.cama);c.tempo=rnd(5,12)}}
 function simular(dt){
   rel+=dt;for(const o of[...pessoas,paulinho,tonhao,cida,iza,fafito,...caes,eu])if(o.balao&&o.balao.ate<rel)o.balao=null;
@@ -484,10 +484,14 @@ function simular(dt){
   // ronda sem parar pelos corredores
   if(!andar(tonhao,dt,26)&&(tonhao.tempo-=dt)<0){tonhao.tempo=rnd(1,4);tonhao.rota=rota(tonhao,...um([[24,214],[300,214],[590,214],[620,150],[620,490],[590,390],[330,390],[24,390],[70,518],[176,150],[376,150],[576,150],[176,326]]))}
   // Iza: trabalha na mesa e, de vez em quando, levanta para buscar água ou fazer carinho num cachorro que esteja na sala
-  if(!andar(iza,dt,40)){if(iza.ato==='volta'){iza.ato='mesa';iza.dir='down';iza.tempo=rnd(25,60)}
-    if(iza.ato==='vai'){iza.ato='pausa';iza.dir=iza.mimo?'down':'up';iza.tempo=rnd(4,7);const c=iza.mimo;if(c&&Math.hypot(c.x-iza.x,c.y-iza.y)<30){c.amor=rel+iza.tempo;c.tempo=Math.max(c.tempo,iza.tempo);if(!iza.balao)falar(iza,um(['Oi, '+c.nome+'!','Quem é bonzinho?','Vem cá, '+c.nome+'!']),3)}}
+  // À noite vai para casa pelo elevador, como o pessoal, e volta de manhã
+  if(iza.fora){if(!deNoite()){iza.fora=false;[iza.x,iza.y]=ELEVADOR;iza.ato='volta';iza.rota=rota(iza,...iza.lar)}}
+  else if(!andar(iza,dt,iza.ato==='sai'?48:40)){
+    if(iza.ato==='sai')iza.fora=true;else if(deNoite()){iza.ato='sai';iza.rota=rota(iza,...ELEVADOR);falar(iza,'Até amanhã!',4)}
+    else if(iza.ato==='volta'){iza.ato='mesa';iza.dir='down';iza.tempo=rnd(25,60)}
+    else if(iza.ato==='vai'){iza.ato='pausa';iza.dir=iza.mimo?'down':'up';iza.tempo=rnd(4,7);const c=iza.mimo;if(c&&Math.hypot(c.x-iza.x,c.y-iza.y)<30){c.amor=rel+iza.tempo;c.tempo=Math.max(c.tempo,iza.tempo);if(!iza.balao)falar(iza,um(['Oi, '+c.nome+'!','Quem é bonzinho?','Vem cá, '+c.nome+'!']),3)}}
     else if((iza.tempo-=dt)<0){if(iza.ato==='pausa'){iza.ato='volta';iza.rota=rota(iza,...iza.lar)}
-      else{const c=iza.mimo=deNoite()?null:um(caes.filter(c=>!c.rota.length&&c.x>210&&c.x<398&&c.y>296&&c.y<366))||null;iza.ato='vai';iza.rota=c?rota(iza,c.x+14,c.y+2):rota(iza,378,342)}}}
+      else{const c=iza.mimo=um(caes.filter(c=>!c.rota.length&&c.x>210&&c.x<398&&c.y>296&&c.y<366))||null;iza.ato='vai';iza.rota=c?rota(iza,c.x+14,c.y+2):rota(iza,378,342)}}}
   // Dona Cida: de porta em porta, das 7h às 19h
   const expediente=horaAgora>=7&&horaAgora<19;
   if(cida.fora){if(expediente){cida.fora=false;[cida.x,cida.y]=ELEVADOR}}
@@ -521,7 +525,7 @@ function pintar(){
   const a=aniver();if(a)bandeirinhas(8,434,122,[porId[a.canal].cor,porId[a.canal].cor2],9);
   const d=OBJ.slice(),por=(o,s)=>d.push([s?o.y+1:o.y,()=>figura(o,s)]);
   for(const p of pessoas){const s=p.ato==='mesa'&&!p.rota.length&&!!p.mesa&&!p.fora;p.ocup=trabalha(p)&&s;p.chapeu=a&&!s?porId[a.canal].cor:'';if(p.mesa)d.push([p.mesa[1]+31,()=>mesa(p)],[p.mesa[1]+33,()=>cadeira(p)]);if(!p.fora)por(p,s)}
-  for(const o of[eu,iza,paulinho,tonhao,...caes])por(o);if(!fafito.fora)por(fafito);if(!cida.fora){d.push([cida.y-1,carrinho]);por(cida)}
+  for(const o of[eu,paulinho,tonhao,...caes])por(o);if(!iza.fora)por(iza);if(!fafito.fora)por(fafito);if(!cida.fora){d.push([cida.y-1,carrinho]);por(cida)}
   d.sort((p,q)=>p[0]-q[0]).forEach(o=>o[1]());
   for(const c of CANAIS)if(c.festa>rel)confete(c);
   if(n>0)escuro(n);
@@ -579,7 +583,7 @@ function mostrar(dt){
   const n=esperando().length;if(dados)letra(n?n+(n===1?' pauta':' pautas'):'Mesa limpa',n?255:248,331,13,n?'#191b20':'#fff',{fundo:n?'#ffd21f':'#191b20'});
   escritos=[];if(item&&item.p&&!item.p.fora)placa(item.p.nome,item.p.x,item.p.y+(item.p.ato==='mesa'&&item.p.mesa?2:7),'#ffd21f','#191b20',pq,600);
   placa('Você',eu.x,eu.y<300&&eu.y>280&&eu.x>236&&eu.x<368?eu.y-33:eu.y+7,'#00652f','#fff',pq);
-  placa('Iza',iza.x,iza.y<300?iza.y-33:iza.y+7,'#b01a2a','#fff',pq);
+  if(!iza.fora)placa('Iza',iza.x,iza.y<300?iza.y-33:iza.y+7,'#b01a2a','#fff',pq);
   if(esc>=.85){for(const p of pessoas)if(!p.fora&&!(item&&item.p===p))placa(p.nome,p.x,p.y+(p.ato==='mesa'&&p.mesa?2:7),'#191b20d9','#fff',pq,600);
     for(const o of[paulinho,tonhao,cida,fafito,...caes])if(!o.fora)placa(o.nome,o.x,o.y+7,o===fafito?'#c9410f':'#191b20d9','#fff',pq,600)}
   for(const o of[...pessoas,paulinho,tonhao,cida,iza,fafito])if(o.balao&&!o.fora)balao({x:o.x,y:o.y-30,t:o.balao.t});
@@ -654,7 +658,7 @@ function achar(x,y){
   if(perto(eu))return{alvo:{eu:true},x:eu.x,y:eu.y-36,t:'Trocar sua roupa'};
   const p=pessoas.find(perto)||pessoas.find(p=>p.mesa&&em(x,y,p.mesa[0],p.mesa[1]-6,48,34));
   if(p){const v=tarefa(p);return{alvo:{p},x:p.fora?p.mesa[0]+24:p.x,y:p.fora?p.mesa[1]-8:p.y-30,t:p.nome+', '+p.cargo.toLowerCase()+(p.c?': '+(v?v.txt:p.fora?'só volta de manhã, ou se o robô rodar':'livre'):'')}}
-  const o=[paulinho,tonhao,cida,iza].find(perto)||(em(x,y,320,290,46,34)?iza:null);if(o)return{x:o.x,y:o.y-30,t:o.nome+', '+o.sobre};
+  const o=[paulinho,tonhao,cida,iza].find(perto)||(em(x,y,320,290,46,34)?iza:null);if(o)return o.fora?{x:343,y:284,t:o.nome+' já foi para casa'}:{x:o.x,y:o.y-30,t:o.nome+', '+o.sobre};
   const c=caes.find(c=>Math.abs(c.x-x)<10&&y>c.y-20&&y<c.y+10);if(c)return{x:c.x,y:c.y-22,t:c.ato==='dorme'?c.nome+' está dormindo':c.amor>rel?c.nome+' quer carinho':c.nome};
   if(em(x,y,240,286,64,54))return{alvo:{sala:true},x:272,y:290,t:'Abrir sua mesa'};
   if(perto(fafito)||em(x,y,138,400,162,34)||em(x,y,180,480,78,36))return{alvo:{fafito:true},x:219,y:440,t:'Loja do Fafito'};
@@ -699,7 +703,7 @@ $('fTarefa').onsubmit=e=>{e.preventDefault();const t=$('tTexto').value.trim(),m=
 /* ---------- leitura dos robôs ---------- */
 let lendo=false,ultima=0;
 // à noite, quem não está trabalhando já foi embora quando a página abre
-function primeiraVez(){for(const p of pessoas)p.fora=deNoite()&&!trabalha(p);fafito.fora=deNoite();fafito.sai=1;fafito.rota=[];[fafito.x,fafito.y]=fafito.lar;if(deNoite())for(const c of caes){[c.x,c.y]=c.cama;c.ato='dorme'}
+function primeiraVez(){for(const p of pessoas)p.fora=deNoite()&&!trabalha(p);fafito.fora=iza.fora=deNoite();fafito.sai=1;fafito.rota=[];[fafito.x,fafito.y]=fafito.lar;if(deNoite())for(const c of caes){[c.x,c.y]=c.cama;c.ato='dorme'}
   cida.fora=horaAgora<7||horaAgora>=19;falar(paulinho,saudacao(),7)}
 const recente=a=>Date.now()-Date.parse(a.quando)<15*6e4;
 function aplicar(d){const antes=dados;dados=d;if(!antes)primeiraVez();
@@ -719,7 +723,7 @@ async function ler(){
 const deveLer=()=>!document.hidden&&Date.now()-ultima>(dados?.rodando&&!erroLeitura?LER_TRABALHANDO:LER_PARADO)*1000&&ler();
 setInterval(deveLer,2000);document.addEventListener('visibilitychange',deveLer);
 
-obs.observe(tela);painel();if(deNoite()){for(const p of pessoas)p.fora=true;fafito.fora=cida.fora=true}ler();
+obs.observe(tela);painel();if(deNoite()){for(const p of pessoas)p.fora=true;fafito.fora=cida.fora=iza.fora=true}ler();
 let ant=performance.now(),pn=0;function quadro(t){const dt=Math.min(.1,Math.max(0,t-ant)/1000);ant=t;simular(dt);pintar();mostrar(dt);if(t-pn>500){pn=t;painel()}requestAnimationFrame(quadro)}requestAnimationFrame(quadro);
 }
 </script>
