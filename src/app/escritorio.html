@@ -27,7 +27,13 @@ header button,header a{background:none;border:2px solid #fff;color:#fff;font-siz
 header button:hover,header a:hover{background:#ffffff2e}
 #palco{position:relative;overflow:hidden}
 #tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-#dica{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#191b20e6;color:#fff;padding:6px 10px;font-size:14px;pointer-events:none}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#zoom button{border-color:#fff;background:#191b20;color:#fff;min-width:44px;padding:8px 12px}#zoom button:hover{background:#3b4049}#zoom .sinal{font-size:24px;line-height:1;padding:4px}
+/* painel recolhido ou tela cheia: o desenho ocupa tudo, e o painel só aparece por cima quando você abre algo */
+body.recolhido,body.cheia{grid-template-columns:minmax(0,1fr) 0;position:relative}body.recolhido aside,body.cheia aside{display:none}
+body.recolhido.aberto aside,body.cheia.aberto aside{display:block;position:absolute;right:0;top:0;bottom:0;width:min(370px,100%);z-index:2;border-left:4px solid #191b20}
+body.recolhido.aberto:not(.cheia) aside{grid-row:2;grid-column:1/-1}/* abaixo do topo */
+body.cheia header{display:none}body.cheia{grid-template-rows:minmax(0,1fr)}
+#dica{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:#191b20e6;color:#fff;padding:6px 10px;font-size:14px;pointer-events:none}
 aside{background:#fff;overflow-y:auto;padding:16px}
 #resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
 #resumo b{display:block;font:800 40px/1 var(--titulo)}#resumo li{font-size:14px;line-height:1.25}#resumo .er b{color:var(--erro)}#resumo .ok b{color:#8a5a00}
@@ -52,8 +58,13 @@ form{display:grid;gap:8px}label{font-size:15px;font-weight:600}textarea,select,i
 #numeros .barra{grid-column:2/4;height:6px;margin:6px 0}#numeros p{grid-column:2/4;font-size:14px}.bom{color:var(--ok)}
 #roupas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#roupas button{display:grid;justify-items:center;gap:6px;padding:12px 8px}#roupas canvas{width:80px;height:112px;image-rendering:pixelated}#roupas [aria-pressed=true]{background:var(--faixa)}
 #nota{font-size:14px;color:var(--fraco);margin-top:18px}
+/* no computador os botões ficam numa faixa embaixo, sem tapar o desenho */
+@media(min-width:861px){body:not(.cheia) #tela{height:calc(100% - 58px)}body:not(.cheia) #zoom{bottom:7px}}
 @media(max-width:860px){
+ #bPainel span{display:none}
  body{grid-template:auto 48% minmax(0,1fr)/minmax(0,1fr)}
+ body.recolhido{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}body.cheia{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+ body.recolhido.aberto aside,body.cheia.aberto aside{top:auto;width:100%;height:55%;border-left:0;border-top:4px solid #191b20}
  h1,#hora{font-size:24px}header{padding:8px 16px;gap:6px 10px}header button,header a{padding:6px 10px;font-size:14px}
 }
 </style>
@@ -62,11 +73,12 @@ form{display:grid;gap:8px}label{font-size:15px;font-weight:600}textarea,select,i
 <header>
   <h1>Escritório</h1>
   <span id="hora" aria-label="Hora de Brasília">--:--</span>
-  <button id="bZoom" type="button">Aproximar</button>
+  <button id="bPainel" type="button" aria-expanded="true" aria-controls="painel">Recolher<span>&nbsp;painel</span></button>
   <a href="./#robos">Central</a>
 </header>
-<div id="palco"><canvas id="tela" role="img" aria-label="Escritório em pixel art com as salas dos cinco canais, a sua sala, a copa, a loja do Fafito, os servidores e o estúdio. O painel ao lado traz as mesmas informações em texto."></canvas><div id="dica"></div></div>
-<aside>
+<div id="palco"><canvas id="tela" role="img" aria-label="Escritório em pixel art com as salas dos cinco canais, a sua sala, a copa, a loja do Fafito, os servidores e o estúdio. O painel ao lado traz as mesmas informações em texto."></canvas><div id="dica"></div>
+  <div id="zoom"><button id="bMenos" class="sinal" type="button" aria-label="Afastar">−</button><button id="bMais" class="sinal" type="button" aria-label="Aproximar">+</button><button id="bTudo" type="button">Ver tudo</button><button id="bCheia" type="button">Tela cheia</button></div></div>
+<aside id="painel">
   <section id="vGeral">
     <h2>Desde ontem</h2>
     <ul id="resumo"></ul>
@@ -124,7 +136,7 @@ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const novo=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const tom=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(c.slice(i,i+2),16)*k|0)).toString(16).padStart(2,'0')).join('');
 const imgs={};for(const c of CANAIS){imgs[c.id]=new Image;imgs[c.id].src=LOGOS[c.id]}
-const porId=Object.fromEntries(CANAIS.map(c=>[c.id,c]));
+const porId=Object.fromEntries(CANAIS.map(c=>[c.id,c]));porId.fafito={id:'fafito',nome:'Fafito',cor:'#ff8a1f',cor2:'#1f46c8'};
 let guardado={};try{guardado=JSON.parse(localStorage.escritorioCanais||'{}')||{}}catch{}
 let rel=0,dados=null,erroLeitura='',item=null,sobre=null;     // rel = segundos desde que a página abriu
 
@@ -175,17 +187,20 @@ function sprite(o,dir,f){
   if(o.extra==='fone'){R(3,0,10,1,'#e8e8ee');R(1,5,2,4,'#e8e8ee');if(!lado)R(13,5,2,4,'#e8e8ee');else R(6,5,3,4,'#e8e8ee')}
   const s=contorno(c);cacheS.set(k,s);return s;
 }
-// Réu (branquinho, gravata preta) e Lucy (orelhas caramelo, laço azul). f: 0 parado, 1 e 2 andando
+// Réu (branquinho, gravata preta), Lucy (orelhas caramelo, laço azul) e Romário (escuro, barba castanha, sem acessórios). f: 0 parado, 1 e 2 andando
 function spriteCao(quem,dir,f){
   const k=quem+dir+f;if(cacheS.has(k))return cacheS.get(k);
-  const c=novo(20,20),q=c.getContext('2d'),R=(x,y,w,h,k)=>{q.fillStyle=k;q.fillRect(x+2,y+2,w,h)},reu=quem==='reu',w=reu?'#fffaf0':'#f8efe2',s=reu?'#ead9c0':'#e2cba9',t='#c9986a',lado=dir==='left'||dir==='right';
+  const c=novo(20,20),q=c.getContext('2d'),R=(x,y,w,h,k)=>{q.fillStyle=k;q.fillRect(x+2,y+2,w,h)},reu=quem==='reu',rom=quem==='romario',w=rom?'#4a3c37':reu?'#fffaf0':'#f8efe2',s=rom?'#6b5145':reu?'#ead9c0':'#e2cba9',t=rom?'#2e2523':'#c9986a',lado=dir==='left'||dir==='right';
   if(dir==='left'){q.translate(20,0);q.scale(-1,1)}
   if(lado){R(0,reu?3:5,4,5,w);R(1,reu?4:6,2,2,s);R(2,6,11,7,w);R(3,12,8,1,s);const a=f===1?1:0,z=f===2?1:0;R(3-z,13,2,3-a,s);R(6+a,13,2,3-z,w);R(9-a,13,2,3-z,s);R(11+z,13,2,3-a,w);
     R(8,1,7,7,w);R(14,4,3,3,w);R(16,4,1,1,'#3a201c');R(13,3,1,2,'#17110f');R(14,7,2,1,'#ff7f9c');
-    if(reu){R(9,-1,2,3,w);R(12,-1,2,3,w);R(8,8,6,2,'#17191e');R(9,10,4,2,'#17191e');R(11,9,1,1,'#fff')}else{R(8,2,3,7,t);R(12,1,1,2,s);R(8,-1,2,3,'#39a9e6');R(11,-1,2,3,'#39a9e6');R(10,0,1,1,'#1f78b4')}}
-  else if(dir==='up'){R(3,2,10,8,w);R(2,6,12,8,w);R(6,7,4,5,s);R(4,14,3,2,s);R(9,14,3,2,s);if(reu){R(3,0,2,3,s);R(11,0,2,3,s);R(4,9,8,1,'#17191e')}else{R(1,3,3,7,t);R(12,3,3,7,t);R(1,-1,2,3,'#39a9e6');R(4,-1,2,3,'#39a9e6')}}
+    if(reu){R(9,-1,2,3,w);R(12,-1,2,3,w);R(8,8,6,2,'#17191e');R(9,10,4,2,'#17191e');R(11,9,1,1,'#fff')}else if(rom){R(8,2,3,8,t);R(12,5,4,4,'#94705c');R(13,2,1,1,'#fff');R(14,5,1,1,'#b9aca2');R(15,4,2,2,'#0c0a0a');R(14,7,2,1,'#5b3a33')}else{R(8,2,3,7,t);R(12,1,1,2,s);R(8,-1,2,3,'#39a9e6');R(11,-1,2,3,'#39a9e6');R(10,0,1,1,'#1f78b4')}}
+  else if(dir==='up'){R(3,2,10,8,w);R(2,6,12,8,w);R(6,7,4,5,s);R(4,14,3,2,s);R(9,14,3,2,s);if(reu){R(3,0,2,3,s);R(11,0,2,3,s);R(4,9,8,1,'#17191e')}else if(rom){R(1,3,3,8,t);R(12,3,3,8,t)}else{R(1,3,3,7,t);R(12,3,3,7,t);R(1,-1,2,3,'#39a9e6');R(4,-1,2,3,'#39a9e6')}}
   else if(reu){R(13,6,2,5,w);R(3,0,2,3,s);R(11,0,2,3,s);R(4,1,1,2,'#d9a9a0');R(11,1,1,2,'#d9a9a0');R(3,2,10,8,w);R(2,4,12,5,w);R(1,6,14,3,w);R(3,9,10,6,w);R(2,10,12,4,w);R(1,8,1,1,s);R(14,8,1,1,s);
     R(5,5,1,2,'#17110f');R(10,5,1,2,'#17110f');R(7,6,2,1,'#5b3a33');R(6,7,4,1,'#3a201c');R(7,8,2,2,'#ff7f9c');R(4,10,8,2,'#17191e');R(5,12,6,1,'#17191e');R(6,13,4,1,'#17191e');R(7,14,2,1,'#17191e');R(7,11,2,2,'#fff');R(4,15-(f===1?1:0),3,1,s);R(9,15-(f===2?1:0),3,1,s)}
+  else if(rom){R(13,10,2,3,w);R(4,1,8,8,w);R(3,2,10,8,w);R(2,9,12,5,w);R(5,1,6,2,'#5d4c45');R(1,3,3,8,t);R(12,3,3,8,t);R(1,10,2,1,s);R(13,10,2,1,s);
+    R(5,4,2,2,'#0c0a0a');R(9,4,2,2,'#0c0a0a');R(5,4,1,1,'#fff');R(9,4,1,1,'#fff');R(7,3,2,3,'#b9aca2');R(4,7,8,3,'#94705c');R(5,6,6,2,'#a98570');R(7,6,2,2,'#0c0a0a');R(7,8,2,1,'#fff');R(6,9,4,2,'#b9aca2');
+    R(4,14-(f===1?1:0),3,2,s);R(9,14-(f===2?1:0),3,2,s)}
   else{R(13,11,2,3,w);R(4,1,8,8,w);R(3,2,10,7,w);R(1,3,3,7,t);R(12,3,3,7,t);R(1,9,2,2,s);R(13,9,2,2,s);R(5,1,1,3,s);R(10,1,1,3,s);R(7,1,1,2,s);R(5,5,1,2,'#17110f');R(10,5,1,2,'#17110f');R(6,6,4,2,'#fff');R(7,5,2,1,'#7a5148');R(7,7,2,2,'#ff7f9c');
     R(4,9,8,6,w);R(3,11,10,4,w);R(5,10,1,4,s);R(10,10,1,4,s);R(4,14-(f===1?1:0),3,2,s);R(9,14-(f===2?1:0),3,2,s);R(1,-1,2,3,'#39a9e6');R(4,-1,2,3,'#39a9e6');R(3,0,1,1,'#1f78b4')}
   const o=contorno(c);cacheS.set(k,o);return o;
@@ -371,7 +386,7 @@ const paulinho={id:'pau',nome:'Paulinho',sobre:'segurança da sua porta',pele:'#
 const tonhao={id:'ton',nome:'Tonhão',sobre:'segurança da ronda',pele:'#8a5636',cabelo:'#15100e',...terno,x:60,y:214,dir:'right',rota:[],passo:0,tempo:1};
 const cida={id:'cida',nome:'Dona Cida',sobre:'passa com o café',pele:'#b9794f',cabelo:'#5a5250',estilo:'coque',extra:'',roupa:'#a3382f',avental:1,x:116,y:390,dir:'left',rota:[],passo:0,tempo:3,parada:0,fora:false};
 const fafito={id:'faf',nome:'Fafito',x:219,y:488,lar:[219,488],dir:'down',rota:[],passo:0,tempo:14,fora:false};
-const caes=[{id:'reu',nome:'Réu',x:260,y:334,cama:[260,330]},{id:'lucy',nome:'Lucy',x:349,y:334,cama:[349,330]}].map(c=>({...c,cao:1,dir:'down',rota:[],passo:0,tempo:rnd(2,6),ato:''}));
+const caes=[{id:'reu',nome:'Réu',x:260,y:334,cama:[260,330],cor:'#3b4049'},{id:'lucy',nome:'Lucy',x:349,y:334,cama:[349,330],cor:'#39a9e6'},{id:'romario',nome:'Romário',x:235,y:308,cama:[235,306],cor:'#c4271b'}].map(c=>({...c,cao:1,dir:'down',rota:[],passo:0,tempo:rnd(2,6),ato:''}));
 const PASSEIO=[[30,482,'down'],[56,482,'down'],[26,466,'up'],[50,466,'up'],[84,518,'up'],[322,214,'right'],[344,214,'left'],[88,214,'right'],[110,214,'left'],[232,390,'right'],[254,390,'left'],[540,390,'right'],[562,390,'left'],[620,270,'down'],[620,440,'left']];
 const CAFES=[[116,'copa'],[176,'e-voce'],[284,'fafito'],[376,'igor'],[476,'servidores'],[560,'jararaca'],[576,'varzeiro',1],[376,'giro-60',1],[176,'sabia-nao',1]];
 const PAPOS=[['Cafezinho?','Opa, aceito!'],['Viu o jogo ontem?','Nem me fale.'],['Bom demais esse café.','Foi a Dona Cida.'],['Tá calor, né?','Demais!'],['Almoça que horas?','Daqui a pouco.'],['Viu o Réu por aí?','Passou correndo.'],['A Lucy é uma figura.','Pediu carinho de novo.']];
@@ -426,6 +441,8 @@ function andar(o,dt,v){if(!o.rota.length)return false;if(calmo){[o.x,o.y]=o.rota
 const tecla={},falar=(p,t,s=6)=>p.balao={t:String(t).slice(0,140),ate:rel+s};
 const saudacao=()=>horaAgora<5||horaAgora>=18?'Boa noite, chefe!':horaAgora<12?'Bom dia, chefe!':'Boa tarde, chefe!';
 const deNoite=()=>noite()>=1,aniver=()=>dados?.aniversarios?.[0];
+// caminhas na sua sala, uma para cada um (vão no desenho parado)
+g=fundo.getContext('2d');for(const{cama:[x,y],cor}of caes){R(x-13,y+3,26,2,'#0004');R(x-12,y-7,24,10,tom(cor,.65));R(x-13,y-5,26,7,tom(cor,.65));R(x-12,y-5,24,5,cor);R(x-10,y-6,20,6,'#f3e3c8');R(x-10,y-6,20,1,'#d8c3a0');R(x-12,y,24,2,tom(cor,1.25))}g=b;
 let papo=null,proxPapo=8;
 function moverPessoa(p,dt){
   if(!dados)return;
@@ -440,15 +457,17 @@ function moverPessoa(p,dt){
   if(tarefa(p))return;
   if((p.tempo-=dt)<0){if(p.ato==='pausa')return volta();const l=um(PASSEIO.filter(q=>!pessoas.some(z=>z.lugar===q)));
     if(l&&pessoas.filter(z=>z.ato!=='mesa'&&!z.fora).length<6){p.lugar=l;p.ato='pausa';p.rota=rota(p,l[0],l[1]);p.dirFim=l[2];p.tempo=rnd(9,18)}else p.tempo=9}}
-function moverCao(c,i,dt){const outro=caes[1-i];
-  if(andar(c,dt,c.ato==='brinca'?82:44)){if(c.ato==='brinca'&&!c.lider&&(c.tempo-=dt)<0){c.tempo=.7;c.rota=rota(c,outro.x+(outro.dir==='left'?20:-20),outro.y)}return}
+function moverCao(c,i,dt){const outros=caes.filter(z=>z!==c);
+  // c.lider = quem ele persegue na brincadeira (null = é ele quem corre na frente)
+  if(andar(c,dt,c.ato==='brinca'?82:44)){if(c.ato==='brinca'&&c.lider&&(c.tempo-=dt)<0){c.tempo=.7;const l=c.lider;c.rota=rota(c,l.x+(l.dir==='left'?20:-20)*c.fila,l.y)}return}
   if(deNoite()){if(c.ato!=='dorme'){c.ato='dorme';c.rota=rota(c,...c.cama)}else c.dir='down';return}
   if(c.ato==='dorme'){c.ato='';c.tempo=rnd(1,4)}
   if(c.ato==='vai'){c.ato='carinho';c.dir='down';c.tempo=rnd(5,8);c.amor=rel+c.tempo;if(c.dono&&!c.dono.balao&&Math.random()<.5)falar(c.dono,um(['Oi, '+c.nome+'!','Que fofura!','Vem cá, '+c.nome+'!']),3)}
   c.dir='down';if((c.tempo-=dt)>0)return;
   const s=Math.random();c.amor=0;
-  if(s<.4){for(const[k,z]of[[c,1],[outro,0]]){k.ato='brinca';k.lider=z;k.tempo=z?rnd(2,5):.3}const a=um([[60,214],[300,214],[560,214],[620,300],[560,390],[220,390],[90,390],[300,344]]);c.rota=rota(c,...a);outro.rota=rota(outro,c.x,c.y)}
-  else if(s<.8){const g=[eu,paulinho,...pessoas.filter(p=>!p.fora&&!p.rota.length),...(fafito.fora?[]:[fafito])],d=um(g);c.dono=d;c.ato='vai';c.rota=rota(c,d.x+(i?13:-13),Math.min(d.y+4,d.y+2))}
+  if(s<.4){c.ato='brinca';c.lider=null;c.tempo=rnd(2,5);c.rota=rota(c,...um([[60,214],[300,214],[560,214],[620,300],[560,390],[220,390],[90,390],[300,344]]));
+    outros.slice(Math.random()<.5?0:um([0,1])).forEach((o,n)=>Object.assign(o,{ato:'brinca',lider:c,fila:n+1,tempo:.3,amor:0,rota:rota(o,c.x,c.y)}))}
+  else if(s<.8){const g=[eu,paulinho,...pessoas.filter(p=>!p.fora&&!p.rota.length),...(fafito.fora?[]:[fafito])],d=um(g);c.dono=d;c.ato='vai';c.rota=rota(c,d.x+[-13,13,-25][i],Math.min(d.y+4,d.y+2))}
   else{c.ato='';c.rota=rota(c,...c.cama);c.tempo=rnd(5,12)}}
 function simular(dt){
   rel+=dt;for(const o of[...pessoas,paulinho,tonhao,cida,fafito,...caes,eu])if(o.balao&&o.balao.ate<rel)o.balao=null;
@@ -507,8 +526,11 @@ function escuro(n){
 }
 
 /* ---------- câmera e textos ---------- */
-const tela=$('tela'),c2=tela.getContext('2d'),cam={x:eu.x,y:eu.y,livre:false,perto:false};let vw=1,vh=1,dpr=1,esc=1,grande=novo(1,1);
-const obs=new ResizeObserver(()=>{const r=$('palco').getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);vw=r.width;vh=r.height;tela.width=vw*dpr;tela.height=vh*dpr;if(!cam.mexeu)cam.perto=Math.min(vw/W,vh/H)<.95;$('bZoom').textContent=cam.perto?'Ver tudo':'Aproximar'});
+const tela=$('tela'),c2=tela.getContext('2d'),cam={x:eu.x,y:eu.y,livre:false,z:1};let vw=1,vh=1,dpr=1,esc=1,grande=novo(1,1);
+const obs=new ResizeObserver(()=>{const r=tela.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);vw=r.width;vh=r.height;tela.width=vw*dpr;tela.height=vh*dpr;if(!cam.mexeu){const c=cabe();cam.z=c<.95?Math.max(c*1.7,vh/H,1.5)/c:1}});
+// zoom: cam.z = 1 mostra o escritório inteiro. (px, py) = ponto da tela que fica parado enquanto aproxima
+const cabe=()=>Math.min(vw/W,vh/H),prende=()=>{const mx=vw/esc/2,my=vh/esc/2;cam.x=mx*2>=W?W/2:Math.max(mx,Math.min(W-mx,cam.x));cam.y=my*2>=H?H/2:Math.max(my,Math.min(H-my,cam.y))};
+function zoom(k,px=vw/2,py=vh/2){const X=(px-vw/2)/esc+cam.x,Y=(py-vh/2)/esc+cam.y;cam.z=Math.max(1,Math.min(Math.max(6,5/cabe()),cam.z*k));cam.mexeu=cam.livre=true;esc=cabe()*cam.z;cam.x=X-(px-vw/2)/esc;cam.y=Y-(py-vh/2)/esc;prende()}
 const sx=x=>(x-cam.x)*esc+vw/2,sy=y=>(y-cam.y)*esc+vh/2;
 const JERSEY='"Jersey 10","Saira Condensed",sans-serif',CONDENSADA='"Saira Condensed","Arial Narrow",sans-serif',visivel=(x,y)=>x>-150&&x<vw+150&&y>-60&&y<vh+60;
 // nome de pessoa: tamanho fixo na tela. Se cair em cima de outro nome já escrito, não aparece (evita empilhar)
@@ -525,9 +547,9 @@ function telao(x,y,w,n,rot,cor,noAr){if(noAr){caixaT(x,y,w,25,'#17191e');caixaT(
   caixaT(x,y,w,25,'#0c1118');caixaT(x+1,y+1,w-2,23,'#14202c');caixaT(x+1,y+1,w-2,1,cor);const t=dados?num(n):'…';letra(t,x+w/2,y+9,t===semDado?12:17,'#fff',{al:'center'});letra(rot,x+w/2,y+19,8.6,'#d6e0ea',{al:'center',fonte:CONDENSADA})}
 const capaTv={id:'',img:new Image},ultimoVideo=()=>CANAIS.flatMap(c=>c.d?c.d.ar.map(a=>({c,a})):[]).sort((p,q)=>q.a.quando.localeCompare(p.a.quando)).find(x=>x.a.capa);
 function mostrar(dt){
-  const cabe=Math.min(vw/W,vh/H);esc=cam.perto?Math.max(cabe*1.7,vh/H,1.5):cabe;
+  esc=cabe()*cam.z;
   if(!cam.livre){const f=item&&item.p&&!item.p.fora&&!eu.anda?item.p:item&&item.servidores&&!eu.anda?{x:397,y:470}:item&&item.fafito&&!eu.anda?{x:219,y:470}:eu,k=calmo?1:1-Math.exp(-dt*4);cam.x+=(f.x-cam.x)*k;cam.y+=(f.y-10-cam.y)*k}
-  const mx=vw/esc/2,my=vh/esc/2;cam.x=mx*2>=W?W/2:Math.max(mx,Math.min(W-mx,cam.x));cam.y=my*2>=H?H/2:Math.max(my,Math.min(H-my,cam.y));
+  prende();
   const e=esc*dpr,k=Math.max(1,Math.ceil(e));if(grande.width!==W*k){grande=novo(W*k,H*k);grande.getContext('2d').imageSmoothingEnabled=false}grande.getContext('2d').drawImage(buf,0,0,W*k,H*k);
   c2.setTransform(1,0,0,1,0,0);c2.fillStyle='#23262d';c2.fillRect(0,0,tela.width,tela.height);c2.drawImage(grande,Math.round(sx(0)*dpr),Math.round(sy(0)*dpr),Math.round(W*e),Math.round(H*e));
   c2.setTransform(dpr,0,0,dpr,0,0);c2.textAlign='center';c2.textBaseline='middle';
@@ -563,7 +585,7 @@ const refaz=(id,chave,f)=>{const k=JSON.stringify(chave);if($(id).k!==k){$(id).k
 const contas=d=>[d.agenda.length&&d.agenda.length+(d.agenda.length===1?' agendado':' agendados'),d.ar.filter(a=>a.hoje).length+' no ar hoje',d.reserva.length&&d.reserva.length+' de reserva',Number.isFinite(dados?.numeros?.views?.[d.id])&&num(dados.numeros.views[d.id])+' views na semana'].filter(Boolean).join(', ');
 function painel(){
   const h=horaTxt();$('hora').textContent=h;horaAgora=+h.slice(0,2)+h.slice(3)/60;festa=festaDoDia();
-  $('vGeral').hidden=!!item;$('vItem').hidden=!item;
+  telas();$('vGeral').hidden=!!item;$('vItem').hidden=!item;
   $('nota').textContent=(dados?'Lido dos robôs às '+horaTxt(dados.lido_em)+'. ':'')+(erroLeitura||(dados?(dados.avisos.length?dados.avisos.join(' ')+' ':'')+'O trabalho e os números são reais. Os passeios, os nomes e as conversinhas são enfeite.':'Lendo os robôs no GitHub…'));$('nota').className=erroLeitura?'erro':'';
   if(item)return detalhe();
   const r=dados&&dados.resumo;
@@ -603,13 +625,13 @@ function detalhe(){
   else{add('Agendados',d.agenda.map(a=>linha(a.titulo,quandoTxt(a.quando))));add('No ar desde ontem',d.ar.map(a=>{const l=linha(a.titulo,quandoTxt(a.quando));if(a.url)l.firstChild.replaceChildren(link(a.titulo,a.url));return l}));add('Vídeos de reserva',d.reserva.map(r=>linha(r.titulo,r.vence?'até '+diaTxt(r.vence):'')))}
   if(!p&&d.busca)add('Buscas grátis',[linha('Usadas no mês',d.busca.usado+' de '+d.busca.limite.toLocaleString('pt-BR'))]);
 }
-const salvar=()=>{try{localStorage.escritorioCanais=JSON.stringify({nomes:Object.fromEntries(pessoas.filter(p=>p.nome!==p.padrao).map(p=>[p.id,p.nome])),rascunho:$('tTexto').value,roupa:eu.traje})}catch{}};
+const salvar=()=>{try{localStorage.escritorioCanais=JSON.stringify({nomes:Object.fromEntries(pessoas.filter(p=>p.nome!==p.padrao).map(p=>[p.id,p.nome])),rascunho:$('tTexto').value,roupa:eu.traje,recolhido})}catch{}};
 function abrir(i){item=i;$('vItem').k='';painel();document.querySelector('aside').scrollTop=0}
 const fechar=()=>{item=null;painel()};
 
 /* ---------- controles ---------- */
 let toque=matchMedia('(pointer:coarse)').matches;
-$('dica').textContent=toque?'Toque nas pessoas, nas salas e em você. Toque no chão para andar.':'Clique nas pessoas, nas salas e em você. Ande com as setas ou clicando no chão.';
+$('dica').textContent=toque?'Toque nas pessoas, nas salas e em você. Toque no chão para andar. Use dois dedos para o zoom.':'Clique nas pessoas, nas salas e em você. Ande com as setas ou clicando no chão. A roda do mouse dá zoom.';
 const mundo=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left-vw/2)/esc+cam.x,(e.clientY-r.top-vh/2)/esc+cam.y]};
 const em=(x,y,a,c,w,h)=>x>=a&&x<a+w&&y>=c&&y<c+h;
 function achar(x,y){
@@ -626,17 +648,32 @@ function achar(x,y){
   if(em(x,y,454,328,78,32))return{x:493,y:326,t:'A jararaca, no terrário dela'};
   const s=CANAIS.find(c=>em(x,y,SALAS[c.id][0],SALAS[c.id][1],192,32));return s?{alvo:{c:s},x:SALAS[s.id][0]+96,y:SALAS[s.id][1]+4,t:s.nome}:null}
 setTimeout(()=>$('dica').hidden=true,9000);
-let arr=null;
-tela.addEventListener('pointerdown',e=>{document.activeElement?.blur?.();$('dica').hidden=true;arr={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,m:false};try{tela.setPointerCapture(e.pointerId)}catch{}});
-tela.addEventListener('pointermove',e=>{if(arr){const dx=e.clientX-arr.x,dy=e.clientY-arr.y;if(arr.m||Math.hypot(dx,dy)>8){arr.m=true;if(cam.perto){cam.livre=true;cam.x=arr.cx-dx/esc;cam.y=arr.cy-dy/esc}}}else if(e.pointerType!=='touch')sobre=achar(...mundo(e))});
+let arr=null;const dedos=new Map;   // dedos na tela: um arrasta, dois dão zoom (pinça)
+const pinca=()=>{const[a,z]=[...dedos.values()],r=tela.getBoundingClientRect();return{d:Math.hypot(a.x-z.x,a.y-z.y)||1,x:(a.x+z.x)/2-r.left,y:(a.y+z.y)/2-r.top}};let antes=null;
+tela.addEventListener('pointerdown',e=>{document.activeElement?.blur?.();$('dica').hidden=true;try{tela.setPointerCapture(e.pointerId)}catch{}dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(dedos.size===2){antes=pinca();arr=null}else if(dedos.size===1)arr={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,m:false}});
+tela.addEventListener('pointermove',e=>{if(dedos.has(e.pointerId))dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(dedos.size===2&&antes){const p=pinca();cam.x-=(p.x-antes.x)/esc;cam.y-=(p.y-antes.y)/esc;zoom(p.d/antes.d,p.x,p.y);antes=p;return}
+  if(arr){const dx=e.clientX-arr.x,dy=e.clientY-arr.y;if(arr.m||Math.hypot(dx,dy)>8){arr.m=true;if(cam.z>1.01){cam.livre=true;cam.x=arr.cx-dx/esc;cam.y=arr.cy-dy/esc}}}else if(e.pointerType!=='touch')sobre=achar(...mundo(e))});
+for(const n of['pointerup','pointercancel'])tela.addEventListener(n,e=>{dedos.delete(e.pointerId);if(dedos.size<2)antes=null});
+tela.addEventListener('wheel',e=>{e.preventDefault();const r=tela.getBoundingClientRect();zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?20:1)))*.004),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 tela.addEventListener('pointercancel',()=>arr=null);tela.addEventListener('pointerleave',()=>sobre=null);
 tela.addEventListener('pointerup',e=>{const f=arr;arr=null;if(!f||f.m)return;const[x,y]=mundo(e),a=achar(x,y);if(a){if(e.pointerType==='touch'&&!a.alvo){sobre=a;setTimeout(()=>sobre=null,3000)}if(a.alvo)abrir(a.alvo);return}
   if(item)fechar();cam.livre=false;eu.rota=rota(eu,Math.max(10,Math.min(630,x)),Math.max(90,Math.min(518,y)))});
 const TECLAS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=TECLAS[e.code];if(d&&!document.activeElement?.closest?.('aside')){tecla[d]=true;e.preventDefault()}else if(e.code==='Escape'&&item)fechar()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=TECLAS[e.code];if(d&&!document.activeElement?.closest?.('aside')){tecla[d]=true;e.preventDefault()}else if(e.code==='Escape'){if(item)fechar();else if(document.body.classList.contains('cheia')&&!document.fullscreenElement)cheia(false)}});
 addEventListener('keyup',e=>{const d=TECLAS[e.code];if(d)tecla[d]=false});addEventListener('blur',()=>{for(const k in tecla)tecla[k]=false});
 $('bVolta').onclick=fechar;$('bMesa').onclick=()=>abrir({sala:true});$('bNumeros').onclick=()=>abrir({servidores:true});
-$('bZoom').onclick=e=>{cam.perto=!cam.perto;cam.mexeu=true;cam.livre=false;e.target.textContent=cam.perto?'Ver tudo':'Aproximar'};
+$('bMais').onclick=()=>zoom(1.4);$('bMenos').onclick=()=>zoom(1/1.4);$('bTudo').onclick=()=>{cam.z=1;cam.mexeu=true;cam.livre=false};
+// Recolher o painel: fica guardado neste aparelho. Tocar numa pessoa ou sala abre o painel por cima; Voltar fecha.
+let recolhido=!!guardado.recolhido;
+function telas(){const c=document.body.classList;c.toggle('recolhido',recolhido);c.toggle('aberto',!!item);$('bPainel').innerHTML=(recolhido?'Mostrar':'Recolher')+'<span>&nbsp;painel</span>';$('bPainel').ariaExpanded=String(!recolhido);$('bCheia').textContent=c.contains('cheia')?'Sair':'Tela cheia'}
+$('bPainel').onclick=()=>{recolhido=!recolhido;if(recolhido)item=null;salvar();painel()};
+// Tela cheia: some o topo e o painel. Onde o navegador não deixa (iPhone), o desenho ocupa a página inteira.
+const cheia=q=>{document.body.classList.toggle('cheia',q);item=null;cam.mexeu=false;cam.livre=false;painel()};
+$('bCheia').onclick=async()=>{if(document.body.classList.contains('cheia')){cheia(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});return}
+  cheia(true);try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cheia'))cheia(false)});
 // A Central só lê: quem dispara a encomenda é você, na tela do GitHub.
 $('tTexto').value=guardado.rascunho||'';$('tTexto').oninput=salvar;
 $('fTarefa').onsubmit=e=>{e.preventDefault();const t=$('tTexto').value.trim(),m=$('copiado');m.hidden=false;if(!t){m.textContent='Escreva a pauta primeiro.';$('tTexto').focus();return}
@@ -667,7 +704,7 @@ async function ler(){
 const deveLer=()=>!document.hidden&&Date.now()-ultima>(dados?.rodando&&!erroLeitura?LER_TRABALHANDO:LER_PARADO)*1000&&ler();
 setInterval(deveLer,2000);document.addEventListener('visibilitychange',deveLer);
 
-obs.observe($('palco'));painel();if(deNoite()){for(const p of pessoas)p.fora=true;fafito.fora=cida.fora=true}ler();
+obs.observe(tela);painel();if(deNoite()){for(const p of pessoas)p.fora=true;fafito.fora=cida.fora=true}ler();
 let ant=performance.now(),pn=0;function quadro(t){const dt=Math.min(.1,Math.max(0,t-ant)/1000);ant=t;simular(dt);pintar();mostrar(dt);if(t-pn>500){pn=t;painel()}requestAnimationFrame(quadro)}requestAnimationFrame(quadro);
 }
 </script>

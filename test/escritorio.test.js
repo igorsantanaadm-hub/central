@@ -149,7 +149,7 @@ test('escritório: falha do Fafito aparece; teste rodado à mão não conta; sem
 
 test('escritório: aniversário do canal só no dia, a partir do primeiro ano', () => {
   assert.deepStrictEqual(E.aniversarios('2027-11-15'), [{ canal: 'jararaca', anos: 1 }]);
-  assert.deepStrictEqual([E.aniversarios('2026-11-15'), E.aniversarios('2027-11-16')], [[], []]);
+  assert.deepStrictEqual([E.aniversarios('2026-11-15'), E.aniversarios('2027-11-16'), E.aniversarios('2028-11-27')], [[], [], [{ canal: 'fafito', anos: 2 }]]);
 });
 
 test('escritório: a TV da copa usa o código do vídeo no YouTube', () => {
