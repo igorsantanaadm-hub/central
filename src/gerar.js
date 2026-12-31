@@ -12,6 +12,7 @@ const path = require('node:path');
 const yaml = require('js-yaml');
 const R = require('./regras');
 const D = require('./datas');
+const { numerosDaSemana } = require('./numeros');
 const { validarTudo, PASTA_PADRAO } = require('./validar');
 const { montarPagina } = require('./pagina');
 const { lerCache, lerCacheMetricas, PASTA_PREVIAS } = require('./robos');
@@ -104,8 +105,9 @@ function gerar({ pasta = PASTA_PADRAO, data = D.hojeSP(), agoraTexto = D.agoraTe
   const lidos = robos === undefined ? lerCache() : robos;
   const numeros = metricas === undefined ? lerCacheMetricas() : metricas;
   const html = montarPagina(dados, data, agoraTexto, lidos, numeros);
+  // (e os números da semana, para os telões do escritório)
   // vivo.json: o que a função da Cloudflare precisa para montar as abas Agendados e Robôs ao vivo
-  const vivo = { dados: dadosParaVivo(dados), robos: lidos };
+  const vivo = { dados: dadosParaVivo(dados), robos: lidos, numeros: numerosDaSemana(numeros, lidos, data) };
   return { ok: true, erros: [], html, vivo, versao: versaoDaPagina(html) };
 }
 

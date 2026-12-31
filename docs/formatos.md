@@ -262,6 +262,7 @@ O Sabia também tem o `dados/cota_imagens.json` antigo (`{ esgotada_em, avisado_
 - `etapa`: 0 pauta, 1 revisão, 2 produção, 3 conferência, 4 agenda. `estado`: `normal`, `parado` (24 h sem andar), `falha`, `espera` (falta o ok do Igor, só no Jararaca). `k`: 0 redação, 1 revisão, 2 produção.
 - `alertas[].tipo`: `parado`, `falha`, `validade`, `texto` (diz "hoje", "amanhã"… e foi escrito em outro dia), `buraco` (passou 2 h do horário e o post não saiu), `leitura`.
 - `amanha[].buraco` só vale para quem agenda antes (Sabia Não?) ou depende do Igor (Jararaca); os outros fazem o vídeo no próprio dia.
+- `vivo.json → numeros`: telões do escritório (`src/numeros.js`): `{ de, ate, coleta, views: { perfil: número ou null }, ofertas }`. `ofertas` = ofertas diferentes que o Fafito postou nos 7 dias (`channels/*/posts_log.json`).
 - `vivo.json → robos.<perfil>.abertas`: pautas ainda abertas dos últimos 45 dias, resumidas (`resumir` em `src/escritorio.js`), gravadas pelo Painel.
 
 ---

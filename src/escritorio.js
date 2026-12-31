@@ -7,7 +7,8 @@
 //   • execuções do GitHub Actions (o que está rodando agora, em qual passo, e o que falhou);
 //   • pautas/*.json (status, prazo, agendamento e "historico");
 //   • dados/videos.jsonl (o que foi agendado e publicado em cada rede);
-//   • vivo.json, a última leitura completa do Painel (pautas mais velhas que ainda estão abertas).
+//   • vivo.json, a última leitura completa do Painel (pautas mais velhas que ainda estão abertas e os números
+//     da semana dos telões, src/numeros.js; mudam cerca de uma vez por dia, quando os robôs coletam).
 //
 // Etapas da linha: 0 pauta · 1 revisão (no Jararaca, o seu ok) · 2 produção · 3 conferência · 4 agenda
 // Equipe de cada canal (k): 0 redação · 1 revisão · 2 produção
@@ -30,13 +31,16 @@ const CANAIS = {
   jararaca: { rodadas: [['06:08'], ['14:07'], ['20:07']], posta: ['19:00'], humano: true },
 };
 
+// Primeiro post de cada canal: no aniversário tem bolo na copa. Data errada? Corrija aqui.
+const NASCEU = { 'sabia-nao': '2026-11-21', 'giro-60': '2026-11-25', varzeiro: '2026-12-04', 'e-voce': '2026-12-04', jararaca: '2026-11-15' };
+
 const HORA = 3600000;
 const HORAS_PARADO = 24;       // sem andar há mais que isto = parado
 const DIAS_ESQUECE = 7;        // parado há mais que isto: o robô já desistiu dele, some da tela (menos os que esperam o seu ok)
 const DIAS_ABERTA = 45;        // validade das pautas de reserva dos robôs
 const GRACA_POST = 2;          // horas de tolerância depois do horário do post
 // Teto de pedidos: a Cloudflare grátis aceita 50 por acesso. Conta: 5 canais × 2 (lista + execuções) + 4 videos.jsonl
-// + mídia + vivo.json + cache (2) = 18; pautas 4 × 4 + 8 = 24; passos do que está rodando = 4. Total 46.
+// + mídia + Fafito + vivo.json + cache (2) = 19; pautas 4 × 4 + 8 = 24; passos do que está rodando = 4. Total 47.
 const MAX_PAUTAS = { motor: 4, jararaca: 8 };
 const MAX_JOBS = 4;
 
@@ -167,6 +171,17 @@ function haQuanto(iso, agora) {
 const ETAPA = { espera: 1, aprovada: 2, falhou: 2, com_video: 3, pronta: 4 };
 const FALTA = { espera: 'Falta aprovar a pauta', aprovada: 'Aprovada, falta o vídeo', falhou: 'A produção falhou', com_video: 'Vídeo pronto, falta a conferência', pronta: 'Vídeo pronto, falta o horário' };
 
+// Código do vídeo no YouTube (11 letras), para a TV da copa mostrar a capa. '' = não está no YouTube.
+function capaDe(p) {
+  for (const r of p.redes || []) { const m = /(?:youtu\.be\/|\/shorts\/|[?&]v=)([\w-]{11})(?![\w-])/.exec(r.url || ''); if (m) return m[1]; }
+  return '';
+}
+// Canais que fazem aniversário hoje: [{ canal, anos }]
+function aniversarios(hoje) {
+  return Object.entries(NASCEU).map(([canal, d]) => ({ canal, anos: hoje.slice(0, 4) - d.slice(0, 4), dia: d.slice(5) }))
+    .filter(x => x.anos > 0 && x.dia === hoje.slice(5)).map(({ canal, anos }) => ({ canal, anos }));
+}
+
 // pautas = lidas agora (inteiras) · abertas = resumos do Painel · posts = L.interpretar… · runs/jobs = Actions
 function montarCanal(perfil, { pautas = [], abertas = [], posts = [], runs = [], runsMidia = [], jobs = {}, cotas = null, agora = new Date().toISOString(), erro = '' }) {
   const cfg = CANAIS[perfil], hoje = D.diaDoInstante(agora), ontem = D.somarDias(hoje, -1);
@@ -205,7 +220,7 @@ function montarCanal(perfil, { pautas = [], abertas = [], posts = [], runs = [],
   linha.sort((a, b) => ms(b.criado) - ms(a.criado));
   const ar = posts.filter(p => p.estado === 'no_ar' && p.quando && D.diaDoInstante(p.quando) >= ontem)
     .sort((a, b) => ms(b.quando) - ms(a.quando))
-    .map(p => ({ id: p.id, titulo: p.titulo, quando: p.quando, hoje: D.diaDoInstante(p.quando) === hoje, url: ((p.redes || []).find(r => /^https:\/\//.test(r.url || '')) || {}).url || '' }));
+    .map(p => ({ id: p.id, titulo: p.titulo, quando: p.quando, hoje: D.diaDoInstante(p.quando) === hoje, capa: capaDe(p), url: ((p.redes || []).find(r => /^https:\/\//.test(r.url || '')) || {}).url || '' }));
 
   const hist = { 0: [], 1: [], 2: [] };
   for (const p of pautas) for (const h of p.historico || []) {
@@ -254,14 +269,22 @@ function amanhaDe(c, agora) {
     texto: marcados.length ? '' : faz ? 'Feito no próprio dia. ' + sobra : 'Nada marcado. ' + (cfg.humano ? 'Depende do seu ok. ' : '') + sobra };
 }
 
-function montarEscritorio({ canais, agora = new Date().toISOString(), avisos = [] }) {
+// O Fafito não faz vídeo com pauta: aqui só interessa se algum robô dele falhou. Teste rodado à mão não conta.
+function montarFafito(runs, agora) {
+  if (!runs) return { lido: false, falhas: [] };
+  const ruins = L.interpretarSaude(runs, agora).workflows.filter(w => w.falhando && !/^testa?r?e?\b/i.test(w.nome));
+  return { lido: true, falhas: ruins.map(w => ({ texto: 'Falhou: ' + w.nome, url: w.ultima_falha.url, quando: w.ultima_falha.quando })) };
+}
+
+// numeros = numerosDaSemana (vem do Painel) · fafito = montarFafito
+function montarEscritorio({ canais, agora = new Date().toISOString(), avisos = [], numeros = null, fafito = null }) {
   const alertas = canais.flatMap(c => alertasDe(c, agora));
   const conta = (f) => canais.reduce((n, c) => n + f(c), 0);
   return {
     ok: true, lido_em: agora, rodando: canais.some(c => c.trabalho.length > 0), canais, alertas, amanha: canais.map(c => amanhaDe(c, agora)),
     resumo: { no_ar: conta(c => c.ar.length), espera: conta(c => c.linha.filter(v => v.estado === 'espera').length),
       parados: conta(c => c.linha.filter(v => v.estado === 'parado').length), falhas: alertas.filter(a => a.tipo === 'falha').length },
-    nomes: NOMES, avisos: avisos.map(semSegredo),
+    nomes: NOMES, avisos: avisos.map(semSegredo), numeros, fafito, aniversarios: aniversarios(D.diaDoInstante(agora)),
   };
 }
 
@@ -293,6 +316,7 @@ async function lerPautas(perfil, repo, token, hoje, idsAbertas) {
 async function lerEscritorio(base, token, agora = new Date().toISOString()) {
   const painel = ((base || {}).robos || {}).robos || {}, hoje = D.diaDoInstante(agora), avisos = [];
   const repos = Object.fromEntries(((((base || {}).dados || {}).config || {}).robos || []).map(r => [r.perfil, r.repo]));
+  const lerFafito = repos.fafito ? execucoes(repos.fafito, token).catch(() => null) : null;
   const lidos = await Promise.all(Object.keys(CANAIS).map(async perfil => {
     const antes = painel[perfil] || {}, repo = repos[perfil], abertas = antes.abertas || [];
     const x = { perfil, repo, abertas, cotas: antes.cotas || null, posts: antes.posts || [], agora };
@@ -317,7 +341,8 @@ async function lerEscritorio(base, token, agora = new Date().toISOString()) {
   await Promise.all(rodando.map(async ([repo, r]) => {
     try { jobs[r.id] = (await lerJson('/repos/' + repo + '/actions/runs/' + r.id + '/jobs', token)).jobs; } catch { /* sem os passos: mostra só a tarefa */ }
   }));
-  return montarEscritorio({ canais: lidos.map(({ perfil, ...x }) => montarCanal(perfil, { ...x, jobs })), agora, avisos });
+  return montarEscritorio({ canais: lidos.map(({ perfil, ...x }) => montarCanal(perfil, { ...x, jobs })), agora, avisos,
+    numeros: (base || {}).numeros || null, fafito: montarFafito(await lerFafito, agora) });
 }
 
-module.exports = { CANAIS, WORKFLOWS, resumir, aberta, palavraQueEnvelhece, traduzirAcao, montarCanal, montarEscritorio, lerAbertas, lerEscritorio };
+module.exports = { CANAIS, WORKFLOWS, NASCEU, aniversarios, montarFafito, resumir, aberta, palavraQueEnvelhece, traduzirAcao, montarCanal, montarEscritorio, lerAbertas, lerEscritorio };
