@@ -4,7 +4,7 @@
 
 dias_de_teste: 7               # conta a partir da 1ª leitura; depois disso para sozinho
 leituras_por_dia: 3            # igual ao número de horários do teste-youtube.yml
-minimo_visualizacoes: 20000    # vídeo com menos que isso não entra
+minimo_visualizacoes: 20000    # vídeo com menos que isso não entra (um canal pode ter o seu, menor)
 
 # buscas      = o que digitar no YouTube (cada linha gasta 1 das 100 buscas grátis do dia, a cada leitura)
 # dias        = só vídeos publicados nos últimos X dias
@@ -19,11 +19,12 @@ canais:
       - por que acontece curiosidade
   e-voce:
     dias: 7
+    minimo_visualizacoes: 3000
     escolhe_as: ["16:37"]
     buscas:
-      - quem está certo nessa situação
-      - direitos do consumidor pode ou não pode
-      - direitos do trabalhador pode ou não pode
+      - quem está certo
+      - direito do consumidor
+      - direito do trabalhador
   varzeiro:
     dias: 2
     escolhe_as: ["10:37"]
@@ -40,8 +41,9 @@ canais:
       - economia brasil notícia
   jararaca:
     dias: 2
+    minimo_visualizacoes: 3000
     escolhe_as: ["14:07"]
     buscas:
-      - imposto governo
-      - congresso votação projeto de lei
-      - gastos públicos
+      - imposto
+      - congresso nacional
+      - gastos do governo

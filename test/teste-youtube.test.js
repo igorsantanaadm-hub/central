@@ -29,8 +29,8 @@ function youtube({ falha } = {}) {
   return { buscar, pedidos };
 }
 const gemini = async (pedido) => JSON.stringify({ itens: [
-  { id: Number(/\[(\d+)\] TÍTULO SECRETO do polvo/.exec(pedido)[1]), nota: 9, tema: 'Por que o polvo tem três corações' },
-  { id: Number(/\[(\d+)\] Título secreto da bola/.exec(pedido)[1]), nota: 3, tema: 'fraco' }, { id: 99, nota: 10, tema: 'inventado' }] });
+  { ids: [Number(/\[(\d+)\] TÍTULO SECRETO do polvo/.exec(pedido)[1])], nota: 9, tema: 'Por que o polvo tem três corações' },
+  { ids: [Number(/\[(\d+)\] Título secreto da bola/.exec(pedido)[1])], nota: 3, tema: 'fraco' }, { ids: [99], nota: 10, tema: 'inventado' }] });
 const rodar = (x) => Y.leitura({ cfg: CFG, anterior: null, perfis, chave: 'CHAVE', agora: AGORA, buscar: youtube().buscar, perguntar: gemini, ...x });
 
 test('teste do YouTube: o buscas.yml de verdade está certo e cabe no limite grátis', () => {
@@ -55,8 +55,8 @@ test('teste do YouTube: vídeo já visto não gasta IA; título copiado é recus
   const b = await rodar({ anterior: a.resultados, agora: depois(6), perguntar: async () => assert.fail('não devia perguntar') });
   assert.strictEqual(b.resultados.leituras.length, 2);
   assert.strictEqual(b.resultados.temas.length, 1);
-  assert.strictEqual(b.resultados.inicio, AGORA);
-  assert.deepStrictEqual(Y.lerResposta('{"itens":[{"id":1,"nota":9,"tema":"Titulo, igual!"}]}', [{ canal: 'varzeiro', titulo: 'Título igual' }]), []);
+  assert.strictEqual(Y.inicioDoTeste(b.resultados), AGORA);
+  assert.deepStrictEqual(Y.lerResposta('{"itens":[{"ids":[1],"nota":9,"tema":"Titulo, igual!"}]}', [{ canal: 'varzeiro', titulo: 'Título igual' }]), []);
 });
 
 test('teste do YouTube: Gemini fora do ar tenta os mesmos vídeos depois', async () => {
@@ -75,7 +75,7 @@ test('teste do YouTube: uma busca falha e o resto segue; todas falham = erro cla
 });
 
 test('teste do YouTube: respeita o teto diário e para depois de 7 dias', async () => {
-  const cheio = { inicio: AGORA, vistos: {}, temas: [], leituras: [{ quando: AGORA, buscas: Y.TETO_BUSCAS, erro_ia: '', canais: {} }] };
+  const cheio = { vistos: {}, temas: [], leituras: [{ versao: Y.VERSAO, quando: AGORA, buscas: Y.TETO_BUSCAS, erro_ia: '', canais: {} }] };
   await assert.rejects(rodar({ anterior: cheio, agora: depois(5) }), /limite/);
   await rodar({ anterior: cheio, agora: depois(25) });
   assert.strictEqual(Y.terminou(cheio, CFG, depois(24 * 6)), false);
@@ -88,5 +88,26 @@ test('teste do YouTube: placar diz se a leitura chegou antes de o robô escolher
   r.leituras.push({ ...r.leituras[0], quando: depois(24) });
   assert.deepStrictEqual(Y.aTempo(r, ['06:07', '10:37'], depois(36)), { vezes: 2, ok: 2 });
   assert.deepStrictEqual(Y.aTempo(r, ['15:00'], depois(36)), { vezes: 1, ok: 0 }, '12 h antes é velho');
-  assert.match(Y.resumo(r, CFG, perfis, depois(36)), /\| Sabia Não\? \| 2 \| 2 \| 100% \| 1 de 1 \|/);
+  assert.match(Y.resumo(r, CFG, perfis, depois(36)), /\| Sabia Não\? \| 4 \| 2 \| 2 \| 2 \| 100% \| 1 de 1 \|/);
+});
+
+test('teste do YouTube: vídeos do mesmo assunto viram um tema só, sem misturar canais', () => {
+  const lista = [{ canal: 'varzeiro', titulo: 'a' }, { canal: 'varzeiro', titulo: 'b' }, { canal: 'giro-60', titulo: 'c' }];
+  const temas = Y.lerResposta(JSON.stringify({ itens: [{ ids: [1, 2, 2, 3], nota: 8, tema: 'Um assunto' }, { ids: [2], nota: 9, tema: 'De novo' },
+    { ids: [3], nota: 7, tema: 'Outro canal' }, { nota: 9, tema: 'sem ids' }] }), lista);
+  assert.deepStrictEqual(temas.map(t => [t.canal, t.tema, t.videos]), [['varzeiro', 'Um assunto', 2], ['giro-60', 'Outro canal', 1]]);
+  assert.match(Y.montarPedido(perfis, lista, [{ canal: 'varzeiro', tema: 'Tema antigo' }]), /JÁ ANOTADOS:\n- Tema antigo\nVÍDEOS:\n\[1\] a/);
+});
+
+test('teste do YouTube: corte próprio do canal; leitura de versão antiga conta na cota, mas não no placar', async () => {
+  const cfg = structuredClone(CFG);
+  cfg.canais['sabia-nao'].minimo_visualizacoes = 5;
+  const velha = { quando: AGORA, buscas: 2, erro_ia: '', canais: { 'sabia-nao': { achados: 9, novos: 9, serviram: 9, falhas: [] }, varzeiro: { achados: 0, novos: 0, serviram: 0, falhas: [] } } };
+  const anterior = { inicio: AGORA, vistos: {}, leituras: [velha], temas: [{ quando: AGORA, canal: 'sabia-nao', tema: 'Tema antigo', nota: 9 }] };
+  const { resultados: r } = await rodar({ cfg, anterior, agora: depois(1) });
+  assert.strictEqual(r.leituras[1].canais['sabia-nao'].novos, 2, 'o pouco visto entra com o corte menor');
+  assert.strictEqual(Y.inicioDoTeste(r), depois(1));
+  const placar = Y.resumo(r, cfg, perfis, depois(2));
+  assert.ok(placar.includes('Leituras: 1.') && !placar.includes('Tema antigo'));
+  await assert.rejects(rodar({ anterior: { ...anterior, leituras: [{ ...velha, buscas: 90 }] }, agora: depois(1) }), /limite/);
 });
