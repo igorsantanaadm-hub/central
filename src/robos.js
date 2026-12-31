@@ -14,6 +14,7 @@ const D = require('./datas');
 const L = require('./leitura');
 const { DIAS_ATRAS } = L;
 const { lerAbertas } = require('./escritorio');
+const { contarOfertas } = require('./numeros');
 
 const PASTA_CACHE = path.join(__dirname, '..', 'cache');
 const ARQUIVO_CACHE = path.join(PASTA_CACHE, 'robos.json');
@@ -87,6 +88,15 @@ async function buscarPrevias(perfil, repo, posts, token, hoje = D.hojeSP(), past
   }
 }
 
+// Ofertas diferentes que o Fafito postou na semana (telão do escritório). null = não deu para ler.
+async function lerOfertas(repo, token, hoje) {
+  try {
+    const canais = JSON.parse((await L.lerArquivo(repo, 'channels', token)) || '[]').filter(x => x.type === 'dir').map(x => x.name);
+    const logs = await Promise.all(canais.map(async c => JSON.parse((await L.lerArquivo(repo, 'channels/' + c + '/posts_log.json', token)) || '[]')));
+    return logs.length ? contarOfertas(logs, hoje) : null;
+  } catch (e) { console.log('⚠️ fafito (ofertas da semana): ' + e.message); return null; }
+}
+
 // Lê todos os robôs do config.yml. Devolve { lido_em, robos: { perfil: { ok, erro, posts } } }
 async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {}) {
   const resultado = { lido_em: new Date().toISOString(), robos: {} };
@@ -104,6 +114,7 @@ async function lerTodos(config, token, hoje = D.hojeSP(), { previas = true } = {
       // Escritório (31/12/2026): pautas ainda abertas, resumidas. Se falhar, o escritório só perde as mais velhas.
       const abertas = await lerAbertas(perfil, repo, token, hoje).catch(e => { console.log('⚠️ ' + perfil + ' (pautas abertas): ' + e.message); return null; });
       resultado.robos[perfil] = { ok: true, erro: '', posts, saude, cotas, abertas };
+      if (perfil === 'fafito') resultado.robos[perfil].ofertas = await lerOfertas(repo, token, hoje);
     } catch (e) {
       resultado.robos[perfil] = { ok: false, erro: e.message, posts: [], saude, cotas };
     }

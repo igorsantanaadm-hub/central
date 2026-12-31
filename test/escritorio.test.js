@@ -124,3 +124,40 @@ test('escritório: a página tem os cinco canais e não dispara nada nos robôs'
   assert.ok(html.includes('noindex'));
   assert.ok(!/dispatches|method:\s*'POST'/.test(html));
 });
+
+// ------------------------------------------------------------------ salas e telões (31/12/2026)
+const N = require('../src/numeros');
+
+test('telões: views na semana = posts dos últimos 7 dias; sem número fica null, nunca zero inventado', () => {
+  const p = (publicado, visualizacoes) => ({ publicado, visualizacoes });
+  const m = { perfis: { varzeiro: { ultima_coleta: '2026-12-30T09:00:00Z', posts: [p('2026-12-24T12:00:00Z', 10), p('2026-12-30T12:00:00Z', 5), p('2026-12-30T12:00:00Z', null), p('2026-12-24T02:00:00Z', 900)] }, jararaca: { posts: [p('2026-12-30T12:00:00Z', null)] } } };
+  const r = N.numerosDaSemana(m, { robos: { fafito: { ofertas: 492 } } }, '2026-12-30');
+  assert.deepStrictEqual(r, { de: '2026-12-24', ate: '2026-12-30', coleta: '2026-12-30T09:00:00Z', views: { varzeiro: 15, jararaca: null }, ofertas: 492 });
+  assert.strictEqual(N.numerosDaSemana(null, null, '2026-12-30').ofertas, null);
+});
+
+test('telões: a mesma oferta em dois canais do Fafito conta uma vez; data vazia é ignorada', () => {
+  const o = (itemId, postado_em) => ({ itemId, postado_em });
+  assert.strictEqual(N.contarOfertas([[o(1, '2026-12-30T10:00:00Z'), o(2, '2026-12-20T10:00:00Z')], [o('1', '2026-12-29T10:00:00Z'), o(3, '2026-12-24T03:00:00Z'), o(4, '')], null], '2026-12-30'), 2);
+});
+
+test('escritório: falha do Fafito aparece; teste rodado à mão não conta; sem leitura não vira "sem erro"', () => {
+  const r = E.montarFafito([run(1, 'Testar classificador (não posta)', 'completed', 'failure', '2026-12-30T10:00:00Z'), run(2, 'Postar ofertas', 'completed', 'failure', '2026-12-30T11:00:00Z')], AGORA);
+  assert.deepStrictEqual([r.lido, r.falhas.map(f => f.texto)], [true, ['Falhou: Postar ofertas']]);
+  assert.deepStrictEqual(E.montarFafito(null, AGORA), { lido: false, falhas: [] });
+});
+
+test('escritório: aniversário do canal só no dia, a partir do primeiro ano', () => {
+  assert.deepStrictEqual(E.aniversarios('2027-11-15'), [{ canal: 'jararaca', anos: 1 }]);
+  assert.deepStrictEqual([E.aniversarios('2026-11-15'), E.aniversarios('2027-11-16')], [[], []]);
+});
+
+test('escritório: a TV da copa usa o código do vídeo no YouTube', () => {
+  const c = motor('varzeiro', [], [{ video_id: 'V261230-1', rede: 'youtube', status: 'publicado', data: '2026-12-30T15:30:00Z', titulo: 'x', url: 'https://www.youtube.com/shorts/abcdefghi_1' }]);
+  assert.strictEqual(c.ar[0].capa, 'abcdefghi_1');
+});
+
+test('escritório: o código da página não tem erro de escrita', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../src/app/escritorio.html'), 'utf8');
+  assert.doesNotThrow(() => new Function(html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'))));
+});
