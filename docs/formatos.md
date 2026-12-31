@@ -18,7 +18,7 @@ rodizio:            # perfil do dia
   dom: folga
 parado_apos_horas: 26
 robos:
-  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
+  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca, bot: jararacanewsbot }   # bot: opcional, sem @ (botão "gerar vídeo" da aba Assuntos)
   - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
 parecidos:          # opcional (10/12/2026): ideias cruzadas da aba Métricas
   giro-60: [e-voce, jararaca, varzeiro]   # post muito acima do normal no Giro → sugere o tema para estes

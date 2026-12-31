@@ -43,10 +43,11 @@ vigia:
 parado_apos_horas: 26     # robô sem rodar há mais tempo que isso = alerta
 
 # Robôs cuja saúde a central acompanha (só leitura). repo = "dono/nome" no GitHub.
+# bot = nome do bot no Telegram, sem @ (opcional): é para onde vai o botão "gerar vídeo" da aba Assuntos.
 robos:
-  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca }
-  - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao }
-  - { perfil: giro-60,   repo: igorsantanaadm-hub/giro60 }
+  - { perfil: jararaca,  repo: igorsantanaadm-hub/Jararaca, bot: jararacanewsbot }
+  - { perfil: sabia-nao, repo: igorsantanaadm-hub/sabia-nao, bot: sabianaobot }
+  - { perfil: giro-60,   repo: igorsantanaadm-hub/giro60, bot: giro60bot }
   - { perfil: fafito,    repo: igorsantanaadm-hub/fafito-ofertas }
-  - { perfil: varzeiro,  repo: igorsantanaadm-hub/varzeiro }
-  - { perfil: e-voce,    repo: igorsantanaadm-hub/e-voce }
+  - { perfil: varzeiro,  repo: igorsantanaadm-hub/varzeiro, bot: varzeiro_robo_bot }
+  - { perfil: e-voce,    repo: igorsantanaadm-hub/e-voce, bot: evoce_robo_bot }

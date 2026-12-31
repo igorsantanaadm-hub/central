@@ -88,7 +88,11 @@ test('assuntos: sumiu e voltou é novo; muito antigo sai da base', () => {
 test('aba Assuntos: comando pronto, some quando vence, texto da internet não vira HTML', async () => {
   const { base } = await A.rodada({ anterior: null, perfis: dados.perfis, agora: AGORA, buscar: internet(), perguntar: gemini });
   const html = abaAssuntos(dados, base, AGORA);
-  assert.ok(html.includes('data-copiar="/pauta Rio bate recorde de calor"'));
+  assert.ok(html.includes('<code>/pauta Rio bate recorde de calor</code>'));
+  assert.ok(!html.includes('https://t.me/'), 'sem bot no config.yml: sem botão');
+  const robos = ['giro-60', 'varzeiro', 'e-voce', 'jararaca', 'sabia-nao'].map(perfil => ({ perfil, bot: perfil.replace('-', '') + 'bot' }));
+  const comBot = abaAssuntos({ ...dados, config: { ...dados.config, robos } }, base, AGORA);
+  assert.match(comBot, /href="https:\/\/t\.me\/\w+bot\?text=%2Fpauta%20Rio%20bate%20recorde%20de%20calor"/);
   assert.ok(html.includes('29/12') && html.includes('PNAD Contínua'));
   assert.ok(!abaAssuntos(dados, base, depois(80)).includes('/pauta'), 'venceu (3 dias)');
   assert.ok(abaAssuntos(dados, null, AGORA).includes('Ainda não teve nenhuma leitura'));

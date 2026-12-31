@@ -281,3 +281,11 @@ test('ao vivo (09/12): a aba Hoje sai com a data de agora, igual à da página; 
   assert.strictEqual(abaDeHoje({ config: { robos: [] }, perfis: {} }, '2026-12-09'), null);
   assert.ok(!JSON.stringify(base).match(/senha|token|password/i), 'nada secreto no vivo.json');
 });
+
+test('aba Agendados no celular: só o dia de hoje começa aberto', () => {
+  const posts = ['2026-12-01', '2026-12-02', '2026-12-03'].map((d, i) => ({ id: 'J' + i, titulo: 'T' + i, quando: d + 'T15:00:00Z', estado: 'agendado', redes: [] }));
+  const { html } = gerar({ data: '2026-12-02', agoraTexto: 'x', robos: { robos: { jararaca: { ok: true, posts, saude: { ok: true, estado: 'ok', workflows: [] } } } } });
+  const abertos = [...html.matchAll(/data-dia="([\d-]+)" open/g)].map(m => m[1]);
+  assert.strictEqual([...html.matchAll(/data-dia="/g)].length, 14);
+  assert.deepStrictEqual(abertos, ['2026-12-02']);
+});

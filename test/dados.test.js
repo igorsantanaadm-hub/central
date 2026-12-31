@@ -166,3 +166,13 @@ test('config.yml: vigia com campo errado e número inválido', () => {
   esperaErro(erros, 'config.yml', 'vigia', 'sabia-nao', 'estoque_hora');
   esperaErro(erros, 'config.yml', 'vigia', 'giro-60', 'sem_post_horas');
 });
+
+test('config.yml: bot do Telegram vai sem @ e termina em "bot"', () => {
+  const pasta = copiaEstragada('config.yml', 'parado_apos_horas:', 'parado_apos_horas:'); // base certa
+  const arq = path.join(pasta, 'config.yml');
+  const limpo = fs.readFileSync(arq, 'utf8').replace(/, bot: \w+/g, '');
+  fs.writeFileSync(arq, limpo.replace(/(repo: igorsantanaadm-hub\/[\w-]+)/, '$1, bot: "@giro60bot"'));
+  esperaErro(validarTudo(pasta), 'config.yml', 'robos', 'bot', 'sem @');
+  fs.writeFileSync(arq, limpo.replace(/(repo: igorsantanaadm-hub\/[\w-]+)/, '$1, bot: giro60bot'));
+  assert.deepStrictEqual(validarTudo(pasta), []);
+});

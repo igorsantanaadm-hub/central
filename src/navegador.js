@@ -150,6 +150,7 @@
         // guarda o que você tinha escolhido (semana e perfil) para escolher de novo depois da troca
         var semana = botaoAtivo('#agendados .filtro-semana', 'data-semana');
         var perfil = botaoAtivo('#agendados .filtro-perfil', 'data-perfil');
+        var mudouODia = !!j.data && j.data !== DATA;
         // aba Hoje (09/12/2026): a página é de outro dia (o Painel não rodou) → troca pela lista de hoje
         if (j.data && j.data !== DATA && j.html.hoje) {
           trocarAba('hoje', j.html.hoje);
@@ -171,8 +172,16 @@
             marca.appendChild(mh);
           }
         }
+        // e os dias que você abriu ou fechou na lista do celular
+        var dias = {};
+        document.querySelectorAll('#agendados details[data-dia]').forEach(function (d) { dias[d.getAttribute('data-dia')] = d.open; });
         trocarAba('agendados', j.html.agendados);
         trocarAba('robos', j.html.robos);
+        // página de outro dia: vale o padrão novo (só hoje aberto)
+        if (!mudouODia) document.querySelectorAll('#agendados details[data-dia]').forEach(function (d) {
+          var dia = d.getAttribute('data-dia');
+          if (dia in dias) d.open = dias[dia];
+        });
         ligarAgendados();
         var bs = document.querySelector('#agendados .filtro-semana button[data-semana="' + semana + '"]');
         if (bs) bs.click();
@@ -215,17 +224,6 @@
   var redeGuardada = 'todas';
   try { redeGuardada = localStorage.getItem(CHAVE_MREDE) || 'todas'; } catch (e) { /* fica em Todas */ }
   if (botoesMRede.length) mostrarMRede(redeGuardada);
-
-  // ---------------------------------------------------------- aba Assuntos: copiar o /pauta (24/12/2026)
-  document.querySelectorAll('#assuntos button[data-copiar]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      function avisar(t) { b.textContent = t; setTimeout(function () { b.textContent = 'copiar'; }, 2000); }
-      try {
-        navigator.clipboard.writeText(b.getAttribute('data-copiar'))
-          .then(function () { avisar('copiado ✓'); }, function () { avisar('segure o texto'); });
-      } catch (e) { avisar('segure o texto'); /* navegador sem copiar: dá para selecionar o texto ao lado */ }
-    });
-  });
 
   // ---------------------------------------------------------- filtro por rede (aba Seguir)
   var botoes = Array.prototype.slice.call(document.querySelectorAll('.filtros button[data-rede]'));

@@ -198,9 +198,11 @@ function validarConfig(d, f) {
     d.robos.forEach((r, i) => {
       const ci = c.concat('robos', 'item ' + (i + 1));
       if (!f.objeto(r, ci)) return;
-      f.soCampos(r, ['perfil', 'repo'], ci);
+      f.soCampos(r, ['perfil', 'repo', 'bot'], ci);
       if (f.tem(r, 'perfil', ci)) f.escolha(r.perfil, R.PERFIS, ci.concat('perfil'));
       if (f.tem(r, 'repo', ci)) f.repo(r.repo, ci.concat('repo'), false);
+      // nome de usuário do Telegram: 5 a 32 letras, números ou _, e o de bot termina em "bot"
+      if (r.bot !== undefined && !/^(?=.{5,32}$)[a-z]\w*bot$/i.test(r.bot)) f.erro(ci.concat('bot'), 'escreva o nome do bot no Telegram, sem @ (ex.: giro60bot)');
     });
   }
 }

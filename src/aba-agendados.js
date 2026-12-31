@@ -110,8 +110,8 @@ function abaAgendados(dados, robos, data) {
     // Lista dia a dia (celular)
     const lista = '<div class="so-celular">' + dias.map(d => {
       const doDia = posts.filter(x => x.dia === d);
-      // dia sem nada começa fechado
-      return '<details class="dia dobra' + (d === data ? ' hoje' : '') + '"' + (doDia.length ? ' open' : '') + '><summary><h3>' + D.nomeDia(d) + ', ' + D.dataBR(d) + (d === data ? ' · hoje' : '') +
+      // só o dia de hoje começa aberto (pedido do Igor, 30/12/2026)
+      return '<details class="dia dobra' + (d === data ? ' hoje' : '') + '" data-dia="' + d + '"' + (d === data ? ' open' : '') + '><summary><h3>' + D.nomeDia(d) + ', ' + D.dataBR(d) + (d === data ? ' · hoje' : '') +
         '<span class="min">' + (doDia.length || 'nada') + '</span></h3></summary>' +
         (doDia.length ? '<div class="posts">' + doDia.map(x => cartao(dados, x, true)).join('') + '</div>' : '<p class="miudo nada">nada</p>') + '</details>';
     }).join('') + '</div>';

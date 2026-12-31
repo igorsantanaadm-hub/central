@@ -1,4 +1,5 @@
-// 🔥 Aba "Assuntos": o que está em alta, separado por canal, com o /pauta pronto para copiar.
+// 🔥 Aba "Assuntos": o que está em alta, separado por canal, com um botão que abre o Telegram do robô já com o /pauta escrito.
+// A central não dispara nada: quem envia é o Igor, no Telegram (a página é pública, então não pode ter chave).
 // Lê assuntos/base.json (src/assuntos.js, workflow assuntos.yml). Aqui não tem IA nem internet.
 
 const D = require('./datas');
@@ -18,12 +19,20 @@ function origem(x) {
 const manchetes = (x) => x.noticias.map(n => '<div class="miudo">' +
   (n.link ? '<a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.titulo) + '</a>' : esc(n.titulo)) + ' · ' + esc(n.veiculo) + '</div>').join('');
 
-function itemCanal(x, c) {
+// Conversa com o bot do canal, com o texto já digitado. Sem bot no config.yml = sem botão.
+function linkTelegram(dados, perfil, texto) {
+  const robo = (dados.config.robos || []).find(r => r.perfil === perfil);
+  return robo && robo.bot ? 'https://t.me/' + robo.bot + '?text=' + encodeURIComponent(texto) : '';
+}
+
+function itemCanal(dados, x, c) {
   const comando = '/pauta ' + c.pauta;
+  const link = linkTelegram(dados, c.perfil, comando);
   return '<li><div class="linha-topo"><b>' + esc(x.termo) + '</b><span class="miudo">' + esc(RENDE[x.validade]) + '</span></div>' +
     '<div class="miudo">' + esc(origem(x)) + '</div>' +
     (c.gancho ? '<div>“' + esc(c.gancho) + '”</div>' : '') +
-    '<div class="comando"><code>' + esc(comando) + '</code><button type="button" data-copiar="' + esc(comando) + '">copiar</button></div>' +
+    '<div class="comando"><code>' + esc(comando) + '</code>' +
+    (link ? '<a class="botao" href="' + esc(link) + '" target="_blank" rel="noopener">🎬 gerar vídeo</a>' : '') + '</div>' +
     '<details><summary class="miudo">de onde veio</summary>' + manchetes(x) + '</details></li>';
 }
 
@@ -47,13 +56,13 @@ function abaAssuntos(dados, base, agora) {
     if (abrir) abriu = true;
     return '<details class="cartao perfil"' + (abrir ? ' open' : '') + '><summary>' + avatar(dados, id) + '<b>' + esc(nomePerfil(dados, id)) + '</b>' +
       ' <span class="miudo">· ' + (lista.length || 'nenhum') + (lista.length > 1 ? ' assuntos' : ' assunto') + '</span></summary><div class="corpo">' +
-      (lista.length ? '<ul class="lista">' + lista.map(([x, c]) => itemCanal(x, c)).join('') + '</ul>' : '<p class="miudo">Nada em alta que combine com este canal agora.</p>') + '</div></details>';
+      (lista.length ? '<ul class="lista">' + lista.map(([x, c]) => itemCanal(dados, x, c)).join('') + '</ul>' : '<p class="miudo">Nada em alta que combine com este canal agora.</p>') + '</div></details>';
   }).join('');
 
   const semCanal = valendo.filter(x => x.situacao === 'novo');
   const agenda = base.agenda.filter(a => a.data >= D.diaDoInstante(agora));
   return inicio +
-    '<p class="miudo" style="margin:0 0 .8rem">Lido em ' + esc(quando(base.atualizado_em)) + '. Copie o comando e mande no Telegram do robô do canal. ' +
+    '<p class="miudo" style="margin:0 0 .8rem">Lido em ' + esc(quando(base.atualizado_em)) + '. Toque em “gerar vídeo”: o Telegram do robô abre com o pedido escrito, é só enviar. ' +
     'É só uma pista: o robô ainda confere os fatos.</p>' +
     avisos.map(a => '<div class="aviso amarelo">' + esc(a) + '</div>').join('') + canais +
     (agenda.length ? '<div class="cartao"><h2><span>📅 Vem aí no IBGE</span></h2><ul class="lista">' +
