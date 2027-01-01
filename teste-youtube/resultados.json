@@ -222,7 +222,44 @@
   "9adbe28ec2f8": "2026-12-31T21:47:36.080Z",
   "0ebf985387c9": "2026-12-31T21:47:36.080Z",
   "7c9925e81384": "2026-12-31T21:47:36.080Z",
-  "8bbb780b84db": "2026-12-31T21:47:36.080Z"
+  "8bbb780b84db": "2026-12-31T21:47:36.080Z",
+  "60ac9e5ad4f2": "2027-01-01T14:47:28.399Z",
+  "f5fd29eef292": "2027-01-01T14:47:28.399Z",
+  "4f3d2bfd1b56": "2027-01-01T14:47:28.399Z",
+  "ad5a8b9dcc9c": "2027-01-01T14:47:28.399Z",
+  "fb660fd9df26": "2027-01-01T14:47:28.399Z",
+  "d8f11d696205": "2027-01-01T14:47:28.399Z",
+  "b0e88d061c71": "2027-01-01T14:47:28.399Z",
+  "f49ca9f222cb": "2027-01-01T14:47:28.399Z",
+  "56cbced43490": "2027-01-01T14:47:28.399Z",
+  "eb2bdb82b3cc": "2027-01-01T14:47:28.399Z",
+  "14865ddf9539": "2027-01-01T14:47:28.399Z",
+  "ad71bf0f6685": "2027-01-01T14:47:28.399Z",
+  "79291f6d0435": "2027-01-01T14:47:28.399Z",
+  "d71651855d7b": "2027-01-01T14:47:28.399Z",
+  "8c539cc2f3d6": "2027-01-01T14:47:28.399Z",
+  "3d1329bf054e": "2027-01-01T14:47:28.399Z",
+  "dd88d18c1f4b": "2027-01-01T14:47:28.399Z",
+  "182edb1dd305": "2027-01-01T14:47:28.399Z",
+  "0711c249f004": "2027-01-01T14:47:28.399Z",
+  "517f3d0c6801": "2027-01-01T14:47:28.399Z",
+  "bf78ab86ab85": "2027-01-01T14:47:28.399Z",
+  "726a1e0420e7": "2027-01-01T14:47:28.399Z",
+  "420b9989ff44": "2027-01-01T14:47:28.399Z",
+  "ff7b293fb4b9": "2027-01-01T14:47:28.399Z",
+  "658528ff78cf": "2027-01-01T14:47:28.399Z",
+  "17f3d8ce2f88": "2027-01-01T14:47:28.399Z",
+  "9508dde06255": "2027-01-01T14:47:28.399Z",
+  "02d360074052": "2027-01-01T14:47:28.399Z",
+  "03c5ac1d8486": "2027-01-01T14:47:28.399Z",
+  "79e939642066": "2027-01-01T14:47:28.399Z",
+  "12192334da9c": "2027-01-01T14:47:28.399Z",
+  "ebac9a01ecab": "2027-01-01T14:47:28.399Z",
+  "0b0d4170e0fb": "2027-01-01T14:47:28.399Z",
+  "7c20d448b507": "2027-01-01T14:47:28.399Z",
+  "67f36194902c": "2027-01-01T14:47:28.399Z",
+  "03efde204476": "2027-01-01T14:47:28.399Z",
+  "9a8b0e8676a2": "2027-01-01T14:47:28.399Z"
  },
  "leituras": [
   {
@@ -387,6 +424,49 @@
      "achados": 23,
      "novos": 11,
      "serviram": 2,
+     "falhas": []
+    }
+   }
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-01T14:47:28.399Z",
+   "buscas": 15,
+   "erro_ia": "",
+   "canais": {
+    "sabia-nao": {
+     "encontrados": 30,
+     "achados": 27,
+     "novos": 3,
+     "serviram": 1,
+     "falhas": []
+    },
+    "e-voce": {
+     "encontrados": 30,
+     "achados": 23,
+     "novos": 5,
+     "serviram": 0,
+     "falhas": []
+    },
+    "varzeiro": {
+     "encontrados": 30,
+     "achados": 20,
+     "novos": 11,
+     "serviram": 0,
+     "falhas": []
+    },
+    "giro-60": {
+     "encontrados": 25,
+     "achados": 6,
+     "novos": 4,
+     "serviram": 1,
+     "falhas": []
+    },
+    "jararaca": {
+     "encontrados": 30,
+     "achados": 22,
+     "novos": 14,
+     "serviram": 1,
      "falhas": []
     }
    }
@@ -779,6 +859,30 @@
    "canal": "jararaca",
    "tema": "Os impactos econômicos se o Brasil eliminasse totalmente os impostos sobre a comida",
    "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-01T14:47:28.399Z",
+   "canal": "sabia-nao",
+   "tema": "Por que os flamingos nascem cinzas e ficam com penas rosas com a alimentação",
+   "nota": 9,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-01T14:47:28.399Z",
+   "canal": "giro-60",
+   "tema": "Santos decreta luto oficial de três dias após a morte do goleiro Diógenes",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-01T14:47:28.399Z",
+   "canal": "jararaca",
+   "tema": "Governo define cobrança de imposto de 5% sobre ganhos de LCIs e LCAs",
+   "nota": 9,
    "videos": 1
   }
  ]

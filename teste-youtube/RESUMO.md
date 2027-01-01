@@ -1,16 +1,16 @@
 # 🧪 Teste da busca do YouTube
 
-Leituras: 3. Última: 31/12/2026 às 18h47.
+Leituras: 4. Última: 01/01/2027 às 11h47.
 
 Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fatos.
 
 | Canal | Encontrados | Pouco vistos (fora) | Novos | Assuntos diferentes | Aproveitamento | Chegou a tempo |
 |---|---|---|---|---|---|---|
-| Sabia Não? | 90 | 5 | 41 | 10 | 24% | 1 de 1 |
-| E Você? | 90 | 22 | 30 | 1 | 3% | 1 de 1 |
-| VARzeiro | 87 | 28 | 34 | 1 | 3% | 0 de 1 |
-| Giro 60 | 90 | 63 | 19 | 7 | 37% | 2 de 2 |
-| Jararaca | 88 | 19 | 44 | 7 | 16% | 1 de 1 |
+| Sabia Não? | 120 | 8 | 44 | 11 | 25% | 1 de 2 |
+| E Você? | 120 | 29 | 35 | 1 | 3% | 1 de 1 |
+| VARzeiro | 117 | 38 | 45 | 1 | 2% | 0 de 2 |
+| Giro 60 | 115 | 82 | 23 | 8 | 35% | 2 de 3 |
+| Jararaca | 118 | 27 | 58 | 8 | 14% | 1 de 1 |
 
 "Aproveitamento" = assuntos diferentes ÷ vídeos novos. "Encontrados" e "Pouco vistos" contam de novo o vídeo que volta em outra leitura.
 "Chegou a tempo" = teve leitura até 8 h antes de o robô escolher a pauta.
@@ -18,6 +18,7 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 ## Temas
 
 ### Sabia Não?
+- **9** · Por que os flamingos nascem cinzas e ficam com penas rosas com a alimentação (01/01)
 - **8** · Por que algumas corujas levam cobras vivas para dentro do ninho (30/12)
 - **8** · Por que as lagartixas conseguem soltar o próprio rabo quando se sentem ameaçadas (30/12)
 - **8** · Por que as penas da arara azul parecem ter essa cor sem ter pigmento (30/12)
@@ -43,9 +44,11 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Mudanças recentes nas regras para a concessão do auxílio-doença aos trabalhadores (31/12)
 - **8** · Indicação de Rossano Maranhão por Lula para assumir a presidência do Banco do Brasil (31/12)
 - **8** · Coreia do Norte posiciona mísseis intercontinentais e faz novo alerta aos Estados Unidos (31/12)
+- **8** · Santos decreta luto oficial de três dias após a morte do goleiro Diógenes (01/01)
 
 ### Jararaca
 - **9** · Aprovação do reajuste de 90% no valor do auxílio-moradia destinado aos senadores (31/12, 2 vídeos)
+- **9** · Governo define cobrança de imposto de 5% sobre ganhos de LCIs e LCAs (01/01)
 - **8** · Pressão do Congresso sobre o aumento dos gastos públicos e dívida do governo (30/12)
 - **8** · Corte de impostos sobre alimentos no Japão para combater a inflação (30/12)
 - **8** · Cobrança de imposto do consumidor se a prestação de serviço for feita sem nota (31/12, 2 vídeos)
