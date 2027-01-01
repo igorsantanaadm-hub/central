@@ -1,17 +1,17 @@
 {
- "atualizado_em": "2027-01-01T01:41:16.664Z",
+ "atualizado_em": "2027-01-01T16:55:54.611Z",
  "fontes": {
-  "wikipedia": {
-   "ok": true,
-   "lidos": 0
-  },
   "trends": {
    "ok": true,
    "lidos": 10
   },
+  "wikipedia": {
+   "ok": true,
+   "lidos": 15
+  },
   "ibge": {
    "ok": true,
-   "lidos": 2
+   "lidos": 1
   }
  },
  "erro_ia": "",
@@ -47,6 +47,14 @@
   {
    "data": "2027-01-14",
    "titulo": "Prognóstico da Safra (3º prognóstico)"
+  },
+  {
+   "data": "2027-01-15",
+   "titulo": "Pesquisa Industrial Mensal: Produção Física - Regional"
+  },
+  {
+   "data": "2027-01-15",
+   "titulo": "Pesquisa Mensal de Comércio"
   }
  ],
  "itens": [
@@ -216,7 +224,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -267,7 +275,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -3576,7 +3584,7 @@
     }
    ],
    "primeira": "2026-12-29T16:47:55.675Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -4917,7 +4925,7 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -5001,7 +5009,7 @@
    "id": "jorge viana",
    "fonte": "wikipedia",
    "termo": "Jorge Viana",
-   "volume": 2754,
+   "volume": 7064,
    "noticias": [
     {
      "titulo": "Jorge Viana",
@@ -5010,7 +5018,7 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -5328,7 +5336,7 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -5641,6 +5649,485 @@
    ],
    "primeira": "2027-01-01T01:41:16.664Z",
    "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "arthur sales causa da morte",
+   "fonte": "trends",
+   "termo": "arthur sales causa da morte",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Mamelodi Sundowns striker Arthur Sales dies aged 24 after head injury in training",
+     "link": "https://www.espn.com/soccer/story/_/id/50938459/mamelodi-sundowns-arthur-sales",
+     "veiculo": "ESPN"
+    },
+    {
+     "titulo": "Bristol City v West Ham, Middlesbrough v Preston, Gabriel ‘fulfilling dream’: football news – live",
+     "link": "https://www.theguardian.com/football/live/2027/jan/01/transfer-window-opens-full-efl-programme-premier-league-news-and-more-football-live?page=with:block-6b37d07e8f0848269f6e72c0",
+     "veiculo": "The Guardian"
+    },
+    {
+     "titulo": "Tau: We’re All Praying!",
+     "link": "https://www.soccerladuma.co.za/psl/mamelodi-sundowns/percy-tau-s-message-for-arthur-sales",
+     "veiculo": "Soccer Laduma"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "sylvester stallone",
+   "fonte": "trends",
+   "termo": "sylvester stallone",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Sylvester Stallone sobre o declínio do cinema de ação: \"Schwarzenegger e eu criamos algo que nunca havia existido antes – agora acabou\"",
+     "link": "https://www.adorocinema.com/noticias/filmes/noticia-1000239151/",
+     "veiculo": "AdoroCinema"
+    },
+    {
+     "titulo": "Eu Sou o Rocky, filme sobre os bastidores do clássico de Sylvester Stallone, chega às plataformas digitais em janeiro",
+     "link": "https://www.jwave.com.br/2026/12/eu-sou-o-rocky-filme-sobre-os-bastidores-do-classico-de-sylvester-stallone-chega-as-plataformas-digitais-em-janeiro/",
+     "veiculo": "jwave.com.br"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "gabriel martinelli",
+   "fonte": "trends",
+   "termo": "gabriel martinelli",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Ataque do Al Hilal traz más lembranças para Postecoglou",
+     "link": "https://jadwallive.com/pt/news/23948",
+     "veiculo": "jadwallive.com"
+    },
+    {
+     "titulo": "A oito gols do milésimo, Cristiano Ronaldo começa 2027 em clássico contra o Al-Hilal; veja onde assistir",
+     "link": "https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/a-oito-gols-do-milesimo-cristiano-ronaldo-comeca-2027-em-classico-contra-o-al-hilal-veja-onde-assistir.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Al-Nassr x Al-Hilal pelo Campeonato Saudita: onde assistir ao vivo, horário e escalação",
+     "link": "https://www.estadao.com.br/esportes/futebol/al-nassr-x-al-hilal-pelo-campeonato-saudita-onde-assistir-ao-vivo-horario-e-escalacao/",
+     "veiculo": "Estadão"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "adria arjona",
+   "fonte": "trends",
+   "termo": "adria arjona",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Mulher-Maravilha? Adria Arjona posta foto no set de Superman 2 escondendo o figurino",
+     "link": "https://www.omelete.com.br/filmes/superman-homem-do-amanha-mulher-maravilha-adria-arjona-foto-set",
+     "veiculo": "Omelete"
+    },
+    {
+     "titulo": "Adria Arjona publica foto de Superman: Homem do Amanhã e alimenta rumor sobre Mulher-Maravilha",
+     "link": "https://criticalhits.com.br/cinema-e-tv/adria-arjona-publica-foto-de-superman-homem-do-amanha-e-alimenta-rumor-sobre-mulher-maravilha/",
+     "veiculo": "Critical Hits"
+    },
+    {
+     "titulo": "James Gunn’s Man Of Tomorrow First Look At Adria Arjona’s Mystery Character Unveiled",
+     "link": "https://screenrant.com/superman-man-of-tomorrow-adria-arjona-photo/",
+     "veiculo": "ScreenRant"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "al nassr al hilal",
+   "fonte": "trends",
+   "termo": "al-nassr - al hilal",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "WATCH HERE! Al Nassr FC vs Al Hilal Saudi Pro League Matchday 17: Live stream, team news, kickoff time",
+     "link": "https://www.goal.com/en-ca/news/live-stream-online-tv-where-to-watch-al-nassr-fc-v-al-hilal/blt6a70f83ee1c75729",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "Tavares Backs Martinelli and Bounou to Make the Difference in Derby",
+     "link": "https://jadwallive.com/en/news/23932",
+     "veiculo": "jadwallive.com"
+    },
+    {
+     "titulo": "Taib Highlights Al Hilal Depth and Names Summerville and Felix",
+     "link": "https://cwibc.co.id/en/taib-al-hilal-summerville-felix",
+     "veiculo": "cwibc.co.id"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "raphael veiga",
+   "fonte": "trends",
+   "termo": "raphael veiga",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Palmeiras anuncia retorno de Raphael Veiga: \"O mesmo, mas melhor\"",
+     "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2027/01/01/palmeiras-anuncia-retorno-de-raphael-veiga-o-mesmo-mas-melhor.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Ídolo e artilheiro do Palmeiras no século, Raphael Veiga está de volta: ‘O mesmo, mas melhor’",
+     "link": "https://palmeiras.com.br/noticias/idolo-e-artilheiro-do-palmeiras-no-seculo-raphael-veiga-esta-de-volta-o-mesmo-mas-melhor/",
+     "veiculo": "Palmeiras"
+    },
+    {
+     "titulo": "Veiga volta ao Palmeiras após passagem pelo México: 'O mesmo, mas melhor'",
+     "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/o-mesmo-mas-melhor-veiga-volta-ao-palmeiras-apos-passagem-pelo-mexico.ghtm",
+     "veiculo": "UOL"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Palmeiras anuncia o retorno de Raphael Veiga após passagem no México",
+     "gancho": "Tem reforço confirmadíssimo no Palmeiras: Raphael Veiga está de volta ao clube."
+    },
+    {
+     "perfil": "giro-60",
+     "pauta": "Palmeiras confirma o retorno do jogador Raphael Veiga ao clube paulista",
+     "gancho": "O Palmeiras anunciou oficialmente o retorno do meia Raphael Veiga."
+    }
+   ],
+   "nota": 8,
+   "validade": "dias"
+  },
+  {
+   "id": "poder360",
+   "fonte": "trends",
+   "termo": "poder360",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Receio de 'boiada' e melhor relação com Congresso: entenda as reações à decisão de Lula de deixar Marina fora do governo",
+     "link": "https://oglobo.globo.com/politica/noticia/2027/01/01/receio-de-boiada-e-melhor-relacao-com-congresso-entenda-as-reacoes-a-decisao-de-lula-de-deixar-marina-fora-do-governo.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Opinião - Vinicius Torres Freire: Quanto vale para Lula a cabeça de Marina Silva?",
+     "link": "https://www1.folha.uol.com.br/colunas/viniciustorres/2026/12/quanto-vale-para-lula-a-cabeca-de-marina-silva.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "O aceno feito por novo ministro do Meio Ambiente a Marina Silva nas redes sociais",
+     "link": "https://veja.abril.com.br/politica/o-aceno-feito-por-novo-ministro-do-meio-ambiente-a-marina-silva-nas-redes-sociais/",
+     "veiculo": "VEJA"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Decisão de Lula em deixar Marina Silva fora do governo federal",
+     "gancho": "O presidente Lula definiu a saída de Marina Silva do governo."
+    },
+    {
+     "perfil": "e-voce",
+     "pauta": "Decisão de Lula em tirar Marina Silva do governo divide opiniões",
+     "gancho": "A saída de Marina Silva do governo gerou visões muito diferentes."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Mudança no Ministério do Meio Ambiente e saída de Marina Silva",
+     "gancho": "A dança das cadeiras no governo trouxe novos acenos ao Congresso."
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "o assassinato de jonbenet ramsey",
+   "fonte": "trends",
+   "termo": "o assassinato de jonbenét ramsey",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "The Murder of JonBenét Ramsey Rises to the No. 1 Spot in This Week’s Top 10",
+     "link": "https://www.netflix.com/tudum/articles/top-10-december-14-2026",
+     "veiculo": "Netflix"
+    },
+    {
+     "titulo": "Netflix’s New 6-Part Crime Series Haunts The Streaming Charts With Over 1 Billion Minutes Viewed",
+     "link": "https://screenrant.com/netflix-the-murder-of-jonbenet-ramsey-streaming-success-december-2026/",
+     "veiculo": "ScreenRant"
+    },
+    {
+     "titulo": "What to Watch After Netflix's JonBenét Ramsey Series",
+     "link": "https://www.yahoo.com/entertainment/movies/articles/watch-netflixs-jonben-t-ramsey-180000383.html",
+     "veiculo": "Yahoo"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "arthur sales",
+   "fonte": "trends",
+   "termo": "arthur sales",
+   "volume": 50000,
+   "noticias": [
+    {
+     "titulo": "Morre Arthur Sales, ex-Vasco, aos 24 anos",
+     "link": "https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/morre-arthur-sales-ex-vasco-aos-24-anos.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Morre Arthur Sales, brasileiro do Mamelodi Sundowns e vice-campeão do último Mundial",
+     "link": "https://www.espn.com.br/futebol/artigo/_/id/17691664/morre-arthur-sales-brasileiro-do-mamelodi-sundowns-e-vice-campeao-do-ultimo-mundial",
+     "veiculo": "ESPN Brasil"
+    },
+    {
+     "titulo": "Mamelodi Sundowns confirma morte do atacante brasileiro Arthur Sales aos 24 anos",
+     "link": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/mamelodi-sundowns-confirma-morte-do-atacante-brasileiro-arthur-sales-aos-24-anos/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Atacante brasileiro Arthur Sales morre aos vinte e quatro anos",
+     "gancho": "O atacante brasileiro Arthur Sales morreu aos vinte e quatro anos."
+    },
+    {
+     "perfil": "varzeiro",
+     "pauta": "Morte do atacante brasileiro Arthur Sales aos vinte e quatro anos de idade",
+     "gancho": "Notícia triste no futebol: atacante Arthur Sales falece aos vinte e quatro anos."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "angelica",
+   "fonte": "trends",
+   "termo": "angélica",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Angélica aposta em vestido com lateral aberta para Ano Novo com Luciano Huck e filhos",
+     "link": "https://revistaquem.globo.com/noticias/noticia/2026/12/angelica-aposta-em-vestido-com-lateral-aberta-para-ano-novo-com-luciano-huck-e-filhos.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Angélica e Eva Huck combinam looks branco em Ano Novo em família com fenda lateral e paetês",
+     "link": "https://ffw.com.br/noticias/moda/angelica-e-eva-huck-combinam-looks-branco-em-ano-novo-em-familia-com-fenda-lateral-e-paetes/",
+     "veiculo": "FFW"
+    },
+    {
+     "titulo": "Fendas, transparências e brilho: veja looks dos famosos e artistas no Réveillon 2027",
+     "link": "https://f5.folha.uol.com.br/celebridades/2027/01/fendas-transparencias-e-brilho-veja-looks-dos-famosos-e-artistas-no-reveillon-2027.shtml",
+     "veiculo": "UOL"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "antonio damasio",
+   "fonte": "wikipedia",
+   "termo": "António Damásio",
+   "volume": 7807,
+   "noticias": [
+    {
+     "titulo": "António Damásio",
+     "link": "https://pt.wikipedia.org/wiki/Ant%C3%B3nio_Dam%C3%A1sio",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "argentina",
+   "fonte": "wikipedia",
+   "termo": "Argentina",
+   "volume": 6577,
+   "noticias": [
+    {
+     "titulo": "Argentina",
+     "link": "https://pt.wikipedia.org/wiki/Argentina",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "buenos aires",
+   "fonte": "wikipedia",
+   "termo": "Buenos Aires",
+   "volume": 6363,
+   "noticias": [
+    {
+     "titulo": "Buenos Aires",
+     "link": "https://pt.wikipedia.org/wiki/Buenos_Aires",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rafael fonteles",
+   "fonte": "wikipedia",
+   "termo": "Rafael Fonteles",
+   "volume": 5912,
+   "noticias": [
+    {
+     "titulo": "Rafael Fonteles",
+     "link": "https://pt.wikipedia.org/wiki/Rafael_Fonteles",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rio de janeiro",
+   "fonte": "wikipedia",
+   "termo": "Rio de Janeiro",
+   "volume": 4754,
+   "noticias": [
+    {
+     "titulo": "Rio de Janeiro",
+     "link": "https://pt.wikipedia.org/wiki/Rio_de_Janeiro",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "corrida internacional de sao silvestre",
+   "fonte": "wikipedia",
+   "termo": "Corrida Internacional de São Silvestre",
+   "volume": 3212,
+   "noticias": [
+    {
+     "titulo": "Corrida Internacional de São Silvestre",
+     "link": "https://pt.wikipedia.org/wiki/Corrida_Internacional_de_S%C3%A3o_Silvestre",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "joao henrique campos",
+   "fonte": "wikipedia",
+   "termo": "João Henrique Campos",
+   "volume": 2525,
+   "noticias": [
+    {
+     "titulo": "João Henrique Campos",
+     "link": "https://pt.wikipedia.org/wiki/Jo%C3%A3o_Henrique_Campos",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "marina silva",
+   "fonte": "wikipedia",
+   "termo": "Marina Silva",
+   "volume": 2465,
+   "noticias": [
+    {
+     "titulo": "Marina Silva",
+     "link": "https://pt.wikipedia.org/wiki/Marina_Silva",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "mortes em dezembro de 2026",
+   "fonte": "wikipedia",
+   "termo": "Mortes em dezembro de 2026",
+   "volume": 2396,
+   "noticias": [
+    {
+     "titulo": "Mortes em dezembro de 2026",
+     "link": "https://pt.wikipedia.org/wiki/Mortes_em_dezembro_de_2026",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "toy",
+   "fonte": "wikipedia",
+   "termo": "Toy",
+   "volume": 2372,
+   "noticias": [
+    {
+     "titulo": "Toy",
+     "link": "https://pt.wikipedia.org/wiki/Toy",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-01T16:55:54.611Z",
    "situacao": "descartado",
    "canais": []
   }
