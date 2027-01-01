@@ -1,9 +1,9 @@
 {
- "atualizado_em": "2026-12-31T16:47:16.258Z",
+ "atualizado_em": "2027-01-01T01:41:16.664Z",
  "fontes": {
   "wikipedia": {
    "ok": true,
-   "lidos": 15
+   "lidos": 0
   },
   "trends": {
    "ok": true,
@@ -4900,7 +4900,7 @@
     }
    ],
    "primeira": "2026-12-31T01:20:25.557Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -5328,7 +5328,319 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2026-12-31T16:47:16.258Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "simaria",
+   "fonte": "trends",
+   "termo": "simaria",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Antes do show da virada, Simaria encontra Isabelle Nogueira em Manaus, prova comidas típicas e declara: 'Amo Manaus'",
+     "link": "https://g1.globo.com/am/amazonas/noticia/2026/12/31/antes-do-show-da-virada-simaria-encontra-isabelle-nogueira-em-manaus-prova-comidas-tipicas-e-declara-amo-manaus.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Simaria encontra Isabelle, prova comidas típicas e declara amor a Manaus",
+     "link": "https://bncamazonas.com.br/rapidinhas/simaria/",
+     "veiculo": "BNC Amazonas"
+    },
+    {
+     "titulo": "Isabelle apresenta matrinxã a Simaria que declara: \"Quase um prazer sexual\"",
+     "link": "https://d24am.com/plus/isabelle-apresenta-matrinxa-a-simaria-que-declara-quase-um-prazer-sexual/",
+     "veiculo": "D24AM"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "raca negra",
+   "fonte": "trends",
+   "termo": "raça negra",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Rosinha cita ex-governador Garotinho em post de Natal: 'Me traiu e largou a família'",
+     "link": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/28/rosinha-cita-ex-governador-garotinho-em-post-de-natal-ele-me-traiu-e-largou-a-familia.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Após falar em traição, ex de Garotinho relembra momentos felizes do casamento",
+     "link": "https://veja.abril.com.br/politica/apos-falar-em-traicao-ex-governadora-do-rj-relembra-momentos-felizes-do-casamento-com-garotinho/",
+     "veiculo": "VEJA"
+    },
+    {
+     "titulo": "Rosinha usa música do Raça Negra e manda recado a Garotinho: 'Tarde Demais'",
+     "link": "https://odia.ig.com.br/colunas/daniel-nascimento/2026/12/7335963-rosinha-usa-musica-do-raca-negra-e-manda-recado-a-garotinho-tarde-demais.html",
+     "veiculo": "O Dia"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "suns x knicks",
+   "fonte": "trends",
+   "termo": "suns x knicks",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Após superar 19 mil pontos, Booker recebe Knicks no último jogo do ano",
+     "link": "https://ofluminense.com.br/suns-knicks-booker-nba-31-dezembro-2026/",
+     "veiculo": "O Fluminense"
+    },
+    {
+     "titulo": "Phoenix Suns x New York Knicks: onde assistir, horário e campanha na NBA",
+     "link": "https://www.365scores.com/pt-br/news/magazine/suns-x-knicks-onde-assistir-nba/",
+     "veiculo": "365Scores"
+    },
+    {
+     "titulo": "Onde assistir Suns x Knicks: horário e escalações (31/12)",
+     "link": "https://www.hoop78.com/artigos/suns_x_knicks_hoje_horario_onde_assistir_e_escalacoes",
+     "veiculo": "Hoop78"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "tony ramos",
+   "fonte": "trends",
+   "termo": "tony ramos",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Nem Lima Duarte, nem Ary Fontoura: Só um ator da Globo esteve sempre no ar desde a década de 1970",
+     "link": "https://www.adorocinema.com/noticias/series/noticia-1000239116/",
+     "veiculo": "AdoroCinema"
+    },
+    {
+     "titulo": "Quase 50 anos de Globo: por que Tony Ramos segue invicto?",
+     "link": "https://www.bonsfluidos.com.br/diversos/quase-50-anos-sem-sair-do-ar-adivinha-qual-astro-da-globo-mantem-esse-recorde.phtml",
+     "veiculo": "Bons Fluidos"
+    },
+    {
+     "titulo": "Quase 50 anos sem sair do ar: adivinha qual astro da Globo mantém esse recorde?",
+     "link": "https://www.terra.com.br/vida-e-estilo/quase-50-anos-sem-sair-do-ar-adivinha-qual-astro-da-globo-mantem-esse-recorde,0e1bebf995a1abe5d3b3a5b48dc2aaa7h9ero111.html",
+     "veiculo": "Terra"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Tony Ramos é o único ator no ar na Globo desde a década de setenta",
+     "gancho": "Este ator está no ar sem parar desde os anos setenta."
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "ira",
+   "fonte": "trends",
+   "termo": "ira",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Preços do petróleo saltam mais de 40% no acumulado do ano",
+     "link": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/31/petroleo-fecha-em-forte-alta-com-possivel-retomada-de-ataques-ao-ira-e-salta-mais-de-40-no-ano.htm",
+     "veiculo": "UOL Economia"
+    },
+    {
+     "titulo": "Irã diz estar pronto para nova guerra enquanto Trump avalia retomar ataques",
+     "link": "https://www.infomoney.com.br/mundo/ira-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques/",
+     "veiculo": "InfoMoney"
+    },
+    {
+     "titulo": "Irã ameaça guerra \"dolorosa\" no Oriente Médio caso EUA realizem um novo ataque",
+     "link": "https://www.cnnbrasil.com.br/internacional/ira-ameaca-guerra-dolorosa-no-oriente-medio-caso-eua-realizem-um-novo-ataque/",
+     "veiculo": "CNN Brasil"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "giro-60",
+     "pauta": "Irã ameaça guerra contra os Estados Unidos e preço do petróleo salta no ano",
+     "gancho": "A ameaça de guerra no Oriente Médio fez o petróleo disparar."
+    },
+    {
+     "perfil": "jararaca",
+     "pauta": "Irã declara prontidão para guerra com Estados Unidos e petróleo sobe no acumulado do ano",
+     "gancho": "A tensão militar no Oriente Médio pressiona o preço internacional do petróleo."
+    }
+   ],
+   "nota": 8,
+   "validade": "horas"
+  },
+  {
+   "id": "chatgpt",
+   "fonte": "trends",
+   "termo": "chatgpt",
+   "volume": 10000,
+   "noticias": [
+    {
+     "titulo": "A scam center was about to sell him for $15,000. He asked ChatGPT for help",
+     "link": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+     "veiculo": "AP News"
+    },
+    {
+     "titulo": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape",
+     "link": "https://www.yahoo.com/news/world/articles/trapped-cambodian-scam-compound-turned-161914731.html",
+     "veiculo": "Yahoo"
+    },
+    {
+     "titulo": "We got a copy of a scammer’s computer drive. This is what it revealed",
+     "link": "https://www.dcourier.com/news/we-got-a-copy-of-a-scammer-s-computer-drive-this-is-what-it-revealed/article_71efa3d7-4b1e-5ed9-b33c-44c6cc747ada.html",
+     "veiculo": "Prescott Daily Courier"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Homem preso em centro de golpes no Camboja usa ChatGPT para conseguir ajuda e escapar",
+     "gancho": "Um homem usou inteligência artificial para escapar de um cativeiro no Camboja."
+    },
+    {
+     "perfil": "giro-60",
+     "pauta": "Homem mantido em cativeiro no Camboja usa ChatGPT para pedir ajuda e escapar",
+     "gancho": "Um homem conseguiu escapar de um cativeiro no Camboja usando o ChatGPT."
+    }
+   ],
+   "nota": 8,
+   "validade": "semanas"
+  },
+  {
+   "id": "courtois",
+   "fonte": "trends",
+   "termo": "courtois",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Courtois sofre lesão em treino aberto do Real Madrid",
+     "link": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/courtois-sofre-lesao-em-treino-aberto-do-real-madrid.ghtml",
+     "veiculo": "ge"
+    },
+    {
+     "titulo": "Courtois se lesiona em treino e deve desfalcar Real Madrid no início do ano",
+     "link": "https://www.metropoles.com/esportes/courtois-se-lesiona-em-treino-e-deve-desfalcar-real-madrid-no-inicio-do-ano",
+     "veiculo": "Metrópoles"
+    },
+    {
+     "titulo": "Real Madrid perde titular para Champions League e Copa do Rei após lesão em treino",
+     "link": "https://www.lance.com.br/futebol-internacional/real-madrid-perde-courtois-por-lesao-e-goleiro-desfalca-equipe-na-champions-e-na-copa-do-rei.html",
+     "veiculo": "LANCE!"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "varzeiro",
+     "pauta": "Goleiro Courtois sofre lesão em treino do Real Madrid e vira desfalque",
+     "gancho": "O Real Madrid sofreu um duro golpe no treino desta semana."
+    }
+   ],
+   "nota": 7,
+   "validade": "horas"
+  },
+  {
+   "id": "quem",
+   "fonte": "trends",
+   "termo": "quem",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Quem Ama Cuida: Ademir descobre armação de trio",
+     "link": "https://gshow.globo.com/novelas/quem-ama-cuida/vem-por-ai/noticia/quem-ama-cuida-ademir-descobre-armacao-de-trio.ghtml",
+     "veiculo": "Gshow"
+    },
+    {
+     "titulo": "Como Francesca morreu em Quem Ama Cuida? Novas pistas do crime vêm à tona",
+     "link": "https://noticiasdatv.uol.com.br/noticia/novelas/como-francesca-morreu-em-quem-ama-cuida-novas-pistas-do-crime-vem-a-tona-161437",
+     "veiculo": "Notícias da TV"
+    },
+    {
+     "titulo": "Luan mostra a Ademir as imagens das câmeras do aeroporto: confira resumo de Quem Ama Cuida nesta quinta-feira, 31/12",
+     "link": "https://veja.abril.com.br/cultura/luan-mostra-a-ademir-as-imagens-das-cameras-do-aeroporto-confira-resumo-de-quem-ama-cuida-nesta-quinta-feira-31-12/",
+     "veiculo": "VEJA"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "mariana ximenes",
+   "fonte": "trends",
+   "termo": "mariana ximenes",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Filme com Mariana Ximenes é o mais reprisado da TV em 2026; veja lista",
+     "link": "https://natelinha.uol.com.br/televisao/2026/12/31/filme-com-mariana-ximenes-e-o-mais-reprisado-da-tv-em-2026-veja-lista-252488.php",
+     "veiculo": "NaTelinha"
+    },
+    {
+     "titulo": "Quincas Berro D’Água é o filme mais reprisado da TV em 2026",
+     "link": "https://pipocamoderna.com.br/2026/12/quincas-berro-dagua-filme-reprisado-2026/",
+     "veiculo": "Pipoca Moderna"
+    },
+    {
+     "titulo": "Resumo de Quem Ama Cuida: Próximo capítulo da novela, sexta, 1º de janeiro",
+     "link": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-quem-ama-cuida-proximo-capitulo-da-novela-sexta-1-de-janeiro-161364",
+     "veiculo": "Notícias da TV"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bengals x ravens",
+   "fonte": "trends",
+   "termo": "bengals x ravens",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "NFL terá jogo na virada do ano, com show de fogos visto das arquibancadas; saiba mais",
+     "link": "https://oglobo.globo.com/esportes/noticia/2026/12/31/nfl-tera-jogo-na-virada-do-ano-com-show-de-fogos-visto-das-arquibancadas-saiba-mais.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "NFL: duelo entre rivais na virada do ano pode coroar primeiro campeão de 2027",
+     "link": "https://www.cnnbrasil.com.br/esportes/futebol-americano/nfl-duelo-entre-rivais-na-virada-do-ano-pode-coroar-primeiro-campeao-de-2027/",
+     "veiculo": "CNN Brasil"
+    },
+    {
+     "titulo": "NBA e NFL terão jogos durante a virada do ano; veja a programação e onde assistir",
+     "link": "https://www.lance.com.br/mais-esportes/nba-e-nfl-terao-jogos-durante-a-virada-do-ano-veja-a-programacao-e-onde-assistir.html",
+     "veiculo": "LANCE!"
+    }
+   ],
+   "primeira": "2027-01-01T01:41:16.664Z",
+   "ultima": "2027-01-01T01:41:16.664Z",
    "situacao": "descartado",
    "canais": []
   }
