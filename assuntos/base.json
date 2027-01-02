@@ -1,17 +1,17 @@
 {
- "atualizado_em": "2027-01-02T01:42:24.496Z",
+ "atualizado_em": "2027-01-02T15:52:00.444Z",
  "fontes": {
-  "trends": {
-   "ok": true,
-   "lidos": 10
-  },
   "wikipedia": {
    "ok": true,
-   "lidos": 0
+   "lidos": 15
   },
   "ibge": {
    "ok": true,
-   "lidos": 1
+   "lidos": 0
+  },
+  "trends": {
+   "ok": true,
+   "lidos": 10
   }
  },
  "erro_ia": "",
@@ -224,7 +224,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -275,7 +275,7 @@
     }
    ],
    "primeira": "2026-12-24T22:33:51.357Z",
-   "ultima": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -2893,7 +2893,7 @@
     }
    ],
    "primeira": "2026-12-28T19:27:03.989Z",
-   "ultima": "2026-12-30T16:33:41.420Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -4925,7 +4925,7 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -5965,7 +5965,7 @@
    "id": "antonio damasio",
    "fonte": "wikipedia",
    "termo": "António Damásio",
-   "volume": 7807,
+   "volume": 15264,
    "noticias": [
     {
      "titulo": "António Damásio",
@@ -5974,7 +5974,7 @@
     }
    ],
    "primeira": "2027-01-01T16:55:54.611Z",
-   "ultima": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -6414,6 +6414,446 @@
    ],
    "primeira": "2027-01-02T01:42:24.496Z",
    "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "arthur sales futebolista",
+   "fonte": "wikipedia",
+   "termo": "Arthur Sales (futebolista)",
+   "volume": 28263,
+   "noticias": [
+    {
+     "titulo": "Arthur Sales (futebolista)",
+     "link": "https://pt.wikipedia.org/wiki/Arthur_Sales_(futebolista)",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "hanna damasio",
+   "fonte": "wikipedia",
+   "termo": "Hanna Damásio",
+   "volume": 4420,
+   "noticias": [
+    {
+     "titulo": "Hanna Damásio",
+     "link": "https://pt.wikipedia.org/wiki/Hanna_Dam%C3%A1sio",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "2027",
+   "fonte": "wikipedia",
+   "termo": "2027",
+   "volume": 4192,
+   "noticias": [
+    {
+     "titulo": "2027",
+     "link": "https://pt.wikipedia.org/wiki/2027",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "simone mendes",
+   "fonte": "wikipedia",
+   "termo": "Simone Mendes",
+   "volume": 3914,
+   "noticias": [
+    {
+     "titulo": "Simone Mendes",
+     "link": "https://pt.wikipedia.org/wiki/Simone_Mendes",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "ano novo",
+   "fonte": "wikipedia",
+   "termo": "Ano-novo",
+   "volume": 3345,
+   "noticias": [
+    {
+     "titulo": "Ano-novo",
+     "link": "https://pt.wikipedia.org/wiki/Ano-novo",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "mortes em janeiro de 2027",
+   "fonte": "wikipedia",
+   "termo": "Mortes em janeiro de 2027",
+   "volume": 2931,
+   "noticias": [
+    {
+     "titulo": "Mortes em janeiro de 2027",
+     "link": "https://pt.wikipedia.org/wiki/Mortes_em_janeiro_de_2027",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "raye",
+   "fonte": "wikipedia",
+   "termo": "Raye",
+   "volume": 2740,
+   "noticias": [
+    {
+     "titulo": "Raye",
+     "link": "https://pt.wikipedia.org/wiki/Raye",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "djavan",
+   "fonte": "wikipedia",
+   "termo": "Djavan",
+   "volume": 2646,
+   "noticias": [
+    {
+     "titulo": "Djavan",
+     "link": "https://pt.wikipedia.org/wiki/Djavan",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "1 de janeiro",
+   "fonte": "wikipedia",
+   "termo": "1 de janeiro",
+   "volume": 2546,
+   "noticias": [
+    {
+     "titulo": "1 de janeiro",
+     "link": "https://pt.wikipedia.org/wiki/1_de_janeiro",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "q",
+   "fonte": "wikipedia",
+   "termo": "Q",
+   "volume": 2496,
+   "noticias": [
+    {
+     "titulo": "Q",
+     "link": "https://pt.wikipedia.org/wiki/Q",
+     "veiculo": "Wikipédia"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "arsenal",
+   "fonte": "trends",
+   "termo": "arsenal",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "Arsenal vs Ipswich Town (live) streams from anywhere",
+     "link": "https://steady.page/en/nbc-sports-live-tv/posts/da492c6e-e8d4-4551-995f-e61b14c69476?sse",
+     "veiculo": "Steady"
+    },
+    {
+     "titulo": "*&REDDIT~[LIVESTREAMs]!! Premier League Football Live Free Stream 2027",
+     "link": "https://buttondown.com/directtv/archive/ampredditlivestreams-premier-league-football-live/?jhg",
+     "veiculo": "Buttondown"
+    },
+    {
+     "titulo": "[Here'S How I find] (FREE) Premier League Soccer Streams",
+     "link": "https://steady.page/en/heres-how-i-find-free-premier-league-live-soccer-streams/posts/492f5546-a04d-4ce7-9eee-d1cf1a28bdcf",
+     "veiculo": "Steady"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "joseph baena",
+   "fonte": "trends",
+   "termo": "joseph baena",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "“That Poor Child”: People Are Heartbroken For Chris Pratt's Son Jack After His Name Was Notably Missing From His Stepmom Katherine Schwarzenegger's Family Gingerbread House",
+     "link": "https://www.buzzfeed.com/stephaniesoteriou/chris-pratt-son-excluded-by-stepmom-katherine-schwarzenegger",
+     "veiculo": "BuzzFeed"
+    },
+    {
+     "titulo": "Exclusive | Emotional reason Arnold Schwarzenegger’s children with ex Maria Shriver have refused to embrace his love child Joseph Baena",
+     "link": "https://pagesix.com/2027/01/01/celebrity-news/emotional-reason-arnold-schwarzeneggers-children-with-ex-maria-shriver-have-refused-to-embrace-his-love-child-joseph-baena/",
+     "veiculo": "Page Six"
+    },
+    {
+     "titulo": "Katherine Schwarzenegger’s holiday photos omit Joseph Baena amid signs of distance",
+     "link": "https://www.dukagjini.com/en/2026/12/katherine-schwarzeneggers-holiday-photos-omit-joseph-baena-signs-distance/",
+     "veiculo": "www.dukagjini.com"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "signos",
+   "fonte": "trends",
+   "termo": "signos",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Horóscopo do dia: previsão para os 12 signos em 02/01/2027",
+     "link": "https://www.cartacapital.com.br/astrologia/horoscopo-do-dia-previsao-para-os-12-signos-em-02-01-2027/",
+     "veiculo": "CartaCapital"
+    },
+    {
+     "titulo": "Horóscopo de hoje: veja previsão para seu signo no dia 02/01",
+     "link": "https://oglobo.globo.com/cultura/horoscopo/noticia/2027/01/02/horoscopo-de-hoje-veja-previsao-para-seu-signo-no-dia-0201.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Tarô de hoje (02/01): olhe para o passado com carinho",
+     "link": "https://claudia.abril.com.br/astrologia/taro-dia-02-01/",
+     "veiculo": "CLAUDIA - o sentido feminino"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "brentford football club",
+   "fonte": "trends",
+   "termo": "brentford football club",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Brentford vs Crystal Palace: Premier League preview, team news, stats & head-to-head",
+     "link": "https://www.bbc.com/sport/football/live/cwx22glmj04dt",
+     "veiculo": "BBC"
+    },
+    {
+     "titulo": "Brentford v Crystal Palace Prediction: Bees 5/4 to ruin Frank's return with Eagles",
+     "link": "https://news.bet365.com/en-gb/article/football-brentford-crystal-palace-prediction-and-tips/2026123113494807616",
+     "veiculo": "Sports & Betting News - bet365"
+    },
+    {
+     "titulo": "Preview: Brentford vs Crystal Palace - prediction, team news, lineups",
+     "link": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-crystal-palace-prediction-team-news-lineups_612172.html",
+     "veiculo": "Sports Mole"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "al wasl x al nasr",
+   "fonte": "trends",
+   "termo": "al wasl x al-nasr",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "How to get Al-Wasl vs Al-Nasr SC tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
+     "link": "https://www.goal.com/en-qa/tickets-travel/match/al-wasl-al-nasr-sc-tickets/A~blt53445bfbca5be9f5",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "How to get Ajman vs Al-Nasr SC tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
+     "link": "https://www.goal.com/en-ae/tickets-travel/match/ajman-al-nasr-sc-tickets/A~blt62bc5c43b8799e07",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "Al-Wasl SC vs Al-Nasr Dubai Prediction Market Odds – Yes/No Contract Fair Value & Strategy",
+     "link": "https://m.dongqiudi.com/en/prediction-markets/match/54623655",
+     "veiculo": "懂球帝"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "stade brestois x olympique",
+   "fonte": "trends",
+   "termo": "stade brestois x olympique",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "Brest - OM : les compositions probables",
+     "link": "https://www.footmercato.net/a3140494810081627638-brest-om-les-compositions-probables",
+     "veiculo": "Foot Mercato"
+    },
+    {
+     "titulo": "Lorenzi (Marseille) : «Heureux de revoir certains, pas d'autres»",
+     "link": "https://m.dongqiudi.com/fr/article/100115613",
+     "veiculo": "懂球帝"
+    },
+    {
+     "titulo": "Stade Brestois - Olympique de Marseille. « On aimerait qu’il soit plus rayonnant »: Chardonnet va devoir prouver pour retrouver sa place",
+     "link": "https://www.ouest-france.fr/sport/football/stade-brestois/stade-brestois-olympique-de-marseille-on-aimerait-quil-soit-plus-rayonnant-chardonnet-va-devoir-prouver-pour-retrouver-sa-place-cbb396ae-0682-11f2-8d15-f9bf5d599aa3",
+     "veiculo": "Ouest-France"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "elina svitolina",
+   "fonte": "trends",
+   "termo": "elina svitolina",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Elina Svitolina’s disastrous interview was heard around the world. She wants to explain it all",
+     "link": "https://www.nytimes.com/athletic/7870892/2027/01/02/elina-svitolina-interview-monfils-sabalenka-tennis/",
+     "veiculo": "The New York Times"
+    },
+    {
+     "titulo": "“She is a great champion.” Ukrainian tennis player clarifies her comments about Sabalenka's sex",
+     "link": "https://nashaniva.com/en/412967",
+     "veiculo": "Наша Ніва"
+    },
+    {
+     "titulo": "Svitolina apologizes after viral interview about Monfils split",
+     "link": "https://en.tennistemple.com/actu/svitolina-apologizes-after-viral-interview-about/lLtBm",
+     "veiculo": "TennisTemple"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "paul mescal",
+   "fonte": "trends",
+   "termo": "paul mescal",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Gracie Abrams and Paul Mescal are engaged! Singer shows off sparkling ring after Christmas proposal",
+     "link": "https://www.dailymail.com/tvshowbiz/article-16407117/Gracie-Abrams-Paul-Mescal-engaged-ring.html",
+     "veiculo": "Daily Mail"
+    },
+    {
+     "titulo": "Gracie Abrams and Paul Mescal Announce Engagement",
+     "link": "https://cwibc.co.id/en/abrams-mescal-engagement-announcement",
+     "veiculo": "cwibc.co.id"
+    },
+    {
+     "titulo": "Gracie Abrams and Paul Mescal Are Engaged After Two Years of Dating",
+     "link": "https://www.instyle.com/gracie-abrams-paul-mescal-engaged-megawatt-ring-12440682",
+     "veiculo": "InStyle"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "nottingham forest",
+   "fonte": "trends",
+   "termo": "nottingham forest",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Nottingham Forest x Fulham ao vivo hoje: onde assistir na TV e por streaming?",
+     "link": "https://www.goal.com/br/not%C3%ADcias/nottingham-forest-x-fulham-ao-vivo-hoje-onde-assistir-na-tv-e-por-streaming/bltd0984033e3f8deda",
+     "veiculo": "Goal.com"
+    },
+    {
+     "titulo": "Nottingham Forest x Fulham - Ao vivo - Campeonato Inglês - Minuto a Minuto Terra",
+     "link": "https://www.terra.com.br/esportes/futebol/internacional/inglaterra/campeonato-ingles/ao-vivo/nottingham-forest-x-fulham/98524/",
+     "veiculo": "Terra"
+    },
+    {
+     "titulo": "Sky Sports: Álvaro Arbeloa deve seguir no comando contra o Forest apesar de quatro derrotas seguidas",
+     "link": "https://m.dongqiudi.com/pt/article/100113472",
+     "veiculo": "懂球帝"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "curitiba",
+   "fonte": "trends",
+   "termo": "curitiba",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Previsão do tempo hoje para Pinhais (PR): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+     "link": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-pinhais-pr-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Paraná tem alerta de tempestade e Litoral entra em risco de chuva de até 100 mm",
+     "link": "https://www.tribunapr.com.br/noticias/parana/parana-alerta-tempestade-litoral-risco-100-mm/",
+     "veiculo": "Tribuna do Paraná"
+    },
+    {
+     "titulo": "Simepar prevê 25 °C no sábado e 27 °C no domingo em Curitiba",
+     "link": "https://www.esmaelmorais.com.br/simepar-previsao-curitiba-2-3-janeiro-2027/",
+     "veiculo": "Blog do Esmael"
+    }
+   ],
+   "primeira": "2027-01-02T15:52:00.444Z",
+   "ultima": "2027-01-02T15:52:00.444Z",
    "situacao": "descartado",
    "canais": []
   }
