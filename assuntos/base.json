@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-01T16:55:54.611Z",
+ "atualizado_em": "2027-01-02T01:42:24.496Z",
  "fontes": {
   "trends": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "wikipedia": {
    "ok": true,
-   "lidos": 15
+   "lidos": 0
   },
   "ibge": {
    "ok": true,
@@ -5336,7 +5336,7 @@
     }
    ],
    "primeira": "2026-12-31T16:47:16.258Z",
-   "ultima": "2027-01-01T16:55:54.611Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
    "situacao": "descartado",
    "canais": []
   },
@@ -6128,6 +6128,292 @@
    ],
    "primeira": "2027-01-01T16:55:54.611Z",
    "ultima": "2027-01-01T16:55:54.611Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "thays ferreira",
+   "fonte": "trends",
+   "termo": "thays ferreira",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "Estudante desaparecida em viagem de moto de PE para PB: veja o que se sabe sobre o caso",
+     "link": "https://g1.globo.com/pe/pernambuco/noticia/2027/01/01/estudante-desaparecida-em-viagem-de-moto-de-pe-para-pb-veja-o-que-se-sabe-sobre-caso.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Ossada encontrada em PE pode ser de estudante desaparecida no Natal",
+     "link": "https://record.r7.com/cidade-alerta/video/ossada-encontrada-em-pe-pode-ser-de-estudante-desaparecida-no-natal-01012027/",
+     "veiculo": "R7"
+    },
+    {
+     "titulo": "Mochila de estudante desaparecida e tufos de cabelo são achados em mata em Pernambuco",
+     "link": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/31/pertences-estudante-encontrados-igarassu-pernambuco.ghtm",
+     "veiculo": "UOL Notícias"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "pantera negra",
+   "fonte": "trends",
+   "termo": "pantera negra",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "RBS TV exibe Pantera Negra: Wakanda para Sempre, indicado a 4 Oscars",
+     "link": "https://gauchazh.clicrbs.com.br/colunistas/ticiano-osorio/noticia/2027/01/rbs-tv-exibe-o-unico-filme-da-marvel-indicado-a-oscar-de-atuacao-cmya2hc4m00th015rqjfc37sq.html",
+     "veiculo": "GZH"
+    },
+    {
+     "titulo": "Pantera Negra: Wakanda para Sempre passa no Cinema Especial desta sexta (1º); veja horário",
+     "link": "https://redeglobo.globo.com/rpc/noticia/cinema-especial-pantera-negra-wakanda-para-sempre-1-de-janeiro-rpc.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "Cinema Especial de hoje (01/01): Globo exibirá Pantera Negra: Wakanda Para Sempre",
+     "link": "https://www.tvpop.com.br/411905/cinema-especial-de-hoje-01-01-globo-exibira-pantera-negra-wakanda-para-sempre/",
+     "veiculo": "TV Pop"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "palmas",
+   "fonte": "trends",
+   "termo": "palmas",
+   "volume": 100,
+   "noticias": [
+    {
+     "titulo": "A inflação das palmas, a planta muito procurada na virada do ano",
+     "link": "https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/a-inflacao-das-palmas-a-planta-muito-procurada-na-virada-do-ano.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Prefeitura de Palmas mantém expediente de seis horas nos órgãos municipais em 2027",
+     "link": "https://www.jornaldotocantins.com.br/cidades/prefeitura-de-palmas-mantem-expediente-de-seis-horas-nos-org-os-municipais-em-2027-1.3497101",
+     "veiculo": "Jornal do Tocantins"
+    },
+    {
+     "titulo": "Jornada de seis horas nos órgãos municipais da Capital é mantida pela Prefeitura de Palmas em 2027",
+     "link": "https://www.palmas.to.gov.br/core/noticias/jornada-de-seis-horas-nos-orgaos-municipais-da-capital-e-mantida-pela-prefeitura-de-palmas-em-2027/",
+     "veiculo": "Prefeitura de Palmas"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Conte a curiosidade sobre a alta na inflação da planta palmas procurada no Ano Novo.",
+     "gancho": "Sabia que existe uma planta chamada palmas cuja inflação disparou na virada do ano?"
+    }
+   ],
+   "nota": 7,
+   "validade": "semanas"
+  },
+  {
+   "id": "pietro antonelli",
+   "fonte": "trends",
+   "termo": "pietro antonelli",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Murilo Benício passa o Réveillon com a ex, Giovanna Antonelli, e os filhos",
+     "link": "https://revistaquem.globo.com/noticias/noticia/2027/01/giovanna-antonelli-e-murilo-benicio-curtem-reveillon-com-pietro-antonelli.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "O tempo voa! Mais de 25 anos após 'O Clone', Giovanna Antonelli e Murilo Benício soltam a voz com o filho, Pietro, em karaokê de Réveillon, e provam que o 'maktub' é real mesmo sem final romântico",
+     "link": "https://www.purepeople.com.br/noticia/pietro-antonelli-de-quem-ama-cuida-com-murilo-benicio-de-avenida-brasil-e-giovanna-antonelli-de-o-clone-jade-e-lucas-juntos-em-reveillon-com-karaoke-apos-25-anos_a428174/1",
+     "veiculo": "Purepeople"
+    },
+    {
+     "titulo": "Murilo Benício reúne a ex, Giovanna Antonelli, e os filhos em festa de Ano Novo",
+     "link": "https://aloalobahia.com/noticias/2027/01/01/murilo-benicio-reune-a-ex-giovanna-antonelli-e-os-filhos-em-festa-de-ano-novo/",
+     "veiculo": "Alô Alô Bahia"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "cuba ataques",
+   "fonte": "trends",
+   "termo": "cuba ataques",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "EUA se preparam para novos ataques a Cuba, diz jornal",
+     "link": "https://g1.globo.com/mundo/noticia/2027/01/01/eua-se-preparam-para-novos-ataques-a-cuba-diz-jornal.ghtml",
+     "veiculo": "G1"
+    },
+    {
+     "titulo": "Cuba reconhece programa de drones para defesa, mas nega ameaça aos EUA",
+     "link": "https://www1.folha.uol.com.br/mundo/2027/01/cuba-reconhece-programa-de-drones-para-defesa-mas-nega-ameaca-aos-eua.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Viva la Revolución S.A.",
+     "link": "https://gauchazh.clicrbs.com.br/colunistas/eugenio-esber/noticia/2027/01/viva-la-revolucion-s-a-cmyda7x64016d01k8nmkqlyae.html",
+     "veiculo": "GZH"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "rockets x mavericks",
+   "fonte": "trends",
+   "termo": "rockets x mavericks",
+   "volume": 1000,
+   "noticias": [
+    {
+     "titulo": "Mavericks visitam Rockets em clássico do Texas",
+     "link": "https://ofluminense.com.br/mavericks-rockets-nba-1-janeiro-2027-cooper-flagg/",
+     "veiculo": "O Fluminense"
+    },
+    {
+     "titulo": "Jogos da NBA hoje (1/1): horários e onde assistir",
+     "link": "https://revistaoeste.com/esporte/jogos-nba-hoje-01-01-2027-horarios-onde-assistir/",
+     "veiculo": "Revista Oeste"
+    },
+    {
+     "titulo": "Cooper Flagg joga contra o Rockets? O que se sabe do braço",
+     "link": "https://www.hoop78.com/artigos/cooper_flagg_joga_contra_o_rockets_o_que_se_sabe_do_braco",
+     "veiculo": "Hoop78"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "eclipse solar",
+   "fonte": "trends",
+   "termo": "eclipse solar",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Eclipses, Superluas e Chuvas de Meteoros: Saiba o Que Observar no Céu em 2027",
+     "link": "https://forbes.com.br/forbes-tech/2027/01/eclipses-superluas-e-chuvas-de-meteoros-saiba-o-que-observar-no-ceu-em-2027/",
+     "veiculo": "Forbes Brasil"
+    },
+    {
+     "titulo": "Eclipse, superlua e chuva de meteoros: veja os principais fenômenos astronômicos de 2027",
+     "link": "https://oglobo.globo.com/mundo/clima-e-ciencia/noticia/2027/01/01/eclipse-superlua-e-chuva-de-meteoros-veja-os-principais-fenomenos-astronomicos-de-2027.ghtml",
+     "veiculo": "O GLOBO"
+    },
+    {
+     "titulo": "Quando acontecem os principais fenômenos astronômicos de 2027",
+     "link": "https://ultimosegundo.ig.com.br/2027-01-01/quando-acontecem-os-principais-fenomenos-astronomicos-de-2027.html",
+     "veiculo": "Portal iG"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "ideia",
+   "canais": [
+    {
+     "perfil": "sabia-nao",
+     "pauta": "Explique os eclipses, superluas e chuvas de meteoros previstos para o ano de 2027.",
+     "gancho": "Sabia que o céu reserva grandes espetáculos astronômicos para 2027?"
+    }
+   ],
+   "nota": 8,
+   "validade": "semanas"
+  },
+  {
+   "id": "marco aurelio",
+   "fonte": "trends",
+   "termo": "marco aurélio",
+   "volume": 500,
+   "noticias": [
+    {
+     "titulo": "O que a Folha pensa: Incógnita na Justiça",
+     "link": "https://www1.folha.uol.com.br/opiniao/2026/12/incognita-na-justica.shtml",
+     "veiculo": "Folha de S.Paulo"
+    },
+    {
+     "titulo": "Conheça as mulheres que ocuparão cargos de destaque no Ministério da Justiça no governo Lula",
+     "link": "https://revistamarieclaire.globo.com/politica/noticia/2027/01/conheca-as-mulheres-que-ocuparao-cargos-de-destaque-no-ministerio-da-justica-no-governo-lula.ghtml",
+     "veiculo": "Globo"
+    },
+    {
+     "titulo": "As ressalvas de ministros do STF a Marco Aurélio de Carvalho, futuro ministro da Justiça",
+     "link": "https://veja.abril.com.br/politica/as-ressalvas-de-ministros-do-stf-a-marco-aurelio-de-carvalho-futuro-ministro-da-justica/",
+     "veiculo": "VEJA"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "aj dybantsa",
+   "fonte": "trends",
+   "termo": "aj dybantsa",
+   "volume": 200,
+   "noticias": [
+    {
+     "titulo": "Wizards rumors: How AJ Dybantsa really feels about Draymond Green after Anthony Davis trade",
+     "link": "https://sports.yahoo.com/nba/articles/wizards-rumors-aj-dybantsa-really-160709713.html",
+     "veiculo": "Yahoo Sports"
+    },
+    {
+     "titulo": "Don't expect AJ Dybantsa and Draymond Green to play together",
+     "link": "https://byucougarswire.usatoday.com/story/sports/college/cougars/mens-basketball/2026/12/30/aj-dybantsa-watch-draymond-green-leave-washington-wizards/93421917007/",
+     "veiculo": "BYU Cougars Wire"
+    },
+    {
+     "titulo": "Dybantsa Wants Draymond Green to Mentor Him in Washington",
+     "link": "https://peradaban.id/en/dybantsa-green-wizards-mentorship",
+     "veiculo": "Peradaban.id"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
+   "situacao": "descartado",
+   "canais": []
+  },
+  {
+   "id": "bucks x 76ers",
+   "fonte": "trends",
+   "termo": "bucks x 76ers",
+   "volume": 2000,
+   "noticias": [
+    {
+     "titulo": "76ers visitam Bucks e buscam reação na NBA",
+     "link": "https://ofluminense.com.br/76ers-bucks-nba-1-janeiro-2027-horario/",
+     "veiculo": "O Fluminense"
+    },
+    {
+     "titulo": "Tyrese Maxey reencontra arena onde marcou 54 pontos; relembre a atuação que entrou para a história dos 76ers",
+     "link": "https://glp4.com/noticia/76ers-x-bucks-philadelphia-encerra-sequencia-de-cinco-jogos-fora-de-casa-nesta-sexta-feira",
+     "veiculo": "Site GLP4"
+    },
+    {
+     "titulo": "LeBron joga contra o Bucks? O que se sabe do descanso",
+     "link": "https://www.hoop78.com/artigos/lebron_joga_contra_o_bucks_o_que_se_sabe_do_descanso",
+     "veiculo": "Hoop78"
+    }
+   ],
+   "primeira": "2027-01-02T01:42:24.496Z",
+   "ultima": "2027-01-02T01:42:24.496Z",
    "situacao": "descartado",
    "canais": []
   }
