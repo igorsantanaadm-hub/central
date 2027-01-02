@@ -1,16 +1,16 @@
 # 🧪 Teste da busca do YouTube
 
-Leituras: 5. Última: 01/01/2027 às 19h03.
+Leituras: 6. Última: 02/01/2027 às 10h23.
 
 Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fatos.
 
 | Canal | Encontrados | Pouco vistos (fora) | Novos | Assuntos diferentes | Aproveitamento | Chegou a tempo |
 |---|---|---|---|---|---|---|
-| Sabia Não? | 150 | 13 | 48 | 12 | 25% | 1 de 2 |
-| E Você? | 150 | 35 | 38 | 1 | 3% | 2 de 2 |
-| VARzeiro | 144 | 45 | 58 | 1 | 2% | 0 de 2 |
-| Giro 60 | 140 | 98 | 30 | 9 | 30% | 3 de 4 |
-| Jararaca | 146 | 34 | 67 | 8 | 12% | 2 de 2 |
+| Sabia Não? | 180 | 17 | 55 | 15 | 27% | 1 de 3 |
+| E Você? | 180 | 41 | 42 | 1 | 2% | 2 de 2 |
+| VARzeiro | 174 | 55 | 66 | 1 | 2% | 0 de 2 |
+| Giro 60 | 166 | 113 | 38 | 12 | 32% | 3 de 5 |
+| Jararaca | 176 | 41 | 83 | 10 | 12% | 2 de 2 |
 
 "Aproveitamento" = assuntos diferentes ÷ vídeos novos. "Encontrados" e "Pouco vistos" contam de novo o vídeo que volta em outra leitura.
 "Chegou a tempo" = teve leitura até 8 h antes de o robô escolher a pauta.
@@ -29,7 +29,10 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · O significado dos números gravados na parte de baixo das garrafas de plástico (31/12)
 - **8** · A pedra natural capaz de realizar cortes com a mesma precisão de um bisturi (31/12)
 - **8** · Como o corpo humano elimina a maior parte da gordura através da respiração (31/12)
+- **8** · Para que serviam as garras gigantes de dinossauros predadores como o velociraptor (02/01)
+- **8** · O que acontece no organismo quando alguém engole um chiclete por acidente (02/01)
 - **7** · Como a pressão faz uma tampa de caneta afundar e flutuar na garrafa (31/12)
+- **7** · Por que os seres humanos ainda possuem um osso vestigial da antiga cauda (02/01)
 
 ### E Você?
 - **8** · Redução do FGTS para jovens em primeiro emprego para incentivar contratações (30/12, 2 vídeos)
@@ -47,6 +50,9 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Indicação de Rossano Maranhão por Lula para assumir a presidência do Banco do Brasil (31/12)
 - **8** · Coreia do Norte posiciona mísseis intercontinentais e faz novo alerta aos Estados Unidos (31/12)
 - **8** · Santos decreta luto oficial de três dias após a morte do goleiro Diógenes (01/01)
+- **8** · Governo fixa meta para colocar a economia brasileira entre as maiores do mundo (02/01)
+- **8** · Medida proíbe a venda de carros de marca chinesa montados no Brasil (02/01)
+- **8** · Governo reduz a desoneração de tributos cobrados sobre a gasolina (02/01)
 
 ### Jararaca
 - **9** · Aprovação do reajuste de 90% no valor do auxílio-moradia destinado aos senadores (31/12, 2 vídeos)
@@ -57,3 +63,5 @@ Feito pelo robô: não edite. Os temas são só pista: ninguém conferiu os fato
 - **8** · Debate sobre o orçamento de 68,7 bilhões de reais voltado para emendas parlamentares (31/12)
 - **8** · Governo decide adiar a cobrança de imposto para depois do Carnaval (31/12)
 - **8** · Os impactos econômicos se o Brasil eliminasse totalmente os impostos sobre a comida (31/12)
+- **8** · Veto presidencial na LDO impede a ampliação de gastos do Judiciário e Legislativo (02/01, 3 vídeos)
+- **8** · Cobrança do imposto seletivo sobre o consumo e preço da cerveja (02/01)

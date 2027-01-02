@@ -295,7 +295,50 @@
   "c8fbfafffb33": "2027-01-01T22:03:18.018Z",
   "3bfd4d8486b5": "2027-01-01T22:03:18.018Z",
   "3d7f9f0b2841": "2027-01-01T22:03:18.018Z",
-  "5065eca9c53c": "2027-01-01T22:03:18.018Z"
+  "5065eca9c53c": "2027-01-01T22:03:18.018Z",
+  "a6ea9cfe23f7": "2027-01-02T13:23:37.155Z",
+  "98a64922140a": "2027-01-02T13:23:37.155Z",
+  "7765c5e16b83": "2027-01-02T13:23:37.155Z",
+  "e1e14addc93b": "2027-01-02T13:23:37.155Z",
+  "0c890480f0f1": "2027-01-02T13:23:37.155Z",
+  "234dc52d73de": "2027-01-02T13:23:37.155Z",
+  "0e5b3aabbbd0": "2027-01-02T13:23:37.155Z",
+  "33d675146d17": "2027-01-02T13:23:37.155Z",
+  "a780af4287cf": "2027-01-02T13:23:37.155Z",
+  "b55393de0613": "2027-01-02T13:23:37.155Z",
+  "658e3f71f53f": "2027-01-02T13:23:37.155Z",
+  "7b566e13068f": "2027-01-02T13:23:37.155Z",
+  "dc986c284abd": "2027-01-02T13:23:37.155Z",
+  "c61bbea18cba": "2027-01-02T13:23:37.155Z",
+  "ea53ff08748e": "2027-01-02T13:23:37.155Z",
+  "b4cbaa7a47da": "2027-01-02T13:23:37.155Z",
+  "a3118ab37f63": "2027-01-02T13:23:37.155Z",
+  "ef3cc0a612f4": "2027-01-02T13:23:37.155Z",
+  "3841b2077442": "2027-01-02T13:23:37.155Z",
+  "df02bb4c0fa1": "2027-01-02T13:23:37.155Z",
+  "32d0808fb642": "2027-01-02T13:23:37.155Z",
+  "da1b06a53fbf": "2027-01-02T13:23:37.155Z",
+  "5ccb282a5042": "2027-01-02T13:23:37.155Z",
+  "f5e82895f297": "2027-01-02T13:23:37.155Z",
+  "9ac8b2a1847b": "2027-01-02T13:23:37.155Z",
+  "eae7b639bc4a": "2027-01-02T13:23:37.155Z",
+  "8f5945207421": "2027-01-02T13:23:37.155Z",
+  "2cd8b02af45c": "2027-01-02T13:23:37.155Z",
+  "e4750f9fbf00": "2027-01-02T13:23:37.155Z",
+  "b8a4c86aae41": "2027-01-02T13:23:37.155Z",
+  "80264f7f8d99": "2027-01-02T13:23:37.155Z",
+  "711aebd551b6": "2027-01-02T13:23:37.155Z",
+  "9a8a9d97fec3": "2027-01-02T13:23:37.155Z",
+  "a9be3f2ead72": "2027-01-02T13:23:37.155Z",
+  "e04eef5a5262": "2027-01-02T13:23:37.155Z",
+  "11ad751ec379": "2027-01-02T13:23:37.155Z",
+  "c78d15689a47": "2027-01-02T13:23:37.155Z",
+  "a4845b7a02bb": "2027-01-02T13:23:37.155Z",
+  "45ec97561ade": "2027-01-02T13:23:37.155Z",
+  "a5955e6a87ac": "2027-01-02T13:23:37.155Z",
+  "33362a6af846": "2027-01-02T13:23:37.155Z",
+  "b84f25b2adbe": "2027-01-02T13:23:37.155Z",
+  "dccf4b277199": "2027-01-02T13:23:37.155Z"
  },
  "leituras": [
   {
@@ -546,6 +589,49 @@
      "achados": 21,
      "novos": 9,
      "serviram": 0,
+     "falhas": []
+    }
+   }
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "buscas": 15,
+   "erro_ia": "",
+   "canais": {
+    "sabia-nao": {
+     "encontrados": 30,
+     "achados": 26,
+     "novos": 7,
+     "serviram": 3,
+     "falhas": []
+    },
+    "e-voce": {
+     "encontrados": 30,
+     "achados": 24,
+     "novos": 4,
+     "serviram": 0,
+     "falhas": []
+    },
+    "varzeiro": {
+     "encontrados": 30,
+     "achados": 20,
+     "novos": 8,
+     "serviram": 0,
+     "falhas": []
+    },
+    "giro-60": {
+     "encontrados": 26,
+     "achados": 11,
+     "novos": 8,
+     "serviram": 3,
+     "falhas": []
+    },
+    "jararaca": {
+     "encontrados": 30,
+     "achados": 23,
+     "novos": 16,
+     "serviram": 2,
      "falhas": []
     }
    }
@@ -978,6 +1064,70 @@
    "canal": "giro-60",
    "tema": "Governo decide cobrar imposto sobre o ganho de LCIs e LCAs",
    "nota": 9,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "sabia-nao",
+   "tema": "Por que os seres humanos ainda possuem um osso vestigial da antiga cauda",
+   "nota": 7,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "sabia-nao",
+   "tema": "Para que serviam as garras gigantes de dinossauros predadores como o velociraptor",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "sabia-nao",
+   "tema": "O que acontece no organismo quando alguém engole um chiclete por acidente",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "giro-60",
+   "tema": "Governo fixa meta para colocar a economia brasileira entre as maiores do mundo",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "giro-60",
+   "tema": "Medida proíbe a venda de carros de marca chinesa montados no Brasil",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "giro-60",
+   "tema": "Governo reduz a desoneração de tributos cobrados sobre a gasolina",
+   "nota": 8,
+   "videos": 1
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "jararaca",
+   "tema": "Veto presidencial na LDO impede a ampliação de gastos do Judiciário e Legislativo",
+   "nota": 8,
+   "videos": 3
+  },
+  {
+   "versao": 2,
+   "quando": "2027-01-02T13:23:37.155Z",
+   "canal": "jararaca",
+   "tema": "Cobrança do imposto seletivo sobre o consumo e preço da cerveja",
+   "nota": 8,
    "videos": 1
   }
  ]
